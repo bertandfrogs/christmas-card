@@ -1,0 +1,612 @@
+/* ---- The notepad ----
+   A modal that opens over the scrapbook. It is a physical thing, so it keeps
+   its paper-and-card colours in dark mode. */
+
+.dialog {
+  width: min(94vw, 440px);
+  max-height: 94dvh;
+  /* Pinned near the top, so the page-turn buttons stay put when the pad's height changes. */
+  margin-top: 3dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 10px 10px 14px 14px;
+  /* The card back of the pad. */
+  background: #cdb08a;
+  color: #2a2016;
+  color-scheme: light;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.5);
+  /* A turning page swings out past the sides. */
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgb(6 8 11 / 0.6);
+}
+
+.notepad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 0 14px 18px;
+}
+
+/* The strip that binds the pages at the top. */
+.binding {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -14px;
+  padding: 8px 8px 8px 18px;
+  background: var(--color-holly);
+  color: var(--color-white);
+  border-bottom: 2px dashed var(--color-gold);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.3);
+}
+
+.binding h2 {
+  margin: 0;
+  font: 700 1.5rem / 1 var(--font-title);
+}
+
+.close {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  color: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* The pages sit on top of each other, bound along the top edge. */
+.stack {
+  display: grid;
+  margin-top: -6px;
+  /* The edges of the pages underneath. */
+  border-radius: 0 0 4px 4px;
+  box-shadow:
+    0 3px 0 -1px #f1ead9,
+    0 4px 0 -1px rgb(0 0 0 / 0.2),
+    0 7px 0 -2px #f1ead9,
+    0 8px 0 -2px rgb(0 0 0 / 0.2),
+    0 12px 14px rgb(0 0 0 / 0.25);
+}
+
+/* Not editing: a swipe or a tap on the pages turns them, so a finger does not scroll here. */
+.turnable {
+  touch-action: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stack:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 6px;
+}
+
+.leaf {
+  grid-area: 1 / 1;
+  transform-origin: 50% 0;
+}
+
+.leaf .sheet {
+  border-radius: 0 0 4px 4px;
+  box-shadow: none;
+}
+
+.away {
+  display: none;
+}
+
+/* Turning to the next page: the top page lifts up and over the binding. */
+.flipUp {
+  z-index: 2;
+  animation: flip 480ms ease-in forwards;
+}
+
+/* Turning back: the page comes down over the one showing. */
+.flipDown {
+  z-index: 2;
+  animation: flip 480ms ease-in reverse backwards;
+}
+
+@keyframes flip {
+  from {
+    transform: perspective(1500px) rotateX(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: perspective(1500px) rotateX(86deg);
+    opacity: 0;
+  }
+}
+
+/* On opening: the bottom right corner of the top page peels up, then lies back down.
+   The corner is cut away along a 45 degree fold, showing the page underneath,
+   and the folded-over paper is drawn on top of it. */
+.peek {
+  position: relative;
+  z-index: 2;
+  animation: peekClip 1300ms ease-in-out 450ms both;
+}
+
+.peek::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  /* A square, so the fold is at 45 degrees. Its size matches the cut in peekClip. */
+  width: 30%;
+  aspect-ratio: 1;
+  /* Clear below the fold line; above it, the back of the paper, shaded where it bends. */
+  background: linear-gradient(to top left, transparent 50%, #cfc6b0 50%, #efe9da 58%, #fffdf7 78%);
+  filter: drop-shadow(-3px -3px 4px rgb(0 0 0 / 0.3));
+  transform-origin: 100% 100%;
+  animation: peekFlap 1300ms ease-in-out 450ms both;
+  pointer-events: none;
+}
+
+/* The page is 4 wide by 5 tall, so 30% of its width is 24% of its height. */
+@keyframes peekClip {
+  from,
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
+  }
+  40%,
+  55% {
+    clip-path: polygon(0 0, 100% 0, 100% 76%, 70% 100%, 0 100%);
+  }
+}
+
+@keyframes peekFlap {
+  from,
+  to {
+    scale: 0;
+  }
+  40%,
+  55% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipUp,
+  .flipDown {
+    animation-duration: 1ms;
+  }
+
+  .peek,
+  .peek::after {
+    animation: none;
+  }
+
+  .peek::after {
+    display: none;
+  }
+}
+
+.tools {
+  display: grid;
+  gap: 14px;
+}
+
+.tools:empty {
+  display: none;
+}
+
+/* ---- A page of the book ----
+   Everything on a page is sized from the page's own width (cqw),
+   so a page looks the same on a phone, on a laptop, and in the editor. */
+
+.sheet {
+  --line: 7.3cqw;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fffdf7;
+  color: #23272e;
+  color-scheme: light;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 8px 20px rgb(0 0 0 / 0.2);
+  /* Keeps the page flat while it turns. */
+  backface-visibility: hidden;
+}
+
+.message,
+.name,
+.ink {
+  position: absolute;
+  left: 8cqw;
+  width: 84cqw;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.message {
+  top: 7cqw;
+  height: calc(var(--line) * 8 + 0.6cqw);
+  font: 5.6cqw / var(--line) var(--font-hand);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Ruled lines, one under each line of the note. */
+.lines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--line) - 0.3cqw),
+    rgb(35 39 46 / 0.13) calc(var(--line) - 0.3cqw) var(--line)
+  );
+}
+
+.name {
+  top: 69cqw;
+  height: 10cqw;
+  font: 700 6.6cqw / 10cqw var(--font-hand);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+p.name::before {
+  content: "— ";
+}
+
+.ink {
+  top: 82cqw;
+  height: 30cqw;
+}
+
+svg.ink {
+  display: block;
+}
+
+/* The page number, at the foot of the page under the signature. */
+.pageNumber {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 115cqw;
+  font: 4.4cqw / 6cqw var(--font-body);
+  text-align: center;
+  color: rgb(35 39 46 / 0.6);
+  pointer-events: none;
+}
+
+/* On the blank first page of a visitor who has not signed yet. */
+.signHere {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 3cqw 6cqw;
+  border: 0.6cqw dashed currentColor;
+  border-radius: 999px;
+  background: none;
+  color: var(--color-holly);
+  font: 700 7cqw / 1.2 var(--font-hand);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.signHere svg {
+  width: 7cqw;
+  height: 7cqw;
+}
+
+.placed {
+  position: absolute;
+  width: 20cqw;
+  height: 20cqw;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+/* ---- The editor ---- */
+
+.editing textarea,
+.editing input {
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  outline: 0;
+  color: inherit;
+  background-color: transparent;
+  resize: none;
+  overflow: hidden;
+}
+
+.editing input {
+  border-bottom: 0.3cqw dashed rgb(35 39 46 / 0.35);
+}
+
+.editing textarea:focus-visible,
+.editing input:focus-visible {
+  box-shadow: 0 0 0 1.2cqw #fffdf7, 0 0 0 1.8cqw var(--color-ice-3);
+}
+
+.editing ::placeholder {
+  color: rgb(35 39 46 / 0.45);
+  opacity: 1;
+}
+
+.pad {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.padSurface {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 0.4cqw dashed rgb(35 39 46 / 0.35);
+  border-radius: 2cqw;
+  cursor: crosshair;
+  /* A finger draws here instead of scrolling the page. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.padLabel,
+.padFull {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 5cqw var(--font-hand);
+  color: rgb(35 39 46 / 0.45);
+  pointer-events: none;
+}
+
+.padFull {
+  place-items: end center;
+  padding-bottom: 1cqw;
+  font-size: 3.6cqw;
+}
+
+.padClear {
+  position: absolute;
+  top: 1.5cqw;
+  right: 1.5cqw;
+  min-width: 44px;
+  min-height: 32px;
+  padding: 2px 10px;
+  border: 1px solid rgb(35 39 46 / 0.35);
+  border-radius: 999px;
+  background: #fffdf7;
+  color: #23272e;
+  font: 600 0.85rem var(--font-body);
+  cursor: pointer;
+}
+
+.movable {
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  cursor: grab;
+  /* A finger drags the sticker instead of scrolling the page. */
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.movable:active {
+  cursor: grabbing;
+}
+
+.movable:focus-visible,
+.selected {
+  outline: 0.6cqw dashed var(--color-holly);
+  outline-offset: 1cqw;
+  border-radius: 2cqw;
+}
+
+.remove {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  translate: -50% -50%;
+  padding: 0;
+  border: 2px solid #fffdf7;
+  border-radius: 50%;
+  background: var(--color-holly);
+  color: #fffdf7;
+  font: 700 20px / 1 var(--font-body);
+  cursor: pointer;
+}
+
+.tray {
+  padding: 14px 16px;
+  border: 2px dashed light-dark(rgb(6 8 11 / 0.25), rgb(245 240 230 / 0.3));
+  border-radius: 12px;
+}
+
+.tray h3 {
+  margin: 0 0 10px;
+  font: 600 1rem var(--font-body);
+}
+
+.tray ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tray li button {
+  display: block;
+  width: 60px;
+  height: 60px;
+  padding: 6px;
+  border: 0;
+  border-radius: 12px;
+  background: light-dark(rgb(6 8 11 / 0.06), rgb(245 240 230 / 0.12));
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: scale 150ms ease-out;
+}
+
+.tray li button:hover:not(:disabled) {
+  scale: 1.08;
+}
+
+.tray li button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.problem {
+  margin: 0;
+  color: light-dark(var(--color-holly), #f0a0ab);
+  font-weight: 600;
+  text-align: center;
+}
+
+.problem:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+
+/* Round buttons with only a picture on them: save, cancel, change. */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.icon.save {
+  border-color: var(--color-gold);
+  background: var(--color-pine);
+  color: var(--color-white);
+}
+
+.icon:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.icon svg,
+.signHere svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.primary,
+.secondary {
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font: 600 1.05rem var(--font-body);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.primary {
+  border: 2px solid var(--color-gold);
+  background: var(--color-holly);
+  color: var(--color-white);
+}
+
+.secondary {
+  border: 2px solid currentColor;
+  background: none;
+  color: inherit;
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.dialog button:focus-visible,
+.dialog a:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
+/* ---- The floating button that opens the notepad ----
+   It sits just above the sticker book button, which has the corner. */
+
+.opener {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px);
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  background: var(--color-holly);
+  color: var(--color-white);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
+  touch-action: manipulation;
+  transition: scale 150ms ease-out;
+}
+
+.opener:hover {
+  scale: 1.08;
+}
+
+.opener:focus-visible {
+  outline: 3px solid var(--color-ice-3);
+  outline-offset: 3px;
+}
+
+.opener svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

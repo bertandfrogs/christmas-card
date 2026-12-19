@@ -34,6 +34,9 @@ export default function StickerBook() {
         aria-hidden={!visible}
         tabIndex={visible ? 0 : -1}
       >
+        <span key={count} className={styles.count}>
+          {count}/{total}
+        </span>
         <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 3h11a3 3 0 0 1 3 3v15H7a2 2 0 0 1-2-2z" fill="currentColor" opacity=".25" />
           <path
@@ -45,9 +48,6 @@ export default function StickerBook() {
             strokeLinejoin="round"
           />
         </svg>
-        <span key={count} className={styles.count}>
-          {count}/{total}
-        </span>
       </button>
 
       <dialog
