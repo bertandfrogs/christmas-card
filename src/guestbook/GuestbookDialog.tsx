@@ -202,6 +202,8 @@ export default function GuestbookDialog() {
           ) : (
             <div className={leafClass(0)}>
               <div className={styles.sheet}>
+                {/* The ruled lines of a page nobody has written on yet. */}
+                <div className={`${styles.message} ${styles.lines}`} aria-hidden="true" />
                 <button type="button" className={styles.signHere} onClick={startEditing}>
                   <PencilIcon />
                   Sign here

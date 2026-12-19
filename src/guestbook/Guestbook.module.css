@@ -293,7 +293,8 @@ svg.ink {
 .signHere {
   position: absolute;
   left: 50%;
-  top: 42%;
+  /* Halfway between the first ruled line and the last. */
+  top: calc(7cqw + var(--line) * 4.5);
   translate: -50% -50%;
   display: flex;
   align-items: center;
@@ -301,7 +302,8 @@ svg.ink {
   padding: 3cqw 6cqw;
   border: 0.6cqw dashed currentColor;
   border-radius: 999px;
-  background: none;
+  /* Paper coloured, so the ruled lines do not run through the words. */
+  background: #fffdf7;
   color: var(--color-holly);
   font: 700 7cqw / 1.2 var(--font-hand);
   white-space: nowrap;
