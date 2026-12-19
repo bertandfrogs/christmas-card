@@ -36,7 +36,9 @@ body {
 }
 
 main {
-  min-height: calc(100vh - var(--nav-height) - var(--footer-height) - (var(--padding) * 2));
+  min-height: calc(
+    100vh - var(--nav-height) - var(--footer-height) - (var(--padding) * 2)
+  );
   /* Stickers poke out past the photos. This keeps them from adding a sideways scrollbar. */
   overflow-x: clip;
 }
@@ -50,4 +52,18 @@ main {
   html {
     scroll-behavior: auto;
   }
+}
+
+h1,
+.bitcount {
+  font-family: "Bitcount Single", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+h1 {
+  padding: var(--padding);
+  color: var(--color-white);
+  border-bottom: 2px dashed var(--color-gold);
 }

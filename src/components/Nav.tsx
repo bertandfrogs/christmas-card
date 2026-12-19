@@ -22,6 +22,7 @@ export default function Nav() {
       <Link className={styles.link} to="/snowflakes">
         Snowflakes
       </Link>
+      <div>Theme</div>
     </nav>
   );
 }
