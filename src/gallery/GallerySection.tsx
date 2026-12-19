@@ -9,14 +9,22 @@ export default function GallerySection({ gallery }: { gallery: Gallery }) {
   const titleId = `${gallery.id}-title`;
 
   return (
-    <section id={gallery.id} className={`${styles.section} ${styles[gallery.id]}`} aria-labelledby={titleId}>
+    <section
+      id={gallery.id}
+      className={`${styles.section} ${styles[gallery.id]}`}
+      aria-labelledby={titleId}
+    >
       <header className={styles.header}>
         <h2 id={titleId}>{gallery.title}</h2>
-        <p>{gallery.intro}</p>
       </header>
       <div className={styles.board}>
         {gallery.posts.map((post, index) => (
-          <PostCard key={post.id} post={post} index={index} onOpen={() => setOpen(post)} />
+          <PostCard
+            key={post.id}
+            post={post}
+            index={index}
+            onOpen={() => setOpen(post)}
+          />
         ))}
       </div>
       <Lightbox post={open} onClose={() => setOpen(null)} />

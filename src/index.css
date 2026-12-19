@@ -11,7 +11,8 @@
   --color-ice-2: #bcd0e4;
   --color-ice-3: #9cc5e1;
 
-  --font-hand: "Caveat Variable", "Bradley Hand", "Segoe Print", cursive;
+  --font-hand: "Edu NSW ACT Foundation Variable", "Segoe Print", cursive;
+  --font-title: "Besley Variable";
   --font-body: "Fraunces Variable", Georgia, "Times New Roman", serif;
 
   --nav-height: 60px;
@@ -52,18 +53,4 @@ main {
   html {
     scroll-behavior: auto;
   }
-}
-
-h1,
-.bitcount {
-  font-family: "Bitcount Single", system-ui;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-}
-
-h1 {
-  padding: var(--padding);
-  color: var(--color-white);
-  border-bottom: 2px dashed var(--color-gold);
 }

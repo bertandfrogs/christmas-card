@@ -8,7 +8,10 @@ import styles from "./Home.module.css";
 function useHashScroll() {
   const { hash, key } = useLocation();
   useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    if (hash)
+      document
+        .getElementById(hash.slice(1))
+        ?.scrollIntoView({ behavior: "smooth" });
   }, [hash, key]);
 }
 
@@ -24,7 +27,9 @@ export default function Home() {
           <p>PLACEHOLDER: a short note about your year goes here.</p>
           <p className={styles.signature}>Love, Sarah &amp; Spencer</p>
         </div>
-        <p className={styles.tip}>Psst: stickers are hiding in this scrapbook. Tap one to peel it off.</p>
+        <p className={styles.tip}>
+          Psst: stickers are hiding in this scrapbook. Tap one to peel it off.
+        </p>
       </header>
 
       {GALLERIES.map((gallery) => (
@@ -34,11 +39,9 @@ export default function Home() {
       <section className={styles.more} aria-label="More to do">
         <Link className={styles.door} to="/guestbook">
           <strong>Sign the guestbook</strong>
-          <span>Leave a note, and decorate it with the stickers you found.</span>
         </Link>
         <Link className={styles.door} to="/snowflakes">
           <strong>Cut a snowflake</strong>
-          <span>Fold, snip, and watch it fall.</span>
         </Link>
       </section>
     </div>

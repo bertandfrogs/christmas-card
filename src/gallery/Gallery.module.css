@@ -24,7 +24,7 @@
   margin: 0;
   padding: 0 18px 2px;
   border-bottom: 4px solid var(--accent);
-  font: 700 clamp(3rem, 12vw, 4.2rem) / 1 var(--font-hand);
+  font: 750 clamp(3rem, 12vw, 4.2rem) / 1 var(--font-title);
 }
 
 .header p {

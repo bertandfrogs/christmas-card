@@ -4,17 +4,18 @@
   z-index: 100;
   box-sizing: border-box;
   height: var(--nav-height);
-  padding: 0 40px 0 var(--padding);
+  padding: 0 var(--padding);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  background-color: var(--color-holly);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+}
+
+.links {
   display: flex;
   align-items: center;
   gap: var(--padding);
-  overflow-x: auto;
-  scrollbar-width: none;
-  white-space: nowrap;
-  /* On a phone the links run off the right edge. The fade shows there is more to scroll to. */
-  mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
-  background-color: var(--color-holly);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
 }
 
 .link {
@@ -28,7 +29,88 @@
   text-decoration: underline;
 }
 
-.link:focus-visible {
+.link:focus-visible,
+.toggle:focus-visible {
   outline: 2px solid var(--color-white);
   outline-offset: 2px;
+}
+
+.toggle {
+  display: none;
+}
+
+/* Narrow screens: the links move into a menu that drops down from the bar. */
+@media (max-width: 700px) {
+  .toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-white);
+    cursor: pointer;
+  }
+
+  .bar {
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      transform 200ms ease-out,
+      opacity 200ms ease-out;
+  }
+
+  /* The three bars turn into an X. */
+  .toggle[aria-expanded="true"] .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .toggle[aria-expanded="true"] .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .toggle[aria-expanded="true"] .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+    padding-bottom: 10px;
+    background-color: var(--color-holly);
+    box-shadow: 0 6px 8px rgb(0 0 0 / 0.25);
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .link {
+    padding: 12px var(--padding);
+  }
+
+  .link:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
 }
