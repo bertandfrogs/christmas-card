@@ -1,5 +1,15 @@
 .footer {
-  height: var(--footer-height);
-  padding: var(--padding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--padding);
+  min-height: var(--footer-height);
+  /* Leaves room on the right for the floating sticker book button. */
+  padding: var(--padding) 130px var(--padding) var(--padding);
   background-color: var(--color-holly);
+  color: var(--color-white);
+}
+
+.link {
+  color: inherit;
 }

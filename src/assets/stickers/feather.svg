@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Placeholder sticker art. -->
+  <path d="M82 10C50 12 24 34 22 66l-4 14 14-4c32-2 54-28 50-66z" fill="#4f8fb5"/>
+  <path d="M82 10C62 30 40 52 14 88" fill="none" stroke="#1a2634" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 32l-18-2M48 45l-18-1M37 57l-13 1M62 31l2 18M50 44l3 17M39 56l3 13" fill="none" stroke="#bcd0e4" stroke-width="3" stroke-linecap="round"/>
+</svg>

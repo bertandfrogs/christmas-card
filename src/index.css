@@ -11,21 +11,43 @@
   --color-ice-2: #bcd0e4;
   --color-ice-3: #9cc5e1;
 
+  --font-hand: "Caveat Variable", "Bradley Hand", "Segoe Print", cursive;
+  --font-body: "Fraunces Variable", Georgia, "Times New Roman", serif;
+
   --nav-height: 60px;
   --footer-height: 30px;
   --padding: 20px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* The page behind an open dialog (photo view, sticker book) does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
+  font-family: var(--font-body);
   color: light-dark(var(--color-black), var(--color-white));
   background-color: light-dark(var(--color-white), var(--color-black));
-  padding: 0px 40px;
 }
 
 main {
-  min-height: calc(
-    100vh - var(--nav-height) - var(--footer-height) - (var(--padding) * 6)
-  );
-  padding: var(--padding);
+  min-height: calc(100vh - var(--nav-height) - var(--footer-height) - (var(--padding) * 2));
+  /* Stickers poke out past the photos. This keeps them from adding a sideways scrollbar. */
+  overflow-x: clip;
+}
+
+/* Simple pages: cookies, 404, coming soon. */
+.page:not(.home) {
+  padding: var(--padding) calc(var(--padding) * 2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

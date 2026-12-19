@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "christmas-card",
+  "compatibility_date": "2026-12-01",
+  // Static site for now. The guestbook API (a Worker script and a D1 database) gets added here later.
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get index.html, so the app's own routes and its 404 page work on reload.
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "christmas.skrewt.dev", "custom_domain": true }]
+}

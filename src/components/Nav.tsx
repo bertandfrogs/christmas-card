@@ -7,8 +7,20 @@ export default function Nav() {
       <Link className={styles.link} to="/">
         Home
       </Link>
-      <Link className={styles.link} to="/cookies">
-        Cookies
+      <Link className={styles.link} to="/#selfies">
+        Selfies
+      </Link>
+      <Link className={styles.link} to="/#birds">
+        Birds
+      </Link>
+      <Link className={styles.link} to="/#misc">
+        Odds &amp; ends
+      </Link>
+      <Link className={styles.link} to="/guestbook">
+        Guestbook
+      </Link>
+      <Link className={styles.link} to="/snowflakes">
+        Snowflakes
       </Link>
     </nav>
   );

@@ -1,0 +1,241 @@
+.section {
+  --accent: var(--color-holly);
+  padding: 56px 0 40px;
+  scroll-margin-top: var(--nav-height);
+}
+
+.birds {
+  --accent: var(--color-pine);
+}
+
+.misc {
+  --accent: #3b6a8c;
+}
+
+.header {
+  margin: 0 auto 36px;
+  padding: 0 24px;
+  max-width: 640px;
+  text-align: center;
+}
+
+.header h2 {
+  display: inline-block;
+  margin: 0;
+  padding: 0 18px 2px;
+  border-bottom: 4px solid var(--accent);
+  font: 700 clamp(3rem, 12vw, 4.2rem) / 1 var(--font-hand);
+}
+
+.header p {
+  margin: 14px 0 0;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 44px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  /* Wide enough that a sticker poking out past a photo stays on screen. */
+  padding: 0 40px;
+}
+
+/* A print and the sticker tucked behind it. */
+.post {
+  position: relative;
+  width: min(100%, var(--width));
+}
+
+.landscape {
+  --width: 340px;
+}
+
+.square {
+  --width: 290px;
+}
+
+.portrait {
+  --width: 250px;
+}
+
+.print {
+  position: relative;
+  margin: 0;
+  padding: 10px 10px 12px;
+  border-radius: 2px;
+  background: #fffdf7;
+  color: #23272e;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 8px 18px rgb(0 0 0 / 0.22);
+  rotate: var(--tilt);
+  transition:
+    rotate 250ms ease-out,
+    scale 250ms ease-out;
+}
+
+@media (hover: hover) {
+  .print:hover {
+    rotate: 0deg;
+    scale: 1.02;
+  }
+}
+
+.tape {
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  left: 50%;
+  width: 86px;
+  height: 26px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: color-mix(in srgb, var(--accent) 30%, rgb(236 226 200 / 0.85));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  opacity: 0.9;
+}
+
+.post:nth-child(even) .tape {
+  rotate: 4deg;
+  left: 44%;
+}
+
+.open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.open:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--aspect);
+  object-fit: cover;
+  background: #d9d4c7;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--accent) 22%, #e9e3d3) 0 14px,
+    color-mix(in srgb, var(--accent) 12%, #e9e3d3) 14px 28px
+  );
+  color: color-mix(in srgb, var(--accent) 70%, #23272e);
+  font: 600 0.85rem var(--font-body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.captionBlock {
+  display: grid;
+  gap: 2px;
+  padding: 10px 4px 0;
+  text-align: center;
+}
+
+.species {
+  font: 600 0.78rem var(--font-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.caption {
+  font: 1.55rem/1.1 var(--font-hand);
+}
+
+.meta {
+  font-size: 0.78rem;
+  opacity: 0.6;
+}
+
+/* A sticker pokes out from behind a corner of the print: its centre sits on the corner, so about three quarters shows.
+   It comes first in the markup, so the print covers the rest. */
+.peek {
+  position: absolute;
+}
+
+.tl {
+  top: -40px;
+  left: -40px;
+}
+
+.tr {
+  top: -40px;
+  right: -40px;
+}
+
+.bl {
+  bottom: -40px;
+  left: -40px;
+}
+
+.br {
+  bottom: -40px;
+  right: -40px;
+}
+
+.lightbox {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgb(6 8 11 / 0.82);
+}
+
+.large {
+  position: relative;
+  width: min(88vw, calc(68dvh * var(--aspect)), 960px);
+  margin: 0;
+  padding: 12px 12px 16px;
+  border-radius: 3px;
+  background: #fffdf7;
+  color: #23272e;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.6);
+}
+
+.large .caption {
+  font-size: 1.9rem;
+}
+
+.close {
+  position: absolute;
+  top: -18px;
+  right: -14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-holly);
+  color: var(--color-white);
+  font-size: 1.6rem;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print {
+    transition: none;
+  }
+}

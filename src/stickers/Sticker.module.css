@@ -1,0 +1,56 @@
+.sticker {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  background: none;
+  rotate: var(--tilt);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 150ms ease-out;
+}
+
+.sticker:hover {
+  scale: 1.08;
+}
+
+.sticker:active {
+  scale: 0.95;
+}
+
+.sticker:focus-visible {
+  outline: 3px solid var(--color-ice-3);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+/* The flying copy is what the visitor sees while a sticker peels. */
+.peeling {
+  visibility: hidden;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.plain {
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.4));
+}
+
+/* White die-cut border, so drawings and photo cutouts match. */
+.dieCut {
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff)
+    drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+}
+
+.silhouette {
+  filter: brightness(0);
+  opacity: 0.16;
+}
