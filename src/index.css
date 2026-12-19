@@ -1,0 +1,31 @@
+/* index.css = global styles */
+:root {
+  color-scheme: light dark;
+  --color-navy: #1a2634;
+  --color-pine: #2d4a3e;
+  --color-holly: #6b1c2a;
+  --color-gold: #c9b896;
+  --color-white: #f5f0e6;
+  --color-black: #06080b;
+  --color-ice-1: #ecf5f7;
+  --color-ice-2: #bcd0e4;
+  --color-ice-3: #9cc5e1;
+
+  --nav-height: 60px;
+  --footer-height: 30px;
+  --padding: 20px;
+}
+
+body {
+  margin: 0;
+  color: light-dark(var(--color-black), var(--color-white));
+  background-color: light-dark(var(--color-white), var(--color-black));
+  padding: 0px 40px;
+}
+
+main {
+  min-height: calc(
+    100vh - var(--nav-height) - var(--footer-height) - (var(--padding) * 6)
+  );
+  padding: var(--padding);
+}

@@ -1,0 +1,5 @@
+.footer {
+  height: var(--footer-height);
+  padding: var(--padding);
+  background-color: var(--color-holly);
+}

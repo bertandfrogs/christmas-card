@@ -1,0 +1,12 @@
+.nav {
+  height: var(--nav-height);
+  padding: var(--padding);
+  display: flex;
+  align-items: center;
+  gap: var(--padding);
+  background-color: var(--color-holly);
+}
+
+.link {
+  font-size: large;
+}
