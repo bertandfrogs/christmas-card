@@ -1,0 +1,214 @@
+{
+  "birds/belted-kingfisher": {
+    "width": 800,
+    "height": 800
+  },
+  "birds/black-capped-chickadee": {
+    "width": 800,
+    "height": 800
+  },
+  "birds/coopers-hawk": {
+    "width": 800,
+    "height": 800
+  },
+  "birds/great-horned-owl": {
+    "width": 800,
+    "height": 601
+  },
+  "birds/grebes": {
+    "width": 800,
+    "height": 600
+  },
+  "birds/northern-flickers": {
+    "width": 771,
+    "height": 800
+  },
+  "birds/red-tailed-hawk": {
+    "width": 800,
+    "height": 800
+  },
+  "birds/red-winged-blackbird": {
+    "width": 626,
+    "height": 800
+  },
+  "birds/redheads": {
+    "width": 800,
+    "height": 800
+  },
+  "birds/says-phoebe": {
+    "width": 800,
+    "height": 800
+  },
+  "birds/turkey-vulture": {
+    "width": 800,
+    "height": 601
+  },
+  "misc/deck-the-binos": {
+    "width": 800,
+    "height": 601
+  },
+  "misc/desk": {
+    "width": 800,
+    "height": 450
+  },
+  "misc/feed-them": {
+    "width": 542,
+    "height": 800
+  },
+  "misc/keyboards": {
+    "width": 800,
+    "height": 467
+  },
+  "misc/toby-snowy": {
+    "width": 800,
+    "height": 601
+  },
+  "misc/world-cup-lego": {
+    "width": 800,
+    "height": 450
+  },
+  "selfies/andy-christine-group": {
+    "width": 800,
+    "height": 602
+  },
+  "selfies/beach-ball-soccer": {
+    "width": 800,
+    "height": 601
+  },
+  "selfies/behind-you": {
+    "width": 600,
+    "height": 800
+  },
+  "selfies/bmw-bridges": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/brian-stephanie-charlie": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/cedar-breaks": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/christmas-family-selfie": {
+    "width": 450,
+    "height": 800
+  },
+  "selfies/cornbellies": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/davids-home": {
+    "width": 600,
+    "height": 800
+  },
+  "selfies/earth-day-trash": {
+    "width": 800,
+    "height": 450
+  },
+  "selfies/exhausted-subway": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/fav-birding-spot": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/ferry-daniel": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/hiking-selfie": {
+    "width": 800,
+    "height": 450
+  },
+  "selfies/legoland-dragon": {
+    "width": 602,
+    "height": 800
+  },
+  "selfies/legoland": {
+    "width": 800,
+    "height": 450
+  },
+  "selfies/lunch-at-adobe": {
+    "width": 800,
+    "height": 450
+  },
+  "selfies/mb-family-night": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/mirror-egg": {
+    "width": 601,
+    "height": 800
+  },
+  "selfies/moma-lizzie": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/muddy-creek": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/mushroom": {
+    "width": 600,
+    "height": 800
+  },
+  "selfies/observation-tower": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/pride-festival": {
+    "width": 800,
+    "height": 450
+  },
+  "selfies/public-library": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/sarah-bday": {
+    "width": 600,
+    "height": 800
+  },
+  "selfies/seabirding": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/skiing-1": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/skiing-2": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/smalleys": {
+    "width": 800,
+    "height": 623
+  },
+  "selfies/smithsonian": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/valentines-legos": {
+    "width": 800,
+    "height": 450
+  },
+  "selfies/virginia-ferry": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/virginia-marsh": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/visionary-art": {
+    "width": 800,
+    "height": 600
+  },
+  "selfies/wedding-audio": {
+    "width": 800,
+    "height": 450
+  }
+}

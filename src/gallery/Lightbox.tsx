@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { Post } from "../data/galleries";
+import { postAspect } from "../data/photos";
 import Caption from "./Caption";
 import styles from "./Gallery.module.css";
 import Photo from "./Photo";
@@ -25,8 +26,8 @@ export default function Lightbox({ post, onClose }: { post: Post | null; onClose
       }}
     >
       {post && (
-        <figure className={styles.large} style={{ "--aspect": post.aspect } as CSSProperties}>
-          <Photo post={post} eager />
+        <figure className={styles.large} style={{ "--aspect": postAspect(post) } as CSSProperties}>
+          <Photo post={post} large />
           <Caption post={post} />
           <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
             ×

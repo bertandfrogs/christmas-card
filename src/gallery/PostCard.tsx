@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Post } from "../data/galleries";
+import { postAspect } from "../data/photos";
 import Sticker from "../stickers/Sticker";
 import Caption from "./Caption";
 import styles from "./Gallery.module.css";
@@ -13,8 +14,9 @@ type Props = { post: Post; index: number; onOpen: () => void };
 /** One photo taped to the scrapbook page, with any sticker tucked behind a corner. */
 export default function PostCard({ post, index, onOpen }: Props) {
   const tilt = TILTS[index % TILTS.length];
-  const shape = post.aspect > 1.1 ? styles.landscape : post.aspect < 0.9 ? styles.portrait : styles.square;
-  const style = { "--tilt": `${tilt}deg`, "--aspect": post.aspect } as CSSProperties;
+  const aspect = postAspect(post);
+  const shape = aspect > 1.1 ? styles.landscape : aspect < 0.9 ? styles.portrait : styles.square;
+  const style = { "--tilt": `${tilt}deg`, "--aspect": aspect } as CSSProperties;
 
   return (
     <div className={`${styles.post} ${shape}`} style={style}>

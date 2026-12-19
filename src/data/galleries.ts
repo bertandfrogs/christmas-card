@@ -4,14 +4,17 @@ export type GalleryId = "selfies" | "birds" | "misc";
 
 export type Post = {
   id: string;
-  /** Image URL. Leave out to show a placeholder block. */
-  src?: string;
+  /**
+   * A photo processed by `npm run photos`, named by folder and file without the extension:
+   * "birds/great-blue-heron". Leave out to show a placeholder block.
+   */
+  photo?: string;
   /** Describes the photo for screen readers. */
   alt: string;
-  /** Handwritten line under the photo. */
-  caption: string;
-  /** Width / height. Used to size the print before the image loads. */
-  aspect: number;
+  /** Handwritten line under the photo. Optional: a bird can stand on its species label alone. */
+  caption?: string;
+  /** Width / height of the placeholder block. A real photo uses its own shape. */
+  aspect?: number;
   /** Small print under the caption, e.g. "March" or "Bear Lake · July". */
   meta?: string;
   /** Birds: species name, shown as a field-guide label. */
@@ -20,173 +23,414 @@ export type Post = {
   sticker?: { id: StickerId; corner: "tl" | "tr" | "bl" | "br" };
 };
 
-export type Gallery = {
-  id: GalleryId;
+/** A titled run of posts inside a gallery, such as one trip. */
+export type PostGroup = {
   title: string;
-  intro: string;
   posts: Post[];
 };
 
-const LANDSCAPE = 4 / 3;
-const PORTRAIT = 3 / 4;
-const SQUARE = 1;
+export type Gallery = {
+  id: GalleryId;
+  title: string;
+  /** Posts in display order. A group among them is shown as a sub-section with its own heading. */
+  posts: (Post | PostGroup)[];
+};
 
-// PLACEHOLDER content throughout: replace posts with real photos and captions.
+// Posts are in the order the photos were taken. Captions are DRAFTS made from the file names: rewrite them.
 export const GALLERIES: Gallery[] = [
   {
     id: "selfies",
     title: "Selfies",
-    intro: "PLACEHOLDER: one line introducing the selfies.",
     posts: [
       {
-        id: "selfie-1",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: PORTRAIT,
-        meta: "Month",
+        id: "christmas-family-selfie",
+        photo: "selfies/christmas-family-selfie",
+        alt: "A circle of family members looking down at the camera, with string lights overhead.",
+        caption: "Christmas lights with Spencer's family (last year, don't tell!)",
+        meta: "December 2025",
       },
       {
-        id: "selfie-2",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: SQUARE,
-        meta: "Month",
+        id: "lunch-at-adobe",
+        photo: "selfies/lunch-at-adobe",
+        alt: "Three people, Aaron Wilson (Spencer's dad), Spencer, and Sarah at a cafeteria table at Adobe with bowls of food.",
+        caption: "New Wednesday tradition: Lunch at Adobe with Spencer's dad.",
+        meta: "January",
         sticker: { id: "heart", corner: "tr" },
       },
       {
-        id: "selfie-3",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: LANDSCAPE,
-        meta: "Month",
+        id: "valentines-legos",
+        photo: "selfies/valentines-legos",
+        alt: "Sarah and Spencer at home behind a Lego model of a belted kingfisher",
+        caption: "LEGO kingfisher build for Valentines day.",
+        meta: "February",
       },
       {
-        id: "selfie-4",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: PORTRAIT,
-        meta: "Month",
+        id: "earth-day-trash",
+        photo: "selfies/earth-day-trash",
+        alt: "Sarah and Spencer outdoors holding up bags of collected litter.",
+        caption: "Earth Day trash pickup at Dry Creek Park",
+        meta: "April",
       },
       {
-        id: "selfie-5",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: LANDSCAPE,
-        meta: "Month",
+        id: "hiking-selfie",
+        photo: "selfies/hiking-selfie",
+        alt: "Selfie of Sarah and Spencer on a brushy hillside at sunset.",
+        caption: "Hiking selfie in Rock Canyon",
+        meta: "June",
       },
       {
-        id: "selfie-6",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: SQUARE,
-        meta: "Month",
+        id: "pride-festival",
+        photo: "selfies/pride-festival",
+        alt: "Selfie of Sarah and Spencer in sunglasses and hats under strings of rainbow flags.",
+        caption: "Pride festival in SLC",
+        meta: "June",
+      },
+      {
+        id: "legoland",
+        photo: "selfies/legoland",
+        alt: "Selfie of Sarah and Spencer in front of colorful Lego-built trees.",
+        caption: "Legoland!",
+        meta: "June",
+      },
+      {
+        id: "legoland-dragon",
+        photo: "selfies/legoland-dragon",
+        alt: "Spencer and Sarah with Spencer's family standing in front of a large red dragon statue at a castle.",
+        caption: "The Legoland dragon with Spencer's family.",
+      },
+      {
+        id: "davids-home",
+        photo: "selfies/davids-home",
+        alt: "Spencer and Sarah at the airport on either side of David. He's wearing his missionary attire.",
+        caption: "David's home!",
+        meta: "July",
+      },
+      {
+        id: "cedar-breaks",
+        photo: "selfies/cedar-breaks",
+        alt: "Sarah and Spencer sitting on a stone wall above a red rock canyon at sunset.",
+        caption: "Cedar Breaks canyon above Brian Head",
+        meta: "July",
+      },
+      {
+        id: "beach-ball-soccer",
+        photo: "selfies/beach-ball-soccer",
+        alt: "Spencer kicking a beach ball in the living room with his siblings.",
+        caption: "Beach ball soccer",
+        meta: "August",
+      },
+      {
+        id: "wedding-audio",
+        photo: "selfies/wedding-audio",
+        alt: "Sarah sitting behind a table of audio equipment.",
+        caption: "Sarah ran the audio for Isaac & Abigail Rampton's wedding.",
+        meta: "August",
+      },
+      {
+        id: "fav-birding-spot",
+        photo: "selfies/fav-birding-spot",
+        alt: "Selfie of Sarah and Spencer on a path beside a marshy lake under dramatic clouds.",
+        caption: "Utah Lake north shore trail: Sarah's favorite birding spot",
+        meta: "August",
+      },
+      {
+        id: "mb-family-night",
+        photo: "selfies/mb-family-night",
+        alt: "Sarah and Spencer eating on stadium bleachers with a crowd around them.",
+        caption: "Skyridge Marching Band family night",
+        meta: "September",
+      },
+      {
+        title: "East Coast trip",
+        posts: [
+          {
+            id: "virginia-ferry",
+            photo: "selfies/virginia-ferry",
+            alt: "Sarah, Spencer, Spencer's grandparents, and his Aunt all posing on a ferry deck with water behind them.",
+            caption: "Ferry ride in Virginia",
+            meta: "September",
+          },
+          {
+            id: "virginia-marsh",
+            photo: "selfies/virginia-marsh",
+            alt: "Selfie of Sarah and Spencer on a boardwalk in a golden marsh under gray clouds.",
+            caption: "Birding at the marsh in Virginia",
+            meta: "September",
+          },
+          {
+            id: "smithsonian",
+            photo: "selfies/smithsonian",
+            alt: "Selfie of Sarah and Spencer indoors with palm plants behind them.",
+            caption: "Taking a break at the Smithsonian Museum Natural History.",
+            meta: "September",
+          },
+          {
+            id: "ferry-daniel",
+            photo: "selfies/ferry-daniel",
+            alt: "Spencer and Sarah seated with Daniel on a small ferry, with white tent-like roofs on the waterfront behind.",
+            caption: "Taking the ferry in Baltimore with Daniel Woodfield",
+            meta: "September",
+          },
+          {
+            id: "visionary-art",
+            photo: "selfies/visionary-art",
+            alt: "Spencer, Sarah, and Daniel looking up at the camera from inside a rough wooden structure.",
+            caption: "Sculpture at the Museum of Visionary Art in Baltimore",
+            meta: "September",
+          },
+          {
+            id: "mirror-egg",
+            photo: "selfies/mirror-egg",
+            alt: "Spencer, Sarah, and Daniel reflected in a round mirror set in a mosaic sculpture.",
+            caption: "Mirror egg sculpture, also at the Visionary Art museum",
+            meta: "September",
+          },
+          {
+            id: "behind-you",
+            photo: "selfies/behind-you",
+            alt: "Close-up selfie of Spencer in a cap with Sarah peeking over his shoulder.",
+            caption: "Behind you!",
+            meta: "October",
+          },
+          {
+            id: "muddy-creek",
+            photo: "selfies/muddy-creek",
+            alt: "Selfie of Sarah and Spencer on a bridge over a muddy creek lined with shrubs.",
+            caption: "This creek in Cape May had a turtle in it (not pictured)",
+            meta: "October",
+          },
+          {
+            id: "observation-tower",
+            photo: "selfies/observation-tower",
+            alt: "Selfie of Sarah and Spencer above a coastal marsh and bay under a blue sky.",
+            caption: "Up on an observation tower at Edwin B. Forscythe National Wildlife Refuge",
+            meta: "October",
+          },
+          {
+            id: "moma-lizzie",
+            photo: "selfies/moma-lizzie",
+            alt: "Spencer, Sarah, Lizzie, and Joseph taking a selfie at night in front of the Museum of Modern Art in NYC.",
+            caption: "MoMA with Lizzie and Joseph",
+            meta: "October",
+          },
+          {
+            id: "bmw-bridges",
+            photo: "selfies/bmw-bridges",
+            alt: "Sarah, Spencer, and Brian taking a selfie on a waterfront promenade with a suspension bridge behind them.",
+            caption: "View south of Manhattan with Sarah's uncle Brian",
+            meta: "October",
+          },
+          {
+            id: "brian-stephanie-charlie",
+            photo: "selfies/brian-stephanie-charlie",
+            alt: "Sarah, Spencer, Brian, Stephanie, and Charlie squeezed into a selfie in a warmly lit restaurant.",
+            caption: "Out to eat with Brian, Stephanie and Charlie in NYC",
+            meta: "October",
+          },
+          {
+            id: "exhausted-subway",
+            photo: "selfies/exhausted-subway",
+            alt: "Sarah and Spencer making tired faces on a train platform.",
+            caption: "Waiting, exhausted, for the subway out of Manhattan",
+            meta: "October",
+          },
+          {
+            id: "public-library",
+            photo: "selfies/public-library",
+            alt: "Selfie of Sarah and Spencer in front of a brick and stone building with columns.",
+            caption: "Public library at Yale",
+            meta: "October",
+          },
+          {
+            id: "mushroom",
+            photo: "selfies/mushroom",
+            alt: "View from under a large mushroom cap, looking up at Sarah in a green jacket.",
+            caption: "Big mushroom, or small Sarah?",
+            meta: "October",
+          },
+          {
+            id: "seabirding",
+            photo: "selfies/seabirding",
+            alt: "Spencer taking a selfie on a gray beach in Cape Cod while Sarah photographs birds at sea through the binoculars",
+            caption: "Sarah capturing bird photos through the binoculars at Cape Cod",
+            meta: "October",
+          },
+        ],
+      },
+      {
+        id: "cornbellies",
+        photo: "selfies/cornbellies",
+        alt: "Selfie of Sarah and Spencer in front of a corn field under a pink sunset sky.",
+        caption: "Lost in the corn maze",
+        meta: "October",
+      },
+      {
+        id: "sarah-bday",
+        photo: "selfies/sarah-bday",
+        alt: "Sarah standing behind a birthday cake with lit candles in a kitchen.",
+        caption: "Sarah's 26'th",
+        meta: "October",
+      },
+      {
+        id: "andy-christine-group",
+        photo: "selfies/andy-christine-group",
+        alt: "A large family group of adults and children posing around a couch on the catio",
+        caption: "Andy and Christine in St. George",
+        meta: "Novemeber",
+      },
+      {
+        id: "smalleys",
+        photo: "selfies/smalleys",
+        alt: "Eight people and a small dog posing on a wooden deck.",
+        caption: "The Smalleys (plus Toby)",
+        meta: "November",
+      },
+      {
+        id: "skiing-1",
+        photo: "selfies/skiing-1",
+        alt: "Selfie of skiers in helmets and goggles at a busy ski area.",
+        caption: "Skiing on opening day with Alyssa and Andrew",
+        meta: "November",
+      },
+      {
+        id: "skiing-2",
+        photo: "selfies/skiing-2",
+        alt: "Selfie of three people in ski gear near a chairlift on a snowy day.",
+        caption: "More skiing, this time with Spencer's coworker, Evan",
+        meta: "December",
       },
     ],
   },
   {
     id: "birds",
     title: "Birds",
-    intro: "PLACEHOLDER: one line introducing the birds.",
     posts: [
       {
-        id: "bird-1",
-        alt: "Placeholder",
-        species: "Species name",
-        caption: "Caption goes here",
-        aspect: LANDSCAPE,
-        meta: "Place · Month",
+        id: "redheads",
+        photo: "birds/redheads",
+        alt: "A pair of redhead ducks swimming, one brown and one with a red head.",
+        species: "Redheads",
+        meta: "February",
         sticker: { id: "feather", corner: "bl" },
       },
       {
-        id: "bird-2",
-        alt: "Placeholder",
-        species: "Species name",
-        caption: "Caption goes here",
-        aspect: SQUARE,
-        meta: "Place · Month",
+        id: "great-horned-owl",
+        photo: "birds/great-horned-owl",
+        alt: "A great horned owl in bare branches, seen through a scope.",
+        species: "Great Horned Owl",
+        meta: "March",
       },
       {
-        id: "bird-3",
-        alt: "Placeholder",
-        species: "Species name",
-        caption: "Caption goes here",
-        aspect: LANDSCAPE,
-        meta: "Place · Month",
+        id: "turkey-vulture",
+        photo: "birds/turkey-vulture",
+        alt: "A turkey vulture perched on a bare branch against blue sky.",
+        species: "Turkey Vulture",
+        meta: "May",
       },
       {
-        id: "bird-4",
-        alt: "Placeholder",
-        species: "Species name",
-        caption: "Caption goes here",
-        aspect: PORTRAIT,
-        meta: "Place · Month",
+        id: "red-winged-blackbird",
+        photo: "birds/red-winged-blackbird",
+        alt: "A red-winged blackbird perched on a reed by the water.",
+        species: "Red-winged Blackbird",
+        meta: "May",
       },
       {
-        id: "bird-5",
-        alt: "Placeholder",
-        species: "Species name",
-        caption: "Caption goes here",
-        aspect: LANDSCAPE,
-        meta: "Place · Month",
+        id: "says-phoebe",
+        photo: "birds/says-phoebe",
+        alt: "A Say's phoebe perched on the tip of a branch.",
+        species: "Say's Phoebe",
+        meta: "July",
       },
       {
-        id: "bird-6",
-        alt: "Placeholder",
-        species: "Species name",
-        caption: "Caption goes here",
-        aspect: SQUARE,
-        meta: "Place · Month",
+        id: "red-tailed-hawk",
+        photo: "birds/red-tailed-hawk",
+        alt: "A red-tailed hawk perched on a rooftop antenna.",
+        species: "Red-tailed Hawk",
+        meta: "August",
+      },
+      {
+        id: "grebes",
+        photo: "birds/grebes",
+        alt: "Three western grebes swimming on calm gray water.",
+        species: "Western Grebes",
+        meta: "October",
+      },
+      {
+        id: "coopers-hawk",
+        photo: "birds/coopers-hawk",
+        alt: "A Cooper's hawk perched on a bare branch against blue sky.",
+        species: "Cooper's Hawk",
+        meta: "October",
+      },
+      {
+        id: "northern-flickers",
+        photo: "birds/northern-flickers",
+        alt: "Two northern flickers on bare tree trunks.",
+        species: "Northern Flickers",
+        meta: "October",
+      },
+      {
+        id: "belted-kingfisher",
+        photo: "birds/belted-kingfisher",
+        alt: "A belted kingfisher perched on a post in the water.",
+        species: "Belted Kingfisher",
+        meta: "November",
+      },
+      {
+        id: "black-capped-chickadee",
+        photo: "birds/black-capped-chickadee",
+        alt: "A black-capped chickadee clinging to dried seed heads.",
+        species: "Black-capped Chickadee",
+        meta: "November",
       },
     ],
   },
   {
     id: "misc",
     title: "Misc.",
-    intro:
-      "PLACEHOLDER: one line introducing projects, art and everything else.",
     posts: [
       {
-        id: "misc-1",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: SQUARE,
-        meta: "Month",
+        id: "desk",
+        photo: "misc/desk",
+        alt: "A desk with three monitors and glowing rainbow wall panels.",
+        caption: "Spencer's desk setup",
+        meta: "February",
       },
       {
-        id: "misc-2",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: LANDSCAPE,
-        meta: "Month",
+        id: "feed-them",
+        photo: "misc/feed-them",
+        alt: "A cardboard box packed with chips, granola bars and other snacks.",
+        caption: "We took charge of snacks at D&D with friends",
+        meta: "March",
       },
       {
-        id: "misc-3",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: PORTRAIT,
-        meta: "Month",
+        id: "keyboards",
+        photo: "misc/keyboards",
+        alt: "Two mechanical keyboards, one cream and pastel, one navy.",
+        caption: "New keycaps for my keyboards",
+        meta: "March",
         sticker: { id: "star", corner: "br" },
       },
       {
-        id: "misc-4",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: LANDSCAPE,
-        meta: "Month",
+        id: "world-cup-lego",
+        photo: "misc/world-cup-lego",
+        alt: "Two small Lego flags, Spain and Argentina, on a display shelf.",
+        caption: "We made flags for the World Cup Final at the Lego store.",
+        meta: "July",
       },
       {
-        id: "misc-5",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: SQUARE,
-        meta: "Month",
+        id: "deck-the-binos",
+        photo: "misc/deck-the-binos",
+        alt: "A binocular bag covered in bird pins and buttons.",
+        caption: "Deck the Binoculars",
+        meta: "November",
       },
       {
-        id: "misc-6",
-        alt: "Placeholder",
-        caption: "Caption goes here",
-        aspect: PORTRAIT,
-        meta: "Month",
+        id: "toby-snowy",
+        photo: "misc/toby-snowy",
+        alt: "A small red and white spaniel standing in snow, with snow on its nose.",
+        caption: "Snowy Toby",
+        meta: "December",
       },
     ],
   },

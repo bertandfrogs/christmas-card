@@ -27,12 +27,6 @@
   font: 750 clamp(3rem, 12vw, 4.2rem) / 1 var(--font-title);
 }
 
-.header p {
-  margin: 14px 0 0;
-  font-style: italic;
-  opacity: 0.8;
-}
-
 .board {
   display: flex;
   flex-wrap: wrap;
@@ -43,6 +37,21 @@
   margin: 0 auto;
   /* Wide enough that a sticker poking out past a photo stays on screen. */
   padding: 0 40px;
+}
+
+/* A titled group inside a gallery (one trip, say): a tinted band with its own heading, so it is clear where it starts and ends. */
+.group {
+  margin: 56px 0;
+  padding: 40px 0 56px;
+  border-block: 2px dashed color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.groupTitle {
+  margin: 0 0 40px;
+  padding: 0 24px;
+  font: 650 clamp(1.9rem, 8vw, 2.6rem) / 1.1 var(--font-title);
+  text-align: center;
 }
 
 /* A print and the sticker tucked behind it. */
