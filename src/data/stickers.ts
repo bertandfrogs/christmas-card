@@ -3,7 +3,7 @@ import heart from "../assets/stickers/heart.svg";
 import seal from "../assets/stickers/seal.svg";
 import star from "../assets/stickers/star.svg";
 
-/** Where a sticker lives. The sticker book groups by this. */
+/** Where a sticker hides. */
 export type StickerSection = "card" | "selfies" | "birds" | "misc" | "secret";
 
 export type StickerDef = {
@@ -17,14 +17,6 @@ export type StickerDef = {
   hints: [riddle: string, plain: string];
   /** Set false for art that should not get the white die-cut border (the wax seal). */
   dieCut?: boolean;
-};
-
-export const SECTION_TITLES: Record<StickerSection, string> = {
-  card: "The card",
-  selfies: "Selfies",
-  birds: "Birds",
-  misc: "Odds & ends",
-  secret: "Secret",
 };
 
 /**

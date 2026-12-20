@@ -103,16 +103,6 @@
   cursor: pointer;
 }
 
-.section h3 {
-  margin: 0 0 8px;
-  font: 600 1rem var(--font-body);
-}
-
-.section h3 span {
-  font-weight: 400;
-  opacity: 0.65;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
@@ -128,6 +118,8 @@
   justify-items: center;
   gap: 4px;
   width: 100%;
+  /* Found stickers (a div) and missing ones (a button) come out the same size. */
+  box-sizing: border-box;
   padding: 10px 6px 6px;
   border: 2px solid transparent;
   border-radius: 10px;

@@ -23,8 +23,8 @@ export default function Home() {
       <header className={styles.cover}>
         <div className={styles.card}>
           <h1>Merry Christmas!</h1>
-          {/* PLACEHOLDER: your note about the year. */}
-          <p>PLACEHOLDER: a short note about your year goes here.</p>
+          <p>This has been a great year for both of us! Spencer is working as a software developer at a startup here in Lehi called Paramify and Sarah's been doing frontend development for a math education website called Everybody Math. Sarah's been out birding as much as possible, while Spencer liked to go disc golfing. We took a trip together to the east coast in the fall, and you'll see several pictures of that below.</p>
+          <p>We hope you enjoy our virtual Christmas card! Don't forget to sign the virtual guestbook before you go. We've hidden a couple of secrets around the website, so keep your eyes peeled...</p>
           <p className={styles.signature}>Love, Sarah &amp; Spencer</p>
         </div>
         <p className={styles.tip}>

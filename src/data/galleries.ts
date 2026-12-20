@@ -43,13 +43,6 @@ export const GALLERIES: Gallery[] = [
     title: "Selfies",
     posts: [
       {
-        id: "christmas-family-selfie",
-        photo: "selfies/christmas-family-selfie",
-        alt: "A circle of family members looking down at the camera, with string lights overhead.",
-        caption: "Christmas lights with Spencer's family (last year, don't tell!)",
-        meta: "December 2025",
-      },
-      {
         id: "lunch-at-adobe",
         photo: "selfies/lunch-at-adobe",
         alt: "Three people, Aaron Wilson (Spencer's dad), Spencer, and Sarah at a cafeteria table at Adobe with bowls of food.",

@@ -1,12 +1,8 @@
 import { useRef, useState } from "react";
-import { SECTION_TITLES, STICKERS, type StickerId, type StickerSection } from "../data/stickers";
+import { STICKERS, type StickerId } from "../data/stickers";
 import { useStickers } from "./context";
 import StickerArt from "./StickerArt";
 import styles from "./StickerBook.module.css";
-
-const SECTIONS = (Object.keys(SECTION_TITLES) as StickerSection[])
-  .map((section) => ({ section, stickers: STICKERS.filter((s) => s.section === section) }))
-  .filter((group) => group.stickers.length > 0);
 
 /** The floating counter, and the book it opens: found stickers, and hints for the rest. */
 export default function StickerBook() {
@@ -73,38 +69,28 @@ export default function StickerBook() {
             </button>
           </header>
 
-          {SECTIONS.map(({ section, stickers }) => (
-            <section key={section} className={styles.section}>
-              <h3>
-                {SECTION_TITLES[section]}{" "}
-                <span>
-                  {stickers.filter((s) => has(s.id)).length} of {stickers.length}
-                </span>
-              </h3>
-              <ul className={styles.grid}>
-                {stickers.map((s) => (
-                  <li key={s.id}>
-                    {has(s.id) ? (
-                      <div className={styles.slot}>
-                        <StickerArt id={s.id} />
-                        <span className={styles.name}>{s.name}</span>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        className={`${styles.slot} ${styles.missing} ${hint?.id === s.id ? styles.asking : ""}`}
-                        onClick={() => askHint(s.id)}
-                        aria-label="Missing sticker. Show a hint."
-                      >
-                        <StickerArt id={s.id} silhouette />
-                        <span className={styles.name}>Hint?</span>
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+          <ul className={styles.grid}>
+            {STICKERS.map((s) => (
+              <li key={s.id}>
+                {has(s.id) ? (
+                  <div className={styles.slot}>
+                    <StickerArt id={s.id} />
+                    <span className={styles.name}>{s.name}</span>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className={`${styles.slot} ${styles.missing} ${hint?.id === s.id ? styles.asking : ""}`}
+                    onClick={() => askHint(s.id)}
+                    aria-label="Missing sticker. Show a hint."
+                  >
+                    <StickerArt id={s.id} silhouette />
+                    <span className={styles.name}>Hint?</span>
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
 
           <p className={styles.hint} role="status">
             {hinted
