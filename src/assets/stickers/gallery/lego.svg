@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="17.47357mm"
-   height="11.04552mm"
-   viewBox="0 0 17.47357 11.04552"
+   width="15.273506mm"
+   height="8.8459053mm"
+   viewBox="0 0 15.273506 8.8459053"
    version="1.1"
    id="svg1"
    xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -35,11 +35,7 @@
   </defs>
   <g
      id="layer6"
-     transform="translate(-177.47935,-133.14955)">
-    <path
-       id="rect61-6"
-       style="fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
-       d="m 181.83811,134.24955 c -0.18358,0 -0.33125,0.14766 -0.33125,0.33125 v 0.87746 h -2.88251 c -0.0249,0 -0.045,0.0206 -0.045,0.0455 v 7.54631 c 0,0.0249 0.02,0.045 0.045,0.045 h 15.18357 c 0.0249,0 0.045,-0.02 0.045,-0.045 v -7.54631 c 0,-0.0249 -0.02,-0.0455 -0.045,-0.0455 h -2.87993 v -0.84852 c 0,-0.17477 -0.14045,-0.31575 -0.31522,-0.31575 h -2.04225 c -0.17477,0 -0.31523,0.14098 -0.31523,0.31575 v 0.84852 h -4.0752 v -0.87746 c 0,-0.18359 -0.14818,-0.33125 -0.33177,-0.33125 z" />
+     transform="translate(-178.60832,-134.24541)">
     <rect
        style="fill:#e71e25;fill-opacity:1;stroke:none;stroke-width:0.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
        id="rect61"

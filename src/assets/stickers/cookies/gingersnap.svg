@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="36.722034mm"
-   height="34.72316mm"
-   viewBox="0 0 36.722034 34.72316"
+   width="34.864933mm"
+   height="32.868408mm"
+   viewBox="0 0 34.864933 32.868408"
    version="1.1"
    id="svg1"
    xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -36,12 +36,12 @@
   </defs>
   <g
      id="layer1"
-     transform="translate(-6.3132835,-6.8678531)">
+     transform="translate(-7.2426152,-7.7952244)">
     <g
        id="g43"
        style="display:inline">
       <path
-         style="fill:url(#radialGradient34);fill-opacity:1;stroke:#ffffff;stroke-width:2.1;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1;paint-order:stroke fill markers"
+         style="fill:url(#radialGradient34);fill-opacity:1;stroke:none;stroke-width:2.1;stroke-linecap:square;stroke-linejoin:round;stroke-opacity:1;paint-order:stroke fill markers"
          d="M 12.96,12.24 C 15.805063,9.5789622 19.685851,8.1587443 23.575692,7.9474596 27.465533,7.7361748 31.361222,8.6755103 34.92,10.26 c 2.336639,1.040352 4.560809,2.367247 6.465002,4.074954 1.904193,1.707707 3.483141,3.806996 4.424998,6.185046 1.038497,2.622051 1.27682,5.537781 0.797978,8.317051 C 46.129136,31.616321 44.946195,34.257315 43.29,36.54 39.699,41.48937 33.821255,44.682297 27.719999,45.09 24.287908,45.319342 20.790441,44.698265 17.687409,43.214001 14.584378,41.729737 11.888641,39.375861 10.08,36.45 7.3010641,31.95448 6.7421207,26.280757 8.01,21.15 c 0.826509,-3.344653 2.433816,-6.556568 4.95,-8.91 z"
          id="path3"
          transform="matrix(0.8831226,0,0,0.8831226,0.73788017,0.80269683)" />

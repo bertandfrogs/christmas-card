@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="25.429913mm"
-   height="24.32729mm"
-   viewBox="0 0 25.429913 24.32729"
+   width="21.801931mm"
+   height="20.70079mm"
+   viewBox="0 0 21.801931 20.70079"
    version="1.1"
    id="svg1"
    xmlns="http://www.w3.org/2000/svg"
@@ -13,11 +13,7 @@
      id="defs1" />
   <g
      id="layer7"
-     transform="translate(-123.78599,-164.7657)">
-    <path
-       id="path64"
-       style="fill:#ffffff;stroke-width:0.292563;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke fill markers"
-       d="m 149.21473,177.12034 c -0.0894,8.71545 -5.36027,11.97265 -12.81668,11.97265 -7.45642,0 -12.53183,-2.97646 -12.61139,-12.11156 -0.0698,-8.01891 5.36027,-12.21573 12.8167,-12.21573 7.45641,0 12.70284,3.43083 12.61137,12.35464 z" />
+     transform="translate(-125.46702,-166.47521)">
     <ellipse
        style="fill:#45381e;fill-opacity:1;stroke:#3c311b;stroke-width:2.10974;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
        id="path63"

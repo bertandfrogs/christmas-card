@@ -84,6 +84,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Selfie of Sarah and Spencer in front of colorful Lego-built trees.",
         caption: "Legoland!",
         meta: "June",
+        sticker: { id: "lego", corner: "br" },
       },
       {
         id: "legoland-dragon",
@@ -154,7 +155,8 @@ export const GALLERIES: Gallery[] = [
             id: "smithsonian",
             photo: "selfies/smithsonian",
             alt: "Selfie of Sarah and Spencer indoors with palm plants behind them.",
-            caption: "Taking a break at the Smithsonian Museum Natural History.",
+            caption:
+              "Taking a break at the Smithsonian Museum Natural History.",
             meta: "September",
           },
           {
@@ -196,7 +198,8 @@ export const GALLERIES: Gallery[] = [
             id: "observation-tower",
             photo: "selfies/observation-tower",
             alt: "Selfie of Sarah and Spencer above a coastal marsh and bay under a blue sky.",
-            caption: "Up on an observation tower at Edwin B. Forscythe National Wildlife Refuge",
+            caption:
+              "Up on an observation tower at Edwin B. Forscythe National Wildlife Refuge",
             meta: "October",
           },
           {
@@ -245,7 +248,8 @@ export const GALLERIES: Gallery[] = [
             id: "seabirding",
             photo: "selfies/seabirding",
             alt: "Spencer taking a selfie on a gray beach in Cape Cod while Sarah photographs birds at sea through the binoculars",
-            caption: "Sarah capturing bird photos through the binoculars at Cape Cod",
+            caption:
+              "Sarah capturing bird photos through the binoculars at Cape Cod",
             meta: "October",
           },
         ],
