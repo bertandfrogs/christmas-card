@@ -20,6 +20,17 @@
   rotate: -0.8deg;
   text-align: left;
   text-indent: 30px;
+  /* For the holly sticker on the corner. */
+  position: relative;
+}
+
+/* Sits over the card's top right corner, hanging a little off the edge. */
+.holly {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  z-index: 1;
+  text-indent: 0;
 }
 
 .card h1 {

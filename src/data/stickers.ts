@@ -149,8 +149,8 @@ export const STICKERS = [
     id: "holly",
     name: "Holly",
     art: holly,
-    section: "misc",
-    hints: ["Yowch! prickly!", "PLACEHOLDER: where this one hides."],
+    section: "card",
+    hints: ["Yowch! prickly!", "Peel the holly off the top right corner of the Christmas card."],
   },
   {
     id: "present",

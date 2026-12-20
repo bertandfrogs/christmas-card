@@ -114,6 +114,11 @@
   left: 44%;
 }
 
+/* Lets a sticker stuck on the photo be placed by percentages of the photo, not the whole print. */
+.photoWrap {
+  position: relative;
+}
+
 .open {
   display: block;
   width: 100%;
@@ -197,6 +202,13 @@
 .br {
   bottom: -40px;
   right: -40px;
+}
+
+/* A sticker stuck on top of the photo, centred on its x/y point. */
+.stuck {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
 }
 
 .lightbox {

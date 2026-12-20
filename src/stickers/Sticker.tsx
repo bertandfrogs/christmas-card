@@ -12,11 +12,13 @@ type Props = {
   /** Resting rotation in degrees. */
   tilt?: number;
   className?: string;
+  /** Extra inline styles, e.g. a position or opacity. */
+  style?: CSSProperties;
   onPeelStart?: () => void;
 };
 
 /** A sticker hidden on the page. Tap it to peel it off into the sticker book. */
-export default function Sticker({ id, size = 64, tilt = 0, className = "", onPeelStart }: Props) {
+export default function Sticker({ id, size = 64, tilt = 0, className = "", style: extraStyle, onPeelStart }: Props) {
   const { has, collect } = useStickers();
   const [peeling, setPeeling] = useState(false);
   const artRef = useRef<HTMLImageElement>(null);
@@ -35,6 +37,7 @@ export default function Sticker({ id, size = 64, tilt = 0, className = "", onPee
   };
 
   const style = {
+    ...extraStyle,
     "--size": typeof size === "number" ? `${size}px` : size,
     "--tilt": `${tilt}deg`,
   } as CSSProperties;

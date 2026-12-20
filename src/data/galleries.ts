@@ -19,9 +19,31 @@ export type Post = {
   meta?: string;
   /** Birds: species name, shown as a field-guide label. */
   species?: string;
-  /** A sticker tucked behind this photo. */
-  sticker?: { id: StickerId; corner: "tl" | "tr" | "bl" | "br" };
+  /** A sticker hidden on this post: tucked behind a corner, or stuck on the photo. */
+  sticker?: PostSticker;
 };
+
+/** A sticker hidden on a post. Give it either a `corner` or an `on` position, not both. */
+export type PostSticker = {
+  id: StickerId;
+  /** 0 to 1. Lower blends the sticker in. Defaults to 1. */
+  opacity?: number;
+  /** Width and height in pixels. Defaults to 76 behind a corner, 60 on the photo. */
+  size?: number;
+  /** Rotation in degrees. Defaults to a tilt worked out from the print's own tilt. */
+  tilt?: number;
+} & (
+  | {
+      /** Peeks out from behind this corner of the print. */
+      corner: "tl" | "tr" | "bl" | "br";
+      on?: never;
+    }
+  | {
+      /** Stuck on the photo, centred here. x and y are percentages of the photo's width and height. */
+      on: { x: number; y: number };
+      corner?: never;
+    }
+);
 
 /** A titled run of posts inside a gallery, such as one trip. */
 export type PostGroup = {
@@ -77,6 +99,12 @@ export const GALLERIES: Gallery[] = [
         alt: "Selfie of Sarah and Spencer in sunglasses and hats under strings of rainbow flags.",
         caption: "Pride festival in SLC",
         meta: "June",
+        sticker: {
+          id: "pride",
+          on: { x: 85, y: 70 },
+          tilt: 3,
+          opacity: 0.5,
+        },
       },
       {
         id: "legoland",
@@ -84,13 +112,13 @@ export const GALLERIES: Gallery[] = [
         alt: "Selfie of Sarah and Spencer in front of colorful Lego-built trees.",
         caption: "Legoland!",
         meta: "June",
-        sticker: { id: "lego", corner: "br" },
       },
       {
         id: "legoland-dragon",
         photo: "selfies/legoland-dragon",
         alt: "Spencer and Sarah with Spencer's family standing in front of a large red dragon statue at a castle.",
         caption: "The Legoland dragon with Spencer's family.",
+        sticker: { id: "lego", corner: "br" },
       },
       {
         id: "davids-home",
@@ -172,6 +200,7 @@ export const GALLERIES: Gallery[] = [
             alt: "Spencer, Sarah, and Daniel looking up at the camera from inside a rough wooden structure.",
             caption: "Sculpture at the Museum of Visionary Art in Baltimore",
             meta: "September",
+            sticker: { id: "star", corner: "br" },
           },
           {
             id: "mirror-egg",
@@ -243,6 +272,7 @@ export const GALLERIES: Gallery[] = [
             alt: "View from under a large mushroom cap, looking up at Sarah in a green jacket.",
             caption: "Big mushroom, or small Sarah?",
             meta: "October",
+            sticker: { id: "mushroom", on: { x: 20, y: 90 }, tilt: -25 },
           },
           {
             id: "seabirding",
@@ -251,6 +281,7 @@ export const GALLERIES: Gallery[] = [
             caption:
               "Sarah capturing bird photos through the binoculars at Cape Cod",
             meta: "October",
+            sticker: { id: "binoculars", corner: "bl" },
           },
         ],
       },
@@ -267,13 +298,14 @@ export const GALLERIES: Gallery[] = [
         alt: "Sarah standing behind a birthday cake with lit candles in a kitchen.",
         caption: "Sarah's 26'th",
         meta: "October",
+        sticker: { id: "present", corner: "br" },
       },
       {
         id: "andy-christine-group",
         photo: "selfies/andy-christine-group",
         alt: "A large family group of adults and children posing around a couch on the catio",
         caption: "Andy and Christine in St. George",
-        meta: "Novemeber",
+        meta: "November",
       },
       {
         id: "smalleys",
@@ -316,6 +348,7 @@ export const GALLERIES: Gallery[] = [
         alt: "A great horned owl in bare branches, seen through a scope.",
         species: "Great Horned Owl",
         meta: "March",
+        sticker: { id: "owl", corner: "tr" },
       },
       {
         id: "turkey-vulture",
@@ -330,6 +363,7 @@ export const GALLERIES: Gallery[] = [
         alt: "A red-winged blackbird perched on a reed by the water.",
         species: "Red-winged Blackbird",
         meta: "May",
+        sticker: { id: "blackbird", on: { x: 51, y: 44 }, size: 85, tilt: 0 },
       },
       {
         id: "says-phoebe",
@@ -346,13 +380,6 @@ export const GALLERIES: Gallery[] = [
         meta: "August",
       },
       {
-        id: "grebes",
-        photo: "birds/grebes",
-        alt: "Three western grebes swimming on calm gray water.",
-        species: "Western Grebes",
-        meta: "October",
-      },
-      {
         id: "coopers-hawk",
         photo: "birds/coopers-hawk",
         alt: "A Cooper's hawk perched on a bare branch against blue sky.",
@@ -365,6 +392,14 @@ export const GALLERIES: Gallery[] = [
         alt: "Two northern flickers on bare tree trunks.",
         species: "Northern Flickers",
         meta: "October",
+      },
+      {
+        id: "grebes",
+        photo: "birds/grebes",
+        alt: "Three western grebes swimming on calm gray water.",
+        species: "Western Grebes",
+        meta: "October",
+        sticker: { id: "grebe", on: { x: 39, y: 35 }, size: 55, tilt: -4 },
       },
       {
         id: "belted-kingfisher",
@@ -392,6 +427,7 @@ export const GALLERIES: Gallery[] = [
         alt: "A desk with three monitors and glowing rainbow wall panels.",
         caption: "Spencer's desk setup",
         meta: "February",
+        sticker: { id: "lights", corner: "tl" },
       },
       {
         id: "feed-them",
@@ -399,6 +435,7 @@ export const GALLERIES: Gallery[] = [
         alt: "A cardboard box packed with chips, granola bars and other snacks.",
         caption: "We took charge of snacks at D&D with friends",
         meta: "March",
+        sticker: { id: "oreo", corner: "br" },
       },
       {
         id: "keyboards",
@@ -406,7 +443,6 @@ export const GALLERIES: Gallery[] = [
         alt: "Two mechanical keyboards, one cream and pastel, one navy.",
         caption: "New keycaps for my keyboards",
         meta: "March",
-        sticker: { id: "star", corner: "br" },
       },
       {
         id: "world-cup-lego",
