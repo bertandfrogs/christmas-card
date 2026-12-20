@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, Outlet, useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import { GALLERIES } from "../data/galleries";
 import GallerySection from "../gallery/GallerySection";
 import Sticker from "../stickers/Sticker";
@@ -49,7 +49,6 @@ export default function Home() {
       </section>
 
       {/* The guestbook, when its link is open. */}
-      <Outlet />
     </div>
   );
 }

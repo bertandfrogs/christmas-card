@@ -1,116 +1,56 @@
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-sizing: border-box;
-  height: var(--nav-height);
-  padding: 0 var(--padding);
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  background-color: var(--color-holly);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+/* A ribbon across the top of every page, with a scalloped lower edge. It scrolls away with the page. */
+.trim {
+  height: var(--trim-height);
+  background:
+    /* A row of stitches along the band. */
+    repeating-linear-gradient(90deg, var(--color-gold) 0 8px, transparent 8px 16px) 0 9px / 100% 2px no-repeat,
+    /* The band itself. */
+    linear-gradient(var(--color-holly), var(--color-holly)) 0 0 / 100% 20px no-repeat,
+    /* The scallops hanging below it. */
+    radial-gradient(circle at 50% 0, var(--color-holly) 0 11px, transparent 11.5px) 50% 20px / 26px 12px repeat-x;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
 }
 
-.links {
-  display: flex;
-  align-items: center;
-  gap: var(--padding);
-}
-
-.link {
-  padding: 10px 2px;
+/* The way back to the scrapbook. It matches the guestbook and sticker book buttons in the opposite corner. */
+.home {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 800;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  background: var(--color-holly);
   color: var(--color-white);
-  font-size: large;
-  text-decoration: none;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
+  touch-action: manipulation;
+  transition: scale 150ms ease-out;
 }
 
-.link:hover {
-  text-decoration: underline;
+.home:hover {
+  scale: 1.08;
 }
 
-.link:focus-visible,
-.toggle:focus-visible {
-  outline: 2px solid var(--color-white);
-  outline-offset: 2px;
+.home:focus-visible {
+  outline: 3px solid var(--color-ice-3);
+  outline-offset: 3px;
 }
 
-.toggle {
-  display: none;
-}
-
-/* Narrow screens: the links move into a menu that drops down from the bar. */
-@media (max-width: 700px) {
-  .toggle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    width: 44px;
-    height: 44px;
-    margin-left: auto;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--color-white);
-    cursor: pointer;
-  }
-
-  .bar {
-    width: 26px;
-    height: 3px;
-    border-radius: 2px;
-    background: currentColor;
-    transition:
-      transform 200ms ease-out,
-      opacity 200ms ease-out;
-  }
-
-  /* The three bars turn into an X. */
-  .toggle[aria-expanded="true"] .bar:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
-  }
-
-  .toggle[aria-expanded="true"] .bar:nth-child(2) {
-    opacity: 0;
-  }
-
-  .toggle[aria-expanded="true"] .bar:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
-  }
-
-  .links {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    max-height: calc(100dvh - var(--nav-height));
-    overflow-y: auto;
-    padding-bottom: 10px;
-    background-color: var(--color-holly);
-    box-shadow: 0 6px 8px rgb(0 0 0 / 0.25);
-  }
-
-  .links.open {
-    display: flex;
-  }
-
-  .link {
-    padding: 12px var(--padding);
-  }
-
-  .link:focus-visible {
-    outline-offset: -4px;
-  }
+.home svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bar {
+  .home {
     transition: none;
   }
 }

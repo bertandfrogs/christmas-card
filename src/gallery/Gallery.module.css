@@ -1,7 +1,7 @@
 .section {
   --accent: var(--color-holly);
   padding: 56px 0 40px;
-  scroll-margin-top: var(--nav-height);
+  scroll-margin-top: var(--padding);
 }
 
 .birds {
@@ -169,8 +169,15 @@
   color: var(--accent);
 }
 
+/* Handwriting on ruled lines, like an index card: one rule under each line, as in the guestbook. */
 .caption {
-  font: 1.55rem/1.1 var(--font-hand);
+  --rule: 1.3em;
+  font: 1.55rem / var(--rule) var(--font-hand);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--rule) - 1px),
+    rgb(35 39 46 / 0.16) calc(var(--rule) - 1px) var(--rule)
+  );
 }
 
 .meta {

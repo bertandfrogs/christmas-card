@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
+import { usePageLocation } from "../guestbook/overlay";
 import cookie from "../assets/stickers/cookies/gingersnap.svg";
 import { SEAL_ID } from "../data/stickers";
 import { useStickers } from "../stickers/context";
@@ -34,7 +35,7 @@ function remember(dismissed: boolean): void {
  */
 export default function TreatBanner() {
   const { has } = useStickers();
-  const { pathname } = useLocation();
+  const { pathname } = usePageLocation();
   const [dismissed, setDismissed] = useState(wasDismissed);
   const cardOpen = has(SEAL_ID);
 

@@ -4,7 +4,7 @@
   max-width: 640px;
   margin: 0 auto;
   /* The last number is the space between the policy and the footer. */
-  padding: var(--padding) calc(var(--padding) * 2) 72px;
+  padding: 56px calc(var(--padding) * 2) 72px;
 }
 
 .header {

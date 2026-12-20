@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { GUESTBOOK_PATH, usePageLocation, type OverlayState } from "./overlay";
 import { SEAL_ID } from "../data/stickers";
 import { useStickers } from "../stickers/context";
 import styles from "./Guestbook.module.css";
@@ -6,11 +7,13 @@ import styles from "./Guestbook.module.css";
 /** The floating button, above the sticker book's, that opens the guestbook from anywhere. */
 export default function GuestbookButton() {
   const { has } = useStickers();
+  // The page it is opened from stays on show beneath the guestbook.
+  const state: OverlayState = { background: usePageLocation() };
   // Like the sticker book button, it appears once the envelope has been opened.
   if (!has(SEAL_ID)) return null;
 
   return (
-    <Link className={styles.opener} to="/guestbook" aria-label="Guestbook">
+    <Link className={styles.opener} to={GUESTBOOK_PATH} state={state} aria-label="Guestbook">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         {/* A notepad bound at the top: the pad, its rings, and three ruled lines. */}
         <rect x="5" y="4.5" width="14" height="16.5" rx="2" />
