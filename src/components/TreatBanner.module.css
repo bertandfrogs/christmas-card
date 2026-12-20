@@ -1,0 +1,80 @@
+/* Sits across the bottom of the screen, over the floating buttons, like the banners it is making fun of. */
+.banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+  padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+  border-top: 2px dashed var(--color-gold);
+  background: var(--color-navy);
+  color: var(--color-white);
+  box-shadow: 0 -6px 18px rgb(0 0 0 / 0.35);
+  /* Waits for the card to finish opening, then slides up. */
+  animation: rise 500ms ease-out 1600ms both;
+}
+
+@keyframes rise {
+  from {
+    translate: 0 110%;
+  }
+}
+
+.cookie {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.banner p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.view,
+.ignore {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 9px 18px;
+  border: 2px solid var(--color-gold);
+  border-radius: 999px;
+  font: 600 1rem var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.view {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.ignore {
+  background: none;
+  color: inherit;
+}
+
+.view:focus-visible,
+.ignore:focus-visible {
+  outline: 3px solid var(--color-ice-3);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}

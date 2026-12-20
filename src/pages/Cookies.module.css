@@ -1,0 +1,195 @@
+.cookies {
+  display: grid;
+  gap: 28px;
+  max-width: 640px;
+  margin: 0 auto;
+  /* The last number is the space between the policy and the footer. */
+  padding: var(--padding) calc(var(--padding) * 2) 72px;
+}
+
+.header {
+  text-align: center;
+}
+
+.header h1 {
+  margin: 16px 0 10px;
+  font: 700 clamp(2rem, 9vw, 3rem) / 1.05 var(--font-title);
+  color: light-dark(var(--color-holly), var(--color-gold));
+}
+
+.header p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.consent {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+
+/* The baking tray: a metal sheet lined with parchment. */
+.tray {
+  --cookie: clamp(64px, 20vw, 96px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--cookie), 1fr));
+  gap: 14px 10px;
+  justify-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 22px 16px;
+  list-style: none;
+  border: 8px solid #9aa3ab;
+  border-radius: 18px;
+  background: #f3ead8;
+  box-shadow:
+    inset 0 2px 8px rgb(0 0 0 / 0.25),
+    0 8px 20px rgb(0 0 0 / 0.25);
+}
+
+.tray li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--cookie);
+  height: var(--cookie);
+}
+
+/* What a cookie leaves behind. They appear once the cookie is gone. */
+.crumbs {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 45% 60%, #b9853f 0 3px, transparent 3.5px),
+    radial-gradient(circle at 54% 44%, #c99a55 0 2px, transparent 2.5px),
+    radial-gradient(circle at 57% 62%, #b9853f 0 2.5px, transparent 3px),
+    radial-gradient(circle at 48% 38%, #d8b06e 0 1.5px, transparent 2px);
+}
+
+.cookie {
+  position: relative;
+  width: var(--cookie);
+  height: var(--cookie);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale 300ms ease-in,
+    opacity 300ms ease-in;
+}
+
+.cookie img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* The same shadow the sticker cookies have, so they all look alike on the tray. */
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.4));
+}
+
+.cookie:hover:not(:disabled) {
+  scale: 1.08;
+}
+
+.cookie:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.eaten {
+  scale: 0;
+  opacity: 0;
+  cursor: default;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0;
+  font: 1.6rem / 1.2 var(--font-hand);
+  text-align: center;
+}
+
+/* The buttons stay side by side on a narrow screen: the words wrap inside them instead. */
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 8px;
+  /* A little wider than the text column, to give the words room on the narrowest phones. */
+  width: calc(100% + 32px);
+  margin-inline: -16px;
+}
+
+.accept,
+.reject {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 260px;
+  min-height: 48px;
+  padding: 8px;
+  border-radius: 16px;
+  font: 600 clamp(0.8rem, 3.8vw, 1.05rem) / 1.2 var(--font-body);
+  text-wrap: balance;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.accept {
+  border: 2px solid var(--color-gold);
+  background: var(--color-pine);
+  color: var(--color-white);
+}
+
+.reject {
+  border: 2px solid currentColor;
+  background: none;
+  color: inherit;
+}
+
+.accept:focus-visible,
+.reject:focus-visible {
+  outline: 3px solid var(--color-ice-3);
+  outline-offset: 3px;
+}
+
+.policy {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.policy dt {
+  margin-top: 18px;
+  font: 700 1.2rem / 1.2 var(--font-title);
+}
+
+.policy dd {
+  margin: 4px 0 0;
+}
+
+/* A button that reads as a link in the middle of a sentence. */
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: light-dark(var(--color-holly), var(--color-gold));
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--color-ice-3);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie {
+    transition: none;
+  }
+}

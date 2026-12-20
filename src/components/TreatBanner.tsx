@@ -1,0 +1,68 @@
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router";
+import cookie from "../assets/stickers/cookies/gingersnap.svg";
+import { SEAL_ID } from "../data/stickers";
+import { useStickers } from "../stickers/context";
+import styles from "./TreatBanner.module.css";
+
+const KEY = "christmas-card:v1:cookie-banner";
+
+function wasDismissed(): boolean {
+  try {
+    return localStorage.getItem(KEY) === "dismissed";
+  } catch {
+    return false;
+  }
+}
+
+function remember(dismissed: boolean): void {
+  try {
+    if (dismissed) localStorage.setItem(KEY, "dismissed");
+    else localStorage.removeItem(KEY);
+  } catch {
+    // Without storage the banner simply comes back on the next visit.
+  }
+}
+
+/**
+ * NAMING: this file is deliberately not called "CookieBanner". Ad and annoyance blockers
+ * (uBlock Origin and the like) block any file whose address looks like a cookie banner,
+ * and in development every file is fetched by name, so the whole site went blank.
+ *
+ * A joke on cookie consent banners: this site's cookies are the Christmas kind.
+ * It leads to the Cookies page, where cookie stickers are hidden.
+ */
+export default function TreatBanner() {
+  const { has } = useStickers();
+  const { pathname } = useLocation();
+  const [dismissed, setDismissed] = useState(wasDismissed);
+  const cardOpen = has(SEAL_ID);
+
+  // "Start over" in the sticker book seals the card again, and brings the banner back with it.
+  if (!cardOpen && dismissed) setDismissed(false);
+  useEffect(() => {
+    if (!cardOpen) remember(false);
+  }, [cardOpen]);
+
+  const dismiss = () => {
+    remember(true);
+    setDismissed(true);
+  };
+
+  if (!cardOpen || dismissed || pathname === "/cookies") return null;
+
+  return (
+    <aside className={styles.banner} aria-label="Christmas cookie notice">
+      <img className={styles.cookie} src={cookie} alt="" />
+      <p>This site uses Christmas Cookies.</p>
+      <div className={styles.buttons}>
+        <Link className={styles.view} to="/cookies" onClick={dismiss}>
+          View Christmas Cookie policy
+        </Link>
+        <button type="button" className={styles.ignore} onClick={dismiss}>
+          Ignore
+        </button>
+      </div>
+    </aside>
+  );
+}

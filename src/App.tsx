@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router";
+import TreatBanner from "./components/TreatBanner";
 import Footer from "./components/Footer";
 import GuestbookButton from "./guestbook/GuestbookButton";
 import GuestbookDialog from "./guestbook/GuestbookDialog";
@@ -52,6 +53,7 @@ function App() {
         </EnvelopeGate>
         <StickerBook />
         <GuestbookButton />
+        <TreatBanner />
       </Router>
     </StickerProvider>
   );
