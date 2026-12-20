@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="17.47357mm"
+   height="11.04552mm"
+   viewBox="0 0 17.47357 11.04552"
+   version="1.1"
+   id="svg1"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient61">
+      <stop
+         style="stop-color:#e71e25;stop-opacity:1;"
+         offset="0"
+         id="stop61" />
+      <stop
+         style="stop-color:#f3555c;stop-opacity:1;"
+         offset="1"
+         id="stop62" />
+    </linearGradient>
+    <linearGradient
+       xlink:href="#linearGradient61"
+       id="linearGradient62"
+       x1="156.0712"
+       y1="190.08369"
+       x2="153.41896"
+       y2="175.04219"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(31.5,-43.29)" />
+  </defs>
+  <g
+     id="layer6"
+     transform="translate(-177.47935,-133.14955)">
+    <path
+       id="rect61-6"
+       style="fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       d="m 181.83811,134.24955 c -0.18358,0 -0.33125,0.14766 -0.33125,0.33125 v 0.87746 h -2.88251 c -0.0249,0 -0.045,0.0206 -0.045,0.0455 v 7.54631 c 0,0.0249 0.02,0.045 0.045,0.045 h 15.18357 c 0.0249,0 0.045,-0.02 0.045,-0.045 v -7.54631 c 0,-0.0249 -0.02,-0.0455 -0.045,-0.0455 h -2.87993 v -0.84852 c 0,-0.17477 -0.14045,-0.31575 -0.31522,-0.31575 h -2.04225 c -0.17477,0 -0.31523,0.14098 -0.31523,0.31575 v 0.84852 h -4.0752 v -0.87746 c 0,-0.18359 -0.14818,-0.33125 -0.33177,-0.33125 z" />
+    <rect
+       style="fill:#e71e25;fill-opacity:1;stroke:none;stroke-width:0.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect61"
+       width="2.6728635"
+       height="2.6728635"
+       x="181.53575"
+       y="134.24541"
+       ry="0.3313764" />
+    <rect
+       style="fill:#e71e25;fill-opacity:1;stroke:none;stroke-width:0.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect61-3"
+       width="2.6728635"
+       height="2.6728635"
+       x="188.28398"
+       y="134.2901"
+       ry="0.31546587" />
+    <rect
+       style="fill:url(#linearGradient62);stroke:none;stroke-width:0.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect60"
+       width="15.273506"
+       height="7.6367531"
+       x="178.60832"
+       y="135.45456"
+       ry="0.044999693" />
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="32.018433mm"
+   height="30.857317mm"
+   viewBox="0 0 32.018433 30.857317"
+   version="1.1"
+   id="svg1"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient79">
+      <stop
+         style="stop-color:#eacca0;stop-opacity:1;"
+         offset="0"
+         id="stop79" />
+      <stop
+         style="stop-color:#a07533;stop-opacity:1;"
+         offset="1"
+         id="stop80" />
+    </linearGradient>
+    <radialGradient
+       xlink:href="#linearGradient79"
+       id="radialGradient80"
+       cx="135.62859"
+       cy="215.12167"
+       fx="135.62859"
+       fy="215.12167"
+       r="15.846338"
+       gradientTransform="matrix(1,0,0,0.30952695,0,148.53572)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     id="layer10"
+     transform="translate(-119.78225,-208.37201)">
+    <path
+       id="path77"
+       style="fill:#fbdaae;fill-opacity:1;stroke-width:2.41456;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke fill markers"
+       d="m 140.38897,229.42079 c 0,8.82194 -2.10392,9.80854 -4.81025,9.80854 -2.70633,0 -4.99025,-0.9866 -4.99025,-9.80854 0,-8.82194 2.19392,-15.97354 4.90025,-15.97354 2.70633,0 4.90025,7.1516 4.90025,15.97354 z" />
+    <path
+       id="path77-9"
+       style="fill:#dab078;fill-opacity:1;stroke-width:2.41456;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke fill markers"
+       transform="rotate(90.622762)"
+       d="m 221.50141,-138.50862 c -0.0753,6.27741 -3.65409,16.30763 -6.36042,16.30763 -2.70633,0 -4.90025,-7.1516 -4.90025,-15.97354 0,-8.82194 2.19392,-15.97354 4.90025,-15.97354 2.70633,0 6.41125,11.40161 6.36042,15.63945 z" />
+    <path
+       id="path77-9-6"
+       style="fill:url(#radialGradient80);stroke-width:2.3734;stroke-linecap:round;stroke-linejoin:round;paint-order:stroke fill markers"
+       d="m 135.73622,220.01883 c -8.52319,-0.0959 -15.98231,-1.28553 -15.95389,-3.99171 0.0284,-2.70617 7.53363,-7.74964 16.05681,-7.65376 8.52319,0.0959 15.66412,5.54939 15.6357,8.25556 -0.0284,2.70617 -7.21543,3.4858 -15.73862,3.38991 z" />
+  </g>
+</svg>
