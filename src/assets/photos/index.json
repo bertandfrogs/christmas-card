@@ -13,7 +13,7 @@
   },
   "birds/great-horned-owl": {
     "width": 800,
-    "height": 601
+    "height": 800
   },
   "birds/grebes": {
     "width": 800,
@@ -69,7 +69,7 @@
   },
   "selfies/andy-christine-group": {
     "width": 800,
-    "height": 602
+    "height": 476
   },
   "selfies/beach-ball-soccer": {
     "width": 800,
@@ -92,8 +92,8 @@
     "height": 600
   },
   "selfies/christmas-family-selfie": {
-    "width": 450,
-    "height": 800
+    "width": 800,
+    "height": 450
   },
   "selfies/cornbellies": {
     "width": 800,
@@ -117,14 +117,14 @@
   },
   "selfies/ferry-daniel": {
     "width": 800,
-    "height": 600
+    "height": 574
   },
   "selfies/hiking-selfie": {
     "width": 800,
     "height": 450
   },
   "selfies/legoland-dragon": {
-    "width": 602,
+    "width": 598,
     "height": 800
   },
   "selfies/legoland": {
@@ -168,7 +168,7 @@
     "height": 600
   },
   "selfies/sarah-bday": {
-    "width": 600,
+    "width": 584,
     "height": 800
   },
   "selfies/seabirding": {
@@ -185,7 +185,7 @@
   },
   "selfies/smalleys": {
     "width": 800,
-    "height": 623
+    "height": 660
   },
   "selfies/smithsonian": {
     "width": 800,
@@ -193,7 +193,7 @@
   },
   "selfies/valentines-legos": {
     "width": 800,
-    "height": 450
+    "height": 558
   },
   "selfies/virginia-ferry": {
     "width": 800,
@@ -209,6 +209,6 @@
   },
   "selfies/wedding-audio": {
     "width": 800,
-    "height": 450
+    "height": 800
   }
 }
