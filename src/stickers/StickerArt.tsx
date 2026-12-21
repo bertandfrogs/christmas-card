@@ -1,4 +1,4 @@
-import { getSticker, type StickerId } from "../data/stickers";
+import { getSticker, type StickerDef, type StickerId } from "../data/stickers";
 import styles from "./Sticker.module.css";
 
 type Props = {
@@ -10,6 +10,7 @@ type Props = {
 
 /** The sticker picture on its own: not clickable. */
 export default function StickerArt({ id, silhouette = false, ref }: Props) {
-  const look = silhouette ? styles.silhouette : styles.dieCut;
-  return <img ref={ref} className={`${styles.art} ${look}`} src={getSticker(id).art} alt="" draggable={false} />;
+  const def: StickerDef = getSticker(id);
+  const look = silhouette ? styles.silhouette : def.dieCut === false ? styles.plain : styles.dieCut;
+  return <img ref={ref} className={`${styles.art} ${look}`} src={def.art} alt="" draggable={false} />;
 }

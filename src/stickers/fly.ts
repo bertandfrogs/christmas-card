@@ -30,6 +30,8 @@ export function flyToBook(source: HTMLElement, tilt: number): Promise<void> {
   let dy = -80;
   let scale = 0.5;
   if (target) {
+    // The book's button shows itself while a sticker is on its way, so even the first one has somewhere to land.
+    target.dataset.incoming = "";
     const t = target.getBoundingClientRect();
     dx = t.left + t.width / 2 - cx;
     dy = t.top + t.height / 2 - cy;
@@ -56,5 +58,8 @@ export function flyToBook(source: HTMLElement, tilt: number): Promise<void> {
       () => {},
       () => {},
     )
-    .finally(() => ghost.remove());
+    .finally(() => {
+      ghost.remove();
+      delete target?.dataset.incoming;
+    });
 }

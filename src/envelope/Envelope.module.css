@@ -165,7 +165,8 @@
   position: absolute;
   z-index: 5;
   left: 50%;
-  top: 58%;
+  /* The flap's point is at 58%. The seal sits a little above it. */
+  top: 55%;
   width: 24cqi;
   height: 24cqi;
   margin: -12cqi 0 0 -12cqi;

@@ -25,17 +25,27 @@ function remember(dismissed: boolean): void {
   }
 }
 
+/** The banner's entrance, as in TreatBanner.module.css: it waits for the card to open, then slides up. */
+const ENTRANCE = { wait: 1600, slide: 500 };
+
 /**
  * While the banner is on screen, tells the page how tall it is (as --banner-height),
  * so the floating buttons in the corner can sit above it instead of underneath.
+ * While it slides in, it also gives them its timing (as --banner-lift), so they move up together with it.
  */
 function reserveSpace(banner: HTMLElement | null) {
   if (!banner) return;
   const root = document.documentElement;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still) root.style.setProperty("--banner-lift", `${ENTRANCE.slide}ms ease-out ${ENTRANCE.wait}ms`);
+  // Once it is up, the buttons follow later changes (a resize, or the banner going away) at their own pace.
+  const settled = window.setTimeout(() => root.style.removeProperty("--banner-lift"), ENTRANCE.wait + ENTRANCE.slide + 100);
   const observer = new ResizeObserver(() => root.style.setProperty("--banner-height", `${banner.offsetHeight}px`));
   observer.observe(banner);
   return () => {
+    window.clearTimeout(settled);
     observer.disconnect();
+    root.style.removeProperty("--banner-lift");
     root.style.removeProperty("--banner-height");
   };
 }

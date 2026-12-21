@@ -2,8 +2,8 @@ import cookieGingerbread from "../assets/stickers/cookies/gingerbread_man1.svg";
 import cookieStar from "../assets/stickers/cookies/star1.svg";
 import cookieTree from "../assets/stickers/cookies/tree1.svg";
 import holly from "../assets/stickers/christmas/holly.svg";
+import letterM from "../assets/stickers/christmas/letter_m.svg";
 import present from "../assets/stickers/christmas/present.svg";
-import feather from "../assets/stickers/feather.svg";
 import binoculars from "../assets/stickers/gallery/binoculars.svg";
 import blackbird from "../assets/stickers/gallery/blackbird.svg";
 import empireState from "../assets/stickers/gallery/empire_state_building.svg";
@@ -31,6 +31,8 @@ export type StickerDef = {
   section: StickerSection;
   /** Shown in the sticker book for a missing sticker: a riddle first, then a plain answer. */
   hints: [riddle: string, plain: string];
+  /** Set false to leave off the white die-cut border. Only the wax seal does: wax has no paper edge. */
+  dieCut?: false;
 };
 
 /**
@@ -44,6 +46,7 @@ export const STICKERS = [
     art: seal,
     section: "card",
     hints: ["It holds the card shut (how are you seeing this hint??).", "Peel the seal off the envelope."],
+    dieCut: false,
   },
   {
     id: "heart",
@@ -157,6 +160,14 @@ export const STICKERS = [
     art: holly,
     section: "card",
     hints: ["Yowch! prickly!", "Peel the holly off the top right corner of the Christmas card."],
+  },
+  {
+    // The m in "Merry Christmas!" on the card. It looks like any other letter until it is peeled.
+    id: "letter-m",
+    name: "The letter M",
+    art: letterM,
+    section: "card",
+    hints: ["Soething is issing fro Christas.", "Peel the m out of Christmas at the top of the card."],
   },
   {
     id: "present",

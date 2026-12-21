@@ -41,6 +41,43 @@
   color: var(--color-holly);
 }
 
+/* Keeps "Christmas!" on one line: the sticker's anchor inside it would otherwise let the word break there. */
+.word {
+  white-space: nowrap;
+}
+
+/* The m of Christmas after its sticker has been peeled: still there to hold the gap, but unseen. */
+.letterGone {
+  color: transparent;
+}
+
+/* A point on the text's baseline, just before the m, for the sticker to be placed from. */
+.baseline {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  text-indent: 0;
+}
+
+/* The sticker is the letter's shape taken from the title font at weight 700
+   (src/assets/stickers/christmas/letter_m.svg). These are that drawing's measurements:
+   as wide as the letter's space in a line of text, and 0.545em tall from just under the baseline. */
+.card h1 .letterM {
+  /* A button has its own text size. It takes the heading's, so the measurements below are in the heading's ems. */
+  font-size: inherit;
+  position: absolute;
+  left: 0;
+  bottom: -0.005em;
+  width: 1.0065em;
+  height: 0.545em;
+}
+
+/* On the card the real letter is what shows, so the join cannot be seen. The picture appears as it peels off. */
+.card h1 .letterM img {
+  opacity: 0;
+}
+
 .card p {
   margin: 0 0 12px;
   font-size: 1.1rem;

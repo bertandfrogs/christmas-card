@@ -595,7 +595,26 @@ svg.ink {
   touch-action: manipulation;
   transition:
     scale 150ms ease-out,
-    translate 300ms ease-out;
+    /* The cookie banner sets the timing while it slides in, so the button rides up with it. */
+    translate var(--banner-lift, 300ms ease-out);
+}
+
+/* After the envelope opens: the cookie banner slides in (1600 ms wait, 500 ms slide), and then this pops in above it. */
+.late {
+  animation: opener-in 350ms cubic-bezier(0.3, 1.6, 0.5, 1) 2150ms both;
+}
+
+@keyframes opener-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .late {
+    animation: none;
+  }
 }
 
 .opener:hover {

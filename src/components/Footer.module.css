@@ -13,3 +13,26 @@
 .link {
   color: inherit;
 }
+
+/* Testing shortcuts, shown in development only. */
+.dev {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.dev button {
+  padding: 6px 10px;
+  border: 1px dashed currentColor;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer:has(.dev) {
+  flex-wrap: wrap;
+}
