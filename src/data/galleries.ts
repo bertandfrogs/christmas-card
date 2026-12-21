@@ -70,7 +70,6 @@ export const GALLERIES: Gallery[] = [
         alt: "Three people, Aaron Wilson (Spencer's dad), Spencer, and Sarah at a cafeteria table at Adobe with bowls of food.",
         caption: "New Wednesday tradition: Lunch at Adobe with Spencer's dad.",
         meta: "January",
-        sticker: { id: "heart", corner: "tr" },
       },
       {
         id: "valentines-legos",
@@ -78,6 +77,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Sarah and Spencer at home behind a Lego model of a belted kingfisher",
         caption: "LEGO kingfisher build for Valentines day.",
         meta: "February",
+        sticker: { id: "heart", on: {x: 74, y: 22}, tilt: 20 },
       },
       {
         id: "earth-day-trash",
@@ -112,13 +112,16 @@ export const GALLERIES: Gallery[] = [
         alt: "Selfie of Sarah and Spencer in front of colorful Lego-built trees.",
         caption: "Legoland!",
         meta: "June",
+        sticker: { id: "lego",
+          on: { x: 90, y: 70 },
+          tilt: 15,
+        },
       },
       {
         id: "legoland-dragon",
         photo: "selfies/legoland-dragon",
         alt: "Spencer and Sarah with Spencer's family standing in front of a large red dragon statue at a castle.",
         caption: "The Legoland dragon with Spencer's family.",
-        sticker: { id: "lego", corner: "br" },
       },
       {
         id: "davids-home",
@@ -147,6 +150,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Sarah sitting behind a table of audio equipment.",
         caption: "Sarah ran the audio for Isaac & Abigail Rampton's wedding.",
         meta: "August",
+        sticker: { id: "microphone", corner: "tr" },
       },
       {
         id: "fav-birding-spot",
@@ -200,7 +204,6 @@ export const GALLERIES: Gallery[] = [
             alt: "Spencer, Sarah, and Daniel looking up at the camera from inside a rough wooden structure.",
             caption: "Sculpture at the Museum of Visionary Art in Baltimore",
             meta: "September",
-            sticker: { id: "star", corner: "br" },
           },
           {
             id: "mirror-egg",
@@ -232,24 +235,25 @@ export const GALLERIES: Gallery[] = [
             meta: "October",
           },
           {
-            id: "moma-lizzie",
-            photo: "selfies/moma-lizzie",
-            alt: "Spencer, Sarah, Lizzie, and Joseph taking a selfie at night in front of the Museum of Modern Art in NYC.",
-            caption: "MoMA with Lizzie and Joseph",
+            id: "met-lizzie",
+            photo: "selfies/met-lizzie",
+            alt: "Spencer, Sarah, Lizzie, and Joseph taking a selfie at night in front of the Met in NYC.",
+            caption: "The Met with Lizzie and Joseph",
             meta: "October",
           },
           {
             id: "bmw-bridges",
             photo: "selfies/bmw-bridges",
-            alt: "Sarah, Spencer, and Brian taking a selfie on a waterfront promenade with a suspension bridge behind them.",
-            caption: "View south of Manhattan with Sarah's uncle Brian",
+            alt: "Sarah, Spencer, and Bryan taking a selfie on a waterfront promenade with a suspension bridge behind them.",
+            caption: "View south of Manhattan with Sarah's uncle Bryan",
             meta: "October",
+            sticker: { id: "empire-state", on: { x: 90, y: 22 }, size: 80, tilt: 0 },
           },
           {
-            id: "brian-stephanie-charlie",
-            photo: "selfies/brian-stephanie-charlie",
-            alt: "Sarah, Spencer, Brian, Stephanie, and Charlie squeezed into a selfie in a warmly lit restaurant.",
-            caption: "Out to eat with Brian, Stephanie and Charlie in NYC",
+            id: "bryan-stephanie-charlie",
+            photo: "selfies/bryan-stephanie-charlie",
+            alt: "Sarah, Spencer, Bryan, Stephanie, and Charlie squeezed into a selfie in a warmly lit restaurant.",
+            caption: "Out to eat with Bryan, Stephanie and Charlie in NYC",
             meta: "October",
           },
           {
@@ -298,7 +302,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Sarah standing behind a birthday cake with lit candles in a kitchen.",
         caption: "Sarah's 26'th",
         meta: "October",
-        sticker: { id: "present", corner: "br" },
+        sticker: { id: "present", on: {x: 20, y: 87}, tilt: -5 },
       },
       {
         id: "andy-christine-group",
@@ -340,7 +344,6 @@ export const GALLERIES: Gallery[] = [
         alt: "A pair of redhead ducks swimming, one brown and one with a red head.",
         species: "Redheads",
         meta: "February",
-        sticker: { id: "feather", corner: "bl" },
       },
       {
         id: "great-horned-owl",
@@ -441,7 +444,7 @@ export const GALLERIES: Gallery[] = [
         id: "keyboards",
         photo: "misc/keyboards",
         alt: "Two mechanical keyboards, one cream and pastel, one navy.",
-        caption: "New keycaps for my keyboards",
+        caption: "New keycaps for Spencer's keyboards",
         meta: "March",
       },
       {
@@ -450,6 +453,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Two small Lego flags, Spain and Argentina, on a display shelf.",
         caption: "We made flags for the World Cup Final at the Lego store.",
         meta: "July",
+        sticker: { id: "soccer-ball", corner: "bl" },
       },
       {
         id: "deck-the-binos",

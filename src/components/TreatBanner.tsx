@@ -26,6 +26,21 @@ function remember(dismissed: boolean): void {
 }
 
 /**
+ * While the banner is on screen, tells the page how tall it is (as --banner-height),
+ * so the floating buttons in the corner can sit above it instead of underneath.
+ */
+function reserveSpace(banner: HTMLElement | null) {
+  if (!banner) return;
+  const root = document.documentElement;
+  const observer = new ResizeObserver(() => root.style.setProperty("--banner-height", `${banner.offsetHeight}px`));
+  observer.observe(banner);
+  return () => {
+    observer.disconnect();
+    root.style.removeProperty("--banner-height");
+  };
+}
+
+/**
  * NAMING: this file is deliberately not called "CookieBanner". Ad and annoyance blockers
  * (uBlock Origin and the like) block any file whose address looks like a cookie banner,
  * and in development every file is fetched by name, so the whole site went blank.
@@ -53,7 +68,7 @@ export default function TreatBanner() {
   if (!cardOpen || dismissed || pathname === "/cookies") return null;
 
   return (
-    <aside className={styles.banner} aria-label="Christmas cookie notice">
+    <aside ref={reserveSpace} className={styles.banner} aria-label="Christmas cookie notice">
       <img className={styles.cookie} src={cookie} alt="" />
       <p>This site uses Christmas Cookies.</p>
       <div className={styles.buttons}>

@@ -44,6 +44,11 @@ main {
   overflow-x: clip;
 }
 
+/* While the envelope covers the site, its letter stands in for the card on the page. */
+html[data-envelope] [data-intro-card] {
+  visibility: hidden;
+}
+
 /* Simple pages: cookies, 404, coming soon. */
 .page:not(.home) {
   /* The top leaves room for the floating home button. */
