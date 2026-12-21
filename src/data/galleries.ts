@@ -77,7 +77,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Sarah and Spencer at home behind a Lego model of a belted kingfisher",
         caption: "LEGO kingfisher build for Valentines day.",
         meta: "February",
-        sticker: { id: "heart", on: {x: 74, y: 22}, tilt: 20 },
+        sticker: { id: "heart", on: { x: 74, y: 22 }, tilt: 20 },
       },
       {
         id: "earth-day-trash",
@@ -112,10 +112,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Selfie of Sarah and Spencer in front of colorful Lego-built trees.",
         caption: "Legoland!",
         meta: "June",
-        sticker: { id: "lego",
-          on: { x: 90, y: 70 },
-          tilt: 15,
-        },
+        sticker: { id: "lego", on: { x: 90, y: 70 }, tilt: 15 },
       },
       {
         id: "legoland-dragon",
@@ -247,7 +244,12 @@ export const GALLERIES: Gallery[] = [
             alt: "Sarah, Spencer, and Bryan taking a selfie on a waterfront promenade with a suspension bridge behind them.",
             caption: "View south of Manhattan with Sarah's uncle Bryan",
             meta: "October",
-            sticker: { id: "empire-state", on: { x: 90, y: 22 }, size: 80, tilt: 0 },
+            sticker: {
+              id: "empire-state",
+              on: { x: 90, y: 22 },
+              size: 80,
+              tilt: 0,
+            },
           },
           {
             id: "bryan-stephanie-charlie",
@@ -302,7 +304,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Sarah standing behind a birthday cake with lit candles in a kitchen.",
         caption: "Sarah's 26'th",
         meta: "October",
-        sticker: { id: "present", on: {x: 20, y: 87}, tilt: -5 },
+        sticker: { id: "present", on: { x: 20, y: 87 }, tilt: -5 },
       },
       {
         id: "andy-christine-group",
@@ -331,6 +333,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Selfie of three people in ski gear near a chairlift on a snowy day.",
         caption: "More skiing, this time with Spencer's coworker, Evan",
         meta: "December",
+        sticker: { id: "skis", corner: "tl" },
       },
     ],
   },
@@ -344,6 +347,7 @@ export const GALLERIES: Gallery[] = [
         alt: "A pair of redhead ducks swimming, one brown and one with a red head.",
         species: "Redheads",
         meta: "February",
+        sticker: { id: "redhead", on: { x: 50, y: 75 }, size: 90, tilt: 0 },
       },
       {
         id: "great-horned-owl",
