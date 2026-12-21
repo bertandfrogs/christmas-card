@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   linePath,
   makeCut,
@@ -14,8 +14,10 @@ import {
   Scrap,
   UnfoldingPaper,
 } from "../snowflakes/Paper";
-import { savePicture } from "../snowflakes/savePicture";
+import { saveSnowflake, useSavedSnowflakes } from "../snowflakes/gallery";
+import SnowflakeGallery from "../snowflakes/SnowflakeGallery";
 import styles from "../snowflakes/Snowflakes.module.css";
+import Sticker from "../stickers/Sticker";
 
 type Mode = "freehand" | "points";
 type Phase = "cutting" | "unfolding" | "open";
@@ -40,12 +42,26 @@ export default function Snowflakes() {
   const [scraps, setScraps] = useState<{ cut: Cut; earlier: Cut[] }[]>([]);
   const [message, setMessage] = useState<string | null>(null);
   const [previewing, setPreviewing] = useState(false);
+  // Asking whether to start over: the question is in the hint line, the answers replace the buttons.
+  const [confirming, setConfirming] = useState(false);
+  // The last snowflake sent to the gallery, so that the same one is not saved twice.
+  const [lastSaved, setLastSaved] = useState<{
+    id: number;
+    cuts: Cut[];
+  } | null>(null);
+  const gallery = useSavedSnowflakes();
+  const saved =
+    lastSaved?.cuts === cuts && gallery.some(({ id }) => id === lastSaved.id);
 
-  const svgRef = useRef<SVGSVGElement>(null);
-  const confirmRef = useRef<HTMLDialogElement>(null);
   const paperRef = useRef<SVGGElement>(null);
   const drawing = useRef<{ pointerId: number; line: Point[] } | null>(null);
   const nextId = useRef(1);
+
+  /** Clears what the hint line says, which also takes back an unanswered question. */
+  const clearHint = () => {
+    setMessage(null);
+    setConfirming(false);
+  };
 
   const stillness = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -62,21 +78,21 @@ export default function Snowflakes() {
     if (!cut) {
       return;
     }
-    setMessage(null);
+    clearHint();
     if (!stillness())
       setScraps((current) => [...current, { cut, earlier: cuts }]);
     setCuts([...cuts, cut]);
   };
 
   const undo = () => {
-    setMessage(null);
+    clearHint();
     if (line.length > 0) setLine(mode === "points" ? line.slice(0, -1) : []);
     else setCuts(cuts.slice(0, -1));
   };
 
   const startOver = () => {
     dropLine();
-    setMessage(null);
+    clearHint();
     setScraps([]);
     setCuts([]);
     setPhase("cutting");
@@ -85,24 +101,36 @@ export default function Snowflakes() {
   /** Asks first, unless there are no cuts to lose. */
   const askToStartOver = () => {
     if (cuts.length === 0) startOver();
-    else confirmRef.current?.showModal();
+    else setConfirming(true);
   };
 
   const unfold = () => {
     dropLine();
-    setMessage(null);
+    clearHint();
     setScraps([]);
     setPhase(stillness() ? "open" : "unfolding");
+  };
+
+  const save = () => {
+    const id = saveSnowflake(cuts);
+    if (id === null) {
+      setMessage("The snowflake couldn't be saved in this browser.");
+      return;
+    }
+    setLastSaved({ id, cuts });
+    setMessage("Saved to your snowflakes!");
   };
 
   const canSnip = line.length >= 3 || slicesThrough(line);
 
   useEffect(() => {
-    if (phase !== "cutting") return;
+    if (phase !== "cutting" && !confirming) return;
     const onKey = (e: KeyboardEvent) => {
       // Dialogs (guestbook, sticker book) and buttons keep their own keys.
       if (document.querySelector("dialog[open]")) return;
-      if (e.key === "Escape") dropLine();
+      if (e.key === "Escape" && confirming) setConfirming(false);
+      else if (phase !== "cutting") return;
+      else if (e.key === "Escape") dropLine();
       else if (
         e.key === "Enter" &&
         mode === "points" &&
@@ -135,7 +163,7 @@ export default function Snowflakes() {
     if (phase !== "cutting" || !e.isPrimary || drawing.current) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const point = toPaper(e);
-    setMessage(null);
+    clearHint();
     if (mode === "freehand") {
       e.currentTarget.setPointerCapture(e.pointerId);
       drawing.current = { pointerId: e.pointerId, line: [point] };
@@ -184,9 +212,14 @@ export default function Snowflakes() {
   const behind =
     shown[Math.max(0, shown.length - (mode === "freehand" ? 5 : 2))];
 
-  const status =
-    message ??
-    (phase === "open" ? "Ta-da!" : phase === "unfolding" ? "Unfolding..." : "");
+  const status = confirming
+    ? "Are you sure you want to start over?"
+    : (message ??
+      (phase === "open"
+        ? "Ta-da!"
+        : phase === "unfolding"
+          ? "Unfolding..."
+          : ""));
 
   return (
     <div className={styles.page}>
@@ -205,7 +238,7 @@ export default function Snowflakes() {
                 checked={mode === value}
                 onChange={() => {
                   dropLine();
-                  setMessage(null);
+                  clearHint();
                   setMode(value);
                 }}
               />
@@ -217,7 +250,6 @@ export default function Snowflakes() {
 
       <div className={styles.workspace}>
         <svg
-          ref={svgRef}
           className={`${styles.stage} ${phase === "cutting" ? styles.cutting : ""}`}
           // The unfolding animation starts from exactly where the folded paper sits in this view.
           viewBox={
@@ -310,6 +342,15 @@ export default function Snowflakes() {
             </g>
           </svg>
         )}
+        {/* The reward for a first snowflake. It turns up with each one until it is peeled off. */}
+        {phase === "open" && (
+          <Sticker
+            id="snowflake"
+            size={84}
+            tilt={12}
+            className={styles.reward}
+          />
+        )}
       </div>
 
       <p className={styles.status} role="status">
@@ -317,7 +358,21 @@ export default function Snowflakes() {
       </p>
 
       <div className={styles.buttons}>
-        {phase === "cutting" ? (
+        {confirming ? (
+          // The key makes these new buttons, not the old ones relabeled, so Cancel takes the focus.
+          <Fragment key="confirm">
+            <button type="button" autoFocus onClick={() => setConfirming(false)}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              className={styles.primary}
+              onClick={startOver}
+            >
+              Yes, start over
+            </button>
+          </Fragment>
+        ) : phase === "cutting" ? (
           <>
             {mode === "points" && (
               <button
@@ -358,7 +413,10 @@ export default function Snowflakes() {
           <>
             <button
               type="button"
-              onClick={() => setPhase("cutting")}
+              onClick={() => {
+                clearHint();
+                setPhase("cutting");
+              }}
               disabled={phase === "unfolding"}
             >
               Keep cutting
@@ -373,18 +431,16 @@ export default function Snowflakes() {
             <button
               type="button"
               className={styles.primary}
-              disabled={phase === "unfolding"}
-              onClick={() => {
-                savePicture(svgRef.current!).catch(() =>
-                  setMessage("The picture couldn't be saved. Try again?"),
-                );
-              }}
+              disabled={phase === "unfolding" || saved}
+              onClick={save}
             >
-              Save picture
+              {saved ? "Saved" : "Save to Gallery"}
             </button>
           </>
         )}
       </div>
+
+      <SnowflakeGallery />
 
       <div className={styles.inspiration}>
         <p>
@@ -408,21 +464,6 @@ export default function Snowflakes() {
           </li>
         </ul>
       </div>
-
-      <dialog
-        ref={confirmRef}
-        className={styles.confirm}
-        aria-labelledby="start-over-question"
-      >
-        <p id="start-over-question">Are you sure you want to start over?</p>
-        <form method="dialog" className={styles.buttons}>
-          {/* First, so it has the focus when the question opens. */}
-          <button type="submit">Cancel</button>
-          <button type="submit" className={styles.primary} onClick={startOver}>
-            Yes, start over
-          </button>
-        </form>
-      </dialog>
     </div>
   );
 }

@@ -20,6 +20,7 @@ import heart from "../assets/stickers/heart.svg";
 import seal from "../assets/stickers/seal.svg";
 import skis from "../assets/stickers/gallery/skis.svg";
 import redhead from "../assets/stickers/gallery/redhead.svg";
+import snowflake from "../assets/stickers/christmas/snowflake.svg";
 
 /** Where a sticker hides. */
 export type StickerSection = "card" | "selfies" | "birds" | "misc" | "secret";
@@ -197,6 +198,13 @@ export const STICKERS = [
     art: present,
     section: "misc",
     hints: ["That's a wrap!", "Happy birthday to Sarah!"],
+  },
+  {
+    id: "snowflake",
+    name: "Snowflake",
+    art: snowflake,
+    section: "misc",
+    hints: ["They say each one is unique.", "Make a paper snowflake"],
   },
   // The cookie stickers sit among the other cookies on the Cookies page (src/pages/Cookies.tsx).
   {

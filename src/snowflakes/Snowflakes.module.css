@@ -111,6 +111,27 @@
   }
 }
 
+/* The snowflake sticker, stuck over the bottom corner of the frame. */
+.reward {
+  position: absolute;
+  bottom: -25px;
+  right: -14px;
+  animation: reward-in 450ms cubic-bezier(0.3, 1.6, 0.5, 1) 400ms backwards;
+}
+
+@keyframes reward-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reward {
+    animation: none;
+  }
+}
+
 /* Drawing on the paper must not scroll the page. */
 .cutting {
   cursor: crosshair;
@@ -233,31 +254,6 @@
 .buttons button:focus-visible {
   outline: 3px solid var(--color-ice-3);
   outline-offset: 3px;
-}
-
-.confirm {
-  box-sizing: border-box;
-  width: min(400px, calc(100vw - 32px));
-  padding: 24px 20px;
-  border: 2px solid var(--color-ice-3);
-  border-radius: 18px;
-  background: light-dark(var(--color-white), var(--color-navy));
-  color: inherit;
-  text-align: center;
-}
-
-.confirm::backdrop {
-  background: rgb(6 8 11 / 0.6);
-}
-
-.confirm p {
-  margin: 0 0 18px;
-  line-height: 1.4;
-}
-
-.confirm p:first-child {
-  margin-bottom: 6px;
-  font: 700 1.3rem / 1.2 var(--font-title);
 }
 
 .inspiration {

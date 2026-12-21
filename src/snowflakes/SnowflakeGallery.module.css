@@ -1,0 +1,118 @@
+.opener {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  color: light-dark(var(--color-navy), var(--color-ice-2));
+  font: 600 1rem / 1.2 var(--font-body);
+  text-decoration: underline;
+  text-decoration-color: var(--color-ice-3);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gallery {
+  box-sizing: border-box;
+  width: min(92vw, 560px);
+  max-height: min(88dvh, 760px);
+  padding: 0;
+  border: 2px solid var(--color-ice-3);
+  border-radius: 18px;
+  background: light-dark(var(--color-white), var(--color-navy));
+  color: inherit;
+}
+
+.gallery::backdrop {
+  background: rgb(6 8 11 / 0.6);
+}
+
+.inside {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.header h2 {
+  margin: 0;
+  font: 700 1.6rem / 1.1 var(--font-title);
+}
+
+.close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: light-dark(rgb(26 38 52 / 0.08), rgb(236 245 247 / 0.12));
+  color: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: scale 150ms ease-out;
+}
+
+.grid button:hover {
+  scale: 1.04;
+}
+
+/* White paper needs something darker behind it, in light mode too. */
+.picture {
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 52dvh);
+  aspect-ratio: 1;
+  border: 2px solid light-dark(var(--color-ice-2), var(--color-ice-3));
+  border-radius: 14px;
+  background: light-dark(var(--color-ice-3), #22364a);
+}
+
+.note {
+  margin: 0;
+  font: 1.35rem / 1.2 var(--font-hand);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.opener:focus-visible,
+.close:focus-visible,
+.grid button:focus-visible {
+  outline: 3px solid var(--color-ice-3);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid button {
+    transition: none;
+  }
+}

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import scissors from "../assets/snowflakeMaker/scissors.svg";
 import {
   RADIUS,
@@ -25,7 +25,10 @@ const PANELS = Array.from({ length: 12 }, (_, i) => ({
   open: Math.ceil(i / 2) * 60,
 }));
 
-const Holes = ({ cuts }: { cuts: readonly Cut[] }) =>
+/** All it takes to draw a cut. */
+type Hole = Pick<Cut, "id" | "d">;
+
+const Holes = ({ cuts }: { cuts: readonly Hole[] }) =>
   cuts.map((cut) => <path key={cut.id} d={cut.d} />);
 
 /**
@@ -87,29 +90,33 @@ export function UnfoldingPaper({
   );
 }
 
-/** The finished snowflake: one whole circle, so there are no seams between the panels. */
-export function OpenPaper({ cuts }: { cuts: readonly Cut[] }) {
+/**
+ * The finished snowflake: one whole circle, so there are no seams between the panels.
+ * Its parts are named after itself, because the gallery shows many snowflakes at once.
+ */
+export function OpenPaper({ cuts }: { cuts: readonly Hole[] }) {
+  const name = `flake-${useId()}`;
   return (
     <>
       <defs>
-        <clipPath id="flake-wedge">
+        <clipPath id={`${name}-wedge`}>
           <path d={WEDGE_CLIP_PATH} />
         </clipPath>
-        <g id="flake-cuts" clipPath="url(#flake-wedge)">
+        <g id={`${name}-cuts`} clipPath={`url(#${name}-wedge)`}>
           <Holes cuts={cuts} />
         </g>
-        <mask id="flake-open" {...AREA}>
+        <mask id={`${name}-open`} {...AREA}>
           <circle r={RADIUS} fill="#fff" />
           {PANELS.map(({ mirrored, open }, i) => (
             <use
               key={i}
-              href="#flake-cuts"
+              href={`#${name}-cuts`}
               transform={`rotate(${open})${mirrored ? " scale(-1 1)" : ""}`}
             />
           ))}
         </mask>
       </defs>
-      <g mask="url(#flake-open)">
+      <g mask={`url(#${name}-open)`}>
         <circle r={RADIUS} fill={PAPER} />
         {PANELS.filter((panel) => panel.mirrored).map(({ open }) => (
           <path
