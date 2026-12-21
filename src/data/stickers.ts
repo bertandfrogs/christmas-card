@@ -21,6 +21,9 @@ import seal from "../assets/stickers/seal.svg";
 import skis from "../assets/stickers/gallery/skis.svg";
 import redhead from "../assets/stickers/gallery/redhead.svg";
 import snowflake from "../assets/stickers/christmas/snowflake.svg";
+import cat from "../assets/stickers/gallery/cat.svg";
+import musicNote from "../assets/stickers/gallery/music_note.svg";
+import flower from "../assets/stickers/gallery/flower.svg";
 
 /** Where a sticker hides. */
 export type StickerSection = "card" | "selfies" | "birds" | "misc" | "secret";
@@ -165,6 +168,13 @@ export const STICKERS = [
     hints: ["You wouldn't steal a duck...", "On the redhead ducks photo"],
   },
   {
+    id: "flower",
+    name: "Daisy",
+    art: flower,
+    section: "birds",
+    hints: ["Being eaten by a little guy", "On the chickadee photo"],
+  },
+  {
     id: "skis",
     name: "Skis",
     art: skis,
@@ -205,6 +215,26 @@ export const STICKERS = [
     art: snowflake,
     section: "misc",
     hints: ["They say each one is unique.", "Make a paper snowflake"],
+  },
+  {
+    id: "cat",
+    name: "Cat",
+    art: cat,
+    section: "selfies",
+    hints: [
+      "A furry friend in a family picture",
+      "In the photo with Andy and Christine",
+    ],
+  },
+  {
+    id: "music-note",
+    name: "Music Note",
+    art: musicNote,
+    section: "selfies",
+    hints: [
+      "Music to my eyes?",
+      "Behind the picture of us watching the Skyridge Marching Band",
+    ],
   },
   // The cookie stickers sit among the other cookies on the Cookies page (src/pages/Cookies.tsx).
   {

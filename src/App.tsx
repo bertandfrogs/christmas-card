@@ -1,5 +1,10 @@
 import { useEffect, useRef } from "react";
-import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router";
+import {
+  BrowserRouter as Router,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router";
 import TreatBanner from "./components/TreatBanner";
 import Footer from "./components/Footer";
 import GuestbookButton from "./guestbook/GuestbookButton";
@@ -13,6 +18,7 @@ import Home from "./pages/Home";
 import Snowflakes from "./pages/Snowflakes";
 import StickerBook from "./stickers/StickerBook";
 import StickerProvider from "./stickers/StickerProvider";
+import About from "./pages/About";
 
 /** Starts each page at the top. The guestbook opens over a page, so going to or from it leaves the scroll alone. */
 function ScrollToTop() {
@@ -37,6 +43,7 @@ function Pages() {
         <Route path="/" element={<Home />}></Route>
         <Route path="/snowflakes" element={<Snowflakes />}></Route>
         <Route path="/cookies" element={<Cookies />}></Route>
+        <Route path="/about" element={<About />}></Route>
         {/* Error page must be last */}
         <Route path="*" element={<Error404 />}></Route>
       </Routes>

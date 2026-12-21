@@ -163,6 +163,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Sarah and Spencer eating on stadium bleachers with a crowd around them.",
         caption: "Skyridge Marching Band family night",
         meta: "September",
+        sticker: { id: "music-note", corner: "br" },
       },
       {
         title: "East Coast trip",
@@ -289,7 +290,7 @@ export const GALLERIES: Gallery[] = [
             caption:
               "Sarah capturing bird photos through the binoculars at Cape Cod",
             meta: "October",
-            sticker: { id: "binoculars", corner: "bl" },
+            sticker: { id: "binoculars", corner: "br" },
           },
         ],
       },
@@ -314,6 +315,7 @@ export const GALLERIES: Gallery[] = [
         alt: "A large family group of adults and children posing around a couch on the catio",
         caption: "Andy and Christine in St. George",
         meta: "November",
+        sticker: { id: "cat", on: { x: 75, y: 85 }, tilt: 5, size: 45 },
       },
       {
         id: "smalleys",
@@ -423,6 +425,7 @@ export const GALLERIES: Gallery[] = [
         alt: "A black-capped chickadee clinging to dried seed heads.",
         species: "Black-capped Chickadee",
         meta: "November",
+        sticker: { id: "flower", on: { x: 13, y: 87 }, opacity: 0.75 },
       },
     ],
   },

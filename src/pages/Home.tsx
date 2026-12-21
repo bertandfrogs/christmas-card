@@ -39,6 +39,9 @@ export default function Home() {
         <Link className={styles.door} to="/snowflakes">
           <strong>Cut a snowflake</strong>
         </Link>
+        <Link className={styles.door} to="/about">
+          <strong>About this site</strong>
+        </Link>
       </section>
     </div>
   );

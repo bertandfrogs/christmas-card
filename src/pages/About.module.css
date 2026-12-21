@@ -1,0 +1,34 @@
+.page {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  max-width: 640px;
+  margin: 0 auto;
+  /* The bottom leaves room for the floating guestbook and sticker book buttons. */
+  padding: 56px var(--padding) 140px;
+}
+
+.header,
+.faqHeader {
+  font-family: var(--font-title);
+  color: light-dark(var(--color-holly), var(--color-gold));
+}
+
+.faqHeader {
+  justify-self: start;
+}
+
+.faqs {
+}
+
+.section {
+  font-family: var(--font-body);
+}
+
+.question {
+  font-weight: 500;
+}
+
+.section ul {
+  margin-top: 0;
+}

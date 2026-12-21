@@ -115,7 +115,7 @@
 .reward {
   position: absolute;
   bottom: -25px;
-  right: -14px;
+  left: -14px;
   animation: reward-in 450ms cubic-bezier(0.3, 1.6, 0.5, 1) 400ms backwards;
 }
 
