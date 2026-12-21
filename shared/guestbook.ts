@@ -28,7 +28,7 @@ export type Stroke = number[];
 export type PlacedSticker = {
   /** A sticker id from src/data/stickers.ts. */
   id: string;
-  /** Centre of the sticker, in page units. */
+  /** Center of the sticker, in page units. */
   x: number;
   y: number;
   /** Rotation in degrees. */
@@ -51,7 +51,12 @@ export type GuestbookPage = PageContent & {
   updatedAt: number;
 };
 
-export const EMPTY_PAGE: PageContent = { name: "", message: "", signature: [], stickers: [] };
+export const EMPTY_PAGE: PageContent = {
+  name: "",
+  message: "",
+  signature: [],
+  stickers: [],
+};
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
 
@@ -69,7 +74,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 // Control characters, and the invisible ones that reorder or hide text.
 // eslint-disable-next-line no-control-regex
-const UNSAFE = /[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2066-\u2069\uFEFF]/g;
+const UNSAFE =
+  /[\u0000-\u0009\u000B-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2066-\u2069\uFEFF]/g;
 
 function cleanName(value: unknown): string {
   if (typeof value !== "string") return "";
@@ -89,7 +95,12 @@ function cleanMessage(value: unknown): string {
 }
 
 function inRange(value: unknown, min: number, max: number): value is number {
-  return typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
+  return (
+    typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= min &&
+    value <= max
+  );
 }
 
 /** Counts characters the way a reader would, so an emoji is one. */
@@ -102,31 +113,46 @@ function length(text: string): number {
  * so what is saved can be shown to every visitor as it is.
  * A draft is allowed to have no name yet.
  */
-export function parsePageContent(input: unknown, { draft = false } = {}): Parsed<PageContent> {
+export function parsePageContent(
+  input: unknown,
+  { draft = false } = {},
+): Parsed<PageContent> {
   const fail = (error: string): Parsed<PageContent> => ({ ok: false, error });
   if (!isRecord(input)) return fail("That is not a guestbook page.");
 
   const name = cleanName(input.name);
   if (!name && !draft) return fail("Please add your name.");
-  if (length(name) > LIMITS.name) return fail(`Names can be up to ${LIMITS.name} letters.`);
+  if (length(name) > LIMITS.name)
+    return fail(`Names can be up to ${LIMITS.name} letters.`);
 
   const message = cleanMessage(input.message);
-  if (length(message) > LIMITS.message) return fail(`Notes can be up to ${LIMITS.message} letters.`);
-  if (message.split("\n").length > LIMITS.messageLines) return fail(`Notes can be up to ${LIMITS.messageLines} lines.`);
+  if (length(message) > LIMITS.message)
+    return fail(`Notes can be up to ${LIMITS.message} letters.`);
+  if (message.split("\n").length > LIMITS.messageLines)
+    return fail(`Notes can be up to ${LIMITS.messageLines} lines.`);
 
   const rawSignature = input.signature ?? [];
-  if (!Array.isArray(rawSignature) || rawSignature.length > LIMITS.strokes) return fail("That drawing has too many lines.");
+  if (!Array.isArray(rawSignature) || rawSignature.length > LIMITS.strokes)
+    return fail("That drawing has too many lines.");
   const signature: Stroke[] = [];
   let points = 0;
   for (const stroke of rawSignature) {
-    if (!Array.isArray(stroke) || stroke.length < 2 || stroke.length % 2 !== 0) return fail("That drawing is damaged.");
+    if (!Array.isArray(stroke) || stroke.length < 2 || stroke.length % 2 !== 0)
+      return fail("That drawing is damaged.");
     points += stroke.length / 2;
-    if (points > LIMITS.points) return fail("That drawing is too detailed. Try clearing it and drawing again.");
+    if (points > LIMITS.points)
+      return fail(
+        "That drawing is too detailed. Try clearing it and drawing again.",
+      );
     const clean: number[] = [];
     for (let i = 0; i < stroke.length; i += 2) {
       const x: unknown = stroke[i];
       const y: unknown = stroke[i + 1];
-      if (!inRange(x, 0, SIGNATURE_BOX.width) || !inRange(y, 0, SIGNATURE_BOX.height)) return fail("That drawing is damaged.");
+      if (
+        !inRange(x, 0, SIGNATURE_BOX.width) ||
+        !inRange(y, 0, SIGNATURE_BOX.height)
+      )
+        return fail("That drawing is damaged.");
       clean.push(Math.round(x), Math.round(y));
     }
     signature.push(clean);
@@ -148,7 +174,12 @@ export function parsePageContent(input: unknown, { draft = false } = {}): Parsed
     ) {
       return fail("One of the stickers is damaged.");
     }
-    stickers.push({ id: sticker.id, x: Math.round(sticker.x), y: Math.round(sticker.y), tilt: Math.round(sticker.tilt) });
+    stickers.push({
+      id: sticker.id,
+      x: Math.round(sticker.x),
+      y: Math.round(sticker.y),
+      tilt: Math.round(sticker.tilt),
+    });
   }
 
   return { ok: true, value: { name, message, signature, stickers } };

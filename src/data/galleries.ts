@@ -39,7 +39,7 @@ export type PostSticker = {
       on?: never;
     }
   | {
-      /** Stuck on the photo, centred here. x and y are percentages of the photo's width and height. */
+      /** Stuck on the photo, centered here. x and y are percentages of the photo's width and height. */
       on: { x: number; y: number };
       corner?: never;
     }
@@ -200,7 +200,8 @@ export const GALLERIES: Gallery[] = [
             id: "visionary-art",
             photo: "selfies/visionary-art",
             alt: "Spencer, Sarah, and Daniel looking up at the camera from inside a rough wooden structure.",
-            caption: "Sculpture at the American Visionary Art Museum in Baltimore",
+            caption:
+              "Sculpture at the American Visionary Art Museum in Baltimore",
             meta: "September",
           },
           {

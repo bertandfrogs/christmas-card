@@ -3,7 +3,7 @@ import { usePageLocation } from "../guestbook/overlay";
 import styles from "./Nav.module.css";
 
 /**
- * All the navigation the site needs: a ribbon of colour across the top of every page,
+ * All the navigation the site needs: a ribbon of color across the top of every page,
  * and, away from the scrapbook, a floating button that leads back to it.
  * The guestbook, sticker book and snowflakes have their own buttons and doors.
  */

@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
 import { createPortal } from "react-dom";
 import {
   LIMITS,
@@ -8,7 +14,12 @@ import {
   type PageContent,
   type PlacedSticker,
 } from "../../shared/guestbook";
-import { getSticker, isStickerId, STICKERS, type StickerId } from "../data/stickers";
+import {
+  getSticker,
+  isStickerId,
+  STICKERS,
+  type StickerId,
+} from "../data/stickers";
 import { useStickers } from "../stickers/context";
 import StickerArt from "../stickers/StickerArt";
 import { savePage } from "./api";
@@ -29,20 +40,34 @@ type Props = {
   toolsSlot: HTMLElement | null;
 };
 
-/** How close to the edge a sticker's centre may go, in page units. */
+/** How close to the edge a sticker's center may go, in page units. */
 const EDGE = { x: 70, y: 60 };
-const clamp = (value: number, edge: number) => Math.round(Math.min(PAGE_UNITS - edge, Math.max(edge, value)));
+const clamp = (value: number, edge: number) =>
+  Math.round(Math.min(PAGE_UNITS - edge, Math.max(edge, value)));
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 
 /** Write a note, sign it, and decorate it with the stickers found so far. */
-export default function Editor({ token, initial, onDraft, onSaved, onCancel, leafClass, toolsSlot }: Props) {
+export default function Editor({
+  token,
+  initial,
+  onDraft,
+  onSaved,
+  onCancel,
+  leafClass,
+  toolsSlot,
+}: Props) {
   const { found } = useStickers();
   const [page, setPage] = useState(initial);
   const [selected, setSelected] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ index: number; pointerId: number; dx: number; dy: number } | null>(null);
+  const drag = useRef<{
+    index: number;
+    pointerId: number;
+    dx: number;
+    dy: number;
+  } | null>(null);
 
   const draftRef = useRef(onDraft);
   useEffect(() => {
@@ -58,7 +83,11 @@ export default function Editor({ token, initial, onDraft, onSaved, onCancel, lea
   };
 
   const changeSticker = (index: number, patch: Partial<PlacedSticker>) =>
-    change({ stickers: page.stickers.map((s, i) => (i === index ? { ...s, ...patch } : s)) });
+    change({
+      stickers: page.stickers.map((s, i) =>
+        i === index ? { ...s, ...patch } : s,
+      ),
+    });
 
   const removeSticker = (index: number) => {
     setSelected(null);
@@ -94,14 +123,23 @@ export default function Editor({ token, initial, onDraft, onSaved, onCancel, lea
     e.currentTarget.setPointerCapture(e.pointerId);
     const point = toPage(e);
     const sticker = page.stickers[index];
-    drag.current = { index, pointerId: e.pointerId, dx: sticker.x - point.x, dy: sticker.y - point.y };
+    drag.current = {
+      index,
+      pointerId: e.pointerId,
+      dx: sticker.x - point.x,
+      dy: sticker.y - point.y,
+    };
   };
 
   const moveDrag = (index: number, e: PointerEvent) => {
     const state = drag.current;
-    if (!state || state.index !== index || state.pointerId !== e.pointerId) return;
+    if (!state || state.index !== index || state.pointerId !== e.pointerId)
+      return;
     const point = toPage(e);
-    changeSticker(index, { x: clamp(point.x + state.dx, EDGE.x), y: clamp(point.y + state.dy, EDGE.y) });
+    changeSticker(index, {
+      x: clamp(point.x + state.dx, EDGE.x),
+      y: clamp(point.y + state.dy, EDGE.y),
+    });
   };
 
   const endDrag = (e: PointerEvent) => {
@@ -120,7 +158,10 @@ export default function Editor({ token, initial, onDraft, onSaved, onCancel, lea
     if (e.key in moves) {
       e.preventDefault();
       const [dx, dy] = moves[e.key];
-      changeSticker(index, { x: clamp(sticker.x + dx, EDGE.x), y: clamp(sticker.y + dy, EDGE.y) });
+      changeSticker(index, {
+        x: clamp(sticker.x + dx, EDGE.x),
+        y: clamp(sticker.y + dy, EDGE.y),
+      });
     } else if (e.key === "Delete" || e.key === "Backspace") {
       e.preventDefault();
       removeSticker(index);
@@ -139,7 +180,11 @@ export default function Editor({ token, initial, onDraft, onSaved, onCancel, lea
     try {
       onSaved(await savePage(token, parsed.value));
     } catch (cause) {
-      setProblem(cause instanceof Error ? cause.message : "Something went wrong. Please try again.");
+      setProblem(
+        cause instanceof Error
+          ? cause.message
+          : "Something went wrong. Please try again.",
+      );
       setSaving(false);
     }
   };
@@ -150,7 +195,11 @@ export default function Editor({ token, initial, onDraft, onSaved, onCancel, lea
   return (
     <>
       <div className={leafClass}>
-        <div ref={sheetRef} className={`${styles.sheet} ${styles.editing}`} onPointerDown={() => setSelected(null)}>
+        <div
+          ref={sheetRef}
+          className={`${styles.sheet} ${styles.editing}`}
+          onPointerDown={() => setSelected(null)}
+        >
           <textarea
             className={`${styles.message} ${styles.lines}`}
             value={page.message}
@@ -162,7 +211,8 @@ export default function Editor({ token, initial, onDraft, onSaved, onCancel, lea
               const el = e.currentTarget;
               // Typing stops where the paper does, so the note looks the same to everyone.
               const overflows =
-                el.scrollHeight > el.clientHeight + 2 || el.value.split("\n").length > LIMITS.messageLines;
+                el.scrollHeight > el.clientHeight + 2 ||
+                el.value.split("\n").length > LIMITS.messageLines;
               if (overflows && el.value.length > page.message.length) return;
               change({ message: el.value });
             }}
@@ -182,7 +232,10 @@ export default function Editor({ token, initial, onDraft, onSaved, onCancel, lea
             }}
           />
           <div className={styles.ink}>
-            <SignaturePad value={page.signature} onChange={(signature) => change({ signature })} />
+            <SignaturePad
+              value={page.signature}
+              onChange={(signature) => change({ signature })}
+            />
           </div>
           <span className={styles.pageNumber}>1</span>
 
@@ -229,7 +282,13 @@ export default function Editor({ token, initial, onDraft, onSaved, onCancel, lea
         createPortal(
           <div className={styles.tools}>
             <div className={styles.actions}>
-              <button type="button" className={styles.icon} onClick={onCancel} disabled={saving} aria-label="Cancel">
+              <button
+                type="button"
+                className={styles.icon}
+                onClick={onCancel}
+                disabled={saving}
+                aria-label="Cancel"
+              >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
@@ -252,7 +311,10 @@ export default function Editor({ token, initial, onDraft, onSaved, onCancel, lea
             </p>
 
             {tray.length > 0 && (
-              <section className={styles.tray} aria-labelledby="guestbook-stickers">
+              <section
+                className={styles.tray}
+                aria-labelledby="guestbook-stickers"
+              >
                 <h3 id="guestbook-stickers">Stickers</h3>
                 <ul>
                   {tray.map((s) => (

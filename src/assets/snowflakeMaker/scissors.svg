@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="150"
+   height="120"
+   viewBox="0 0 150 120"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="scissors.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="3.4666667"
+     inkscape:cx="37.644231"
+     inkscape:cy="79.615385"
+     inkscape:window-width="1710"
+     inkscape:window-height="995"
+     inkscape:window-x="0"
+     inkscape:window-y="35"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg1" />
+  <!-- The scissors point right. The cut happens at 140,60, where the blades end. -->
+  <g
+     fill="none"
+     stroke="#d8a93a"
+     stroke-width="13"
+     stroke-linecap="round"
+     id="g1"
+     style="stroke:#c9b896;stroke-opacity:1">
+    <path
+       id="blades"
+       d="M 140,38.134615 50,82 M 140,81.576923 50,38"
+       sodipodi:nodetypes="cccc"
+       style="stroke:#c9b896;stroke-opacity:1" />
+    <ellipse
+       id="handle-bottom"
+       cx="31.009615"
+       cy="92"
+       rx="21.891706"
+       ry="20.88209"
+       style="stroke-width:13.2358;stroke:#c9b896;stroke-opacity:1" />
+    <ellipse
+       id="handle-top"
+       cx="31.009615"
+       cy="28"
+       rx="21.891706"
+       ry="20.88209"
+       style="stroke-width:13.2358;stroke:#c9b896;stroke-opacity:1" />
+  </g>
+</svg>

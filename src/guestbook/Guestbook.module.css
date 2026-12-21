@@ -1,6 +1,6 @@
 /* ---- The notepad ----
    A modal that opens over the scrapbook. It is a physical thing, so it keeps
-   its paper-and-card colours in dark mode. */
+   its paper-and-card colors in dark mode. */
 
 .dialog {
   width: min(94vw, 440px);
@@ -151,7 +151,13 @@
   width: 30%;
   aspect-ratio: 1;
   /* Clear below the fold line; above it, the back of the paper, shaded where it bends. */
-  background: linear-gradient(to top left, transparent 50%, #cfc6b0 50%, #efe9da 58%, #fffdf7 78%);
+  background: linear-gradient(
+    to top left,
+    transparent 50%,
+    #cfc6b0 50%,
+    #efe9da 58%,
+    #fffdf7 78%
+  );
   filter: drop-shadow(-3px -3px 4px rgb(0 0 0 / 0.3));
   transform-origin: 100% 100%;
   animation: peekFlap 1300ms ease-in-out 450ms both;
@@ -302,7 +308,7 @@ svg.ink {
   padding: 3cqw 6cqw;
   border: 0.6cqw dashed currentColor;
   border-radius: 999px;
-  /* Paper coloured, so the ruled lines do not run through the words. */
+  /* Paper colored, so the ruled lines do not run through the words. */
   background: #fffdf7;
   color: var(--color-holly);
   font: 700 7cqw / 1.2 var(--font-hand);
@@ -343,7 +349,9 @@ svg.ink {
 
 .editing textarea:focus-visible,
 .editing input:focus-visible {
-  box-shadow: 0 0 0 1.2cqw #fffdf7, 0 0 0 1.8cqw var(--color-ice-3);
+  box-shadow:
+    0 0 0 1.2cqw #fffdf7,
+    0 0 0 1.8cqw var(--color-ice-3);
 }
 
 .editing ::placeholder {

@@ -30,7 +30,7 @@ const hideRealCard = (hidden: boolean) => {
 };
 
 /**
- * Where the top centre of the card on the page is, its tilt, and its height.
+ * Where the top center of the card on the page is, its tilt, and its height.
  * The page does not scroll while the envelope covers it, and showing the scrollbar again nudges the page sideways,
  * so this measures with scrolling briefly allowed.
  */
@@ -47,7 +47,7 @@ function measureCard() {
   const height = card.offsetHeight;
   const radians = (tilt * Math.PI) / 180;
   return {
-    // The card turns about its centre, which moves its top centre a little to one side.
+    // The card turns about its center, which moves its top center a little to one side.
     x: rect.left + rect.width / 2 + (Math.sin(radians) * height) / 2,
     y: rect.top + rect.height / 2 - (Math.cos(radians) * height) / 2,
     tilt,
@@ -66,10 +66,15 @@ export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
     const place = () => {
       const envelope = envelopeRef.current;
       if (!envelope) return;
-      const width = findCard()?.offsetWidth ?? Math.min(560, window.innerWidth - 48);
+      const width =
+        findCard()?.offsetWidth ?? Math.min(560, window.innerWidth - 48);
       const scale = (envelope.clientWidth * (1 - SIDE * 2)) / width;
       // How much of the letter's height fits in the envelope. The rest is cut off at the envelope's bottom edge.
-      setFit({ width, scale, shown: (envelope.clientHeight * (1 - TOP)) / scale });
+      setFit({
+        width,
+        scale,
+        shown: (envelope.clientHeight * (1 - TOP)) / scale,
+      });
     };
     place();
     hideRealCard(true);
@@ -84,7 +89,11 @@ export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
     onOpenStart();
     const envelope = envelopeRef.current;
     const letter = letterRef.current;
-    if (!envelope || !letter || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      !envelope ||
+      !letter ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       hideRealCard(false);
       return;
     }
@@ -105,7 +114,12 @@ export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
         { transform: at(0, 0, 0, scale), clipPath: cut(inPocket) },
         { transform: at(0, -rise, 0, scale), clipPath: cut(risen) },
       ],
-      { duration: 700, delay: 1000, easing: "cubic-bezier(0.3, 0.8, 0.3, 1)", fill: "forwards" },
+      {
+        duration: 700,
+        delay: 1000,
+        easing: "cubic-bezier(0.3, 0.8, 0.3, 1)",
+        fill: "forwards",
+      },
     );
 
     const target = measureCard();
@@ -121,19 +135,31 @@ export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
     const x = target.x - (box.left + box.width / 2);
     const y = target.y - box.top;
     // The cut follows the envelope's bottom edge down and off the screen.
-    letter.animate([{ clipPath: cut(risen) }, { clipPath: cut(risen - window.innerHeight / scale) }], {
-      duration: 500,
-      delay: 1750,
-      easing: "ease-in",
-      fill: "forwards",
-    });
-    letter
-      .animate([{ transform: at(0, -rise, 0, scale) }, { transform: at(x, y, target.tilt, 1) }], {
-        duration: 750,
+    letter.animate(
+      [
+        { clipPath: cut(risen) },
+        { clipPath: cut(risen - window.innerHeight / scale) },
+      ],
+      {
+        duration: 500,
         delay: 1750,
-        easing: "cubic-bezier(0.5, 0, 0.2, 1)",
+        easing: "ease-in",
         fill: "forwards",
-      })
+      },
+    );
+    letter
+      .animate(
+        [
+          { transform: at(0, -rise, 0, scale) },
+          { transform: at(x, y, target.tilt, 1) },
+        ],
+        {
+          duration: 750,
+          delay: 1750,
+          easing: "cubic-bezier(0.5, 0, 0.2, 1)",
+          fill: "forwards",
+        },
+      )
       .finished.then(onOpened, () => {});
   };
 
@@ -165,8 +191,16 @@ export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
       <div ref={envelopeRef} className={styles.envelope}>
         <div className={styles.inside} />
         {/* A copy of the card on the page. It is for show: the real one is read and used once it is out. */}
-        <div ref={letterRef} className={styles.letter} style={letterStyle} aria-hidden="true" inert>
-          <IntroCard style={{ width: "100%", maxWidth: "none", rotate: "none" }} />
+        <div
+          ref={letterRef}
+          className={styles.letter}
+          style={letterStyle}
+          aria-hidden="true"
+          inert
+        >
+          <IntroCard
+            style={{ width: "100%", maxWidth: "none", rotate: "none" }}
+          />
         </div>
         <div className={styles.pocket}>
           <span className={styles.left} />

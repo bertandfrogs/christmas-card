@@ -185,7 +185,7 @@
   opacity: 0.6;
 }
 
-/* A sticker pokes out from behind a corner of the print: its centre sits on the corner, so about three quarters shows.
+/* A sticker pokes out from behind a corner of the print: its center sits on the corner, so about three quarters shows.
    It comes first in the markup, so the print covers the rest. */
 .peek {
   position: absolute;
@@ -211,7 +211,7 @@
   right: -40px;
 }
 
-/* A sticker stuck on top of the photo, centred on its x/y point. */
+/* A sticker stuck on top of the photo, centered on its x/y point. */
 .stuck {
   position: absolute;
   z-index: 1;

@@ -30,11 +30,24 @@ const GALLERIES = ["selfies", "birds", "misc"];
 const SMALL = { suffix: ".webp", edge: 800, quality: 78 };
 const LARGE = { suffix: ".large.webp", edge: 2000, quality: 82 };
 
-const EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".avif", ".heic", ".heif"]);
+const EXTENSIONS = new Set([
+  ".jpg",
+  ".jpeg",
+  ".png",
+  ".webp",
+  ".tif",
+  ".tiff",
+  ".avif",
+  ".heic",
+  ".heif",
+]);
 const APPLE_FORMATS = new Set([".heic", ".heif"]);
 
 const relative = (file) => path.relative(ROOT, file);
-const kb = (bytes) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`);
+const kb = (bytes) =>
+  bytes >= 1024 * 1024
+    ? `${(bytes / 1024 / 1024).toFixed(1)} MB`
+    : `${Math.round(bytes / 1024)} KB`;
 
 /** "Great Blue Heron" -> "great-blue-heron", so names are safe in URLs and easy to type. */
 function slug(name) {
@@ -71,11 +84,16 @@ async function modified(file) {
   }
 }
 
-/** Writes one resized copy. The library drops all metadata and converts colours to sRGB unless told otherwise. */
+/** Writes one resized copy. The library drops all metadata and converts colors to sRGB unless told otherwise. */
 async function resize(input, output, { edge, quality }) {
   const info = await sharp(input)
     .rotate() // Turn the pixels upright first: the orientation tag is about to be removed.
-    .resize({ width: edge, height: edge, fit: "inside", withoutEnlargement: true })
+    .resize({
+      width: edge,
+      height: edge,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
     .webp({ quality, effort: 5 })
     .toFile(output);
 
@@ -83,7 +101,9 @@ async function resize(input, output, { edge, quality }) {
   const left = ["exif", "xmp", "iptc", "icc"].filter((kind) => check[kind]);
   if (left.length > 0) {
     await rm(output, { force: true });
-    throw new Error(`metadata survived in ${relative(output)} (${left.join(", ")}), so the file was deleted`);
+    throw new Error(
+      `metadata survived in ${relative(output)} (${left.join(", ")}), so the file was deleted`,
+    );
   }
   return info;
 }
@@ -92,9 +112,21 @@ async function resize(input, output, { edge, quality }) {
 async function viaSips(file, work) {
   const jpeg = path.join(work, "converted.jpg");
   try {
-    await promisify(execFile)("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "95", file, "--out", jpeg]);
+    await promisify(execFile)("sips", [
+      "-s",
+      "format",
+      "jpeg",
+      "-s",
+      "formatOptions",
+      "95",
+      file,
+      "--out",
+      jpeg,
+    ]);
   } catch (error) {
-    throw new Error(`could not convert ${relative(file)} with sips (HEIC photos need macOS): ${error.message}`);
+    throw new Error(
+      `could not convert ${relative(file)} with sips (HEIC photos need macOS): ${error.message}`,
+    );
   }
   return jpeg;
 }
@@ -136,7 +168,10 @@ async function processedPhotos() {
   const found = new Map();
   for (const file of await walk(OUTPUT)) {
     if (file.endsWith(LARGE.suffix) || !file.endsWith(SMALL.suffix)) continue;
-    found.set(file.slice(0, -SMALL.suffix.length).split(path.sep).join("/"), path.join(OUTPUT, file));
+    found.set(
+      file.slice(0, -SMALL.suffix.length).split(path.sep).join("/"),
+      path.join(OUTPUT, file),
+    );
   }
   return found;
 }
@@ -157,7 +192,9 @@ async function main() {
   const args = process.argv.slice(2);
   const unknown = args.filter((arg) => !["--force", "--prune"].includes(arg));
   if (unknown.length > 0) {
-    console.error(`Unknown option: ${unknown.join(" ")}\nUsage: npm run photos [-- --force] [-- --prune]`);
+    console.error(
+      `Unknown option: ${unknown.join(" ")}\nUsage: npm run photos [-- --force] [-- --prune]`,
+    );
     return 1;
   }
   const force = args.includes("--force");
@@ -175,7 +212,9 @@ async function main() {
     }
     const key = file.slice(0, -ext.length).split(path.sep).map(slug).join("/");
     if (sources.has(key)) {
-      console.error(`Two originals would both become "${key}": ${sources.get(key)} and ${file}. Rename one.`);
+      console.error(
+        `Two originals would both become "${key}": ${sources.get(key)} and ${file}. Rename one.`,
+      );
       clash = true;
     }
     sources.set(key, file);
@@ -183,8 +222,11 @@ async function main() {
   if (clash) return 1;
 
   if (sources.size === 0) {
-    for (const gallery of GALLERIES) await mkdir(path.join(SOURCE, gallery), { recursive: true });
-    console.log(`No originals found. Put photos in ${GALLERIES.map((g) => `photos/${g}/`).join(", ")} and run this again.`);
+    for (const gallery of GALLERIES)
+      await mkdir(path.join(SOURCE, gallery), { recursive: true });
+    console.log(
+      `No originals found. Put photos in ${GALLERIES.map((g) => `photos/${g}/`).join(", ")} and run this again.`,
+    );
   }
 
   let done = 0;
@@ -211,7 +253,9 @@ async function main() {
 
   // Processed photos with no original on this computer. The originals are not committed, so on
   // another computer this is normal: they are only deleted when asked.
-  const orphans = [...(await processedPhotos()).keys()].filter((key) => !sources.has(key));
+  const orphans = [...(await processedPhotos()).keys()].filter(
+    (key) => !sources.has(key),
+  );
   if (prune) {
     for (const key of orphans) {
       await rm(path.join(OUTPUT, key + SMALL.suffix), { force: true });
@@ -222,8 +266,13 @@ async function main() {
 
   const total = await writeIndex();
 
-  console.log(`${done} processed, ${skipped} already up to date, ${failed} failed. ${total} photos in ${relative(OUTPUT)}.`);
-  if (ignored.length > 0) console.log(`Ignored (not a photo format this script knows): ${ignored.join(", ")}`);
+  console.log(
+    `${done} processed, ${skipped} already up to date, ${failed} failed. ${total} photos in ${relative(OUTPUT)}.`,
+  );
+  if (ignored.length > 0)
+    console.log(
+      `Ignored (not a photo format this script knows): ${ignored.join(", ")}`,
+    );
   if (!prune && orphans.length > 0) {
     console.log(
       `${orphans.length} processed photos have no original in photos/: ${orphans.join(", ")}\n` +
