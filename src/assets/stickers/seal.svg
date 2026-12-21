@@ -1,16 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Placeholder wax seal. Replace with Sarah's drawing (keep the file name or update src/data/stickers.ts). -->
-  <g fill="#8e2434">
-    <circle cx="50" cy="50" r="41"/>
-    <circle cx="17" cy="38" r="10"/>
-    <circle cx="24" cy="76" r="11"/>
-    <circle cx="60" cy="88" r="9"/>
-    <circle cx="86" cy="62" r="10"/>
-    <circle cx="80" cy="24" r="11"/>
-    <circle cx="44" cy="11" r="9"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="31.856585mm"
+   height="31.056858mm"
+   viewBox="0 0 31.856585 31.056858"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer2"
+     transform="translate(-25.033065,-260.54644)">
+    <g
+       id="g10">
+      <g
+         id="g1"
+         transform="matrix(0.38300531,0,0,0.38300531,22.036167,257.40121)">
+        <g
+           fill="#8e2434"
+           id="g7">
+          <path
+             id="circle1"
+             d="m 91,50 c 0,6.95274 -6.897131,10.475346 -10.040003,15.790155 -2.690958,4.550591 -1.267842,11.141355 -5.655012,14.191567 -4.683405,3.256172 -10.683801,4.218044 -16.639637,5.438743 -3.170488,0.649818 -8.173726,3.878748 -11.556687,3.878748 -10.85359,0 -16.364251,-4.033382 -21.835708,-10.672231 C 22.311057,75.033136 18.178483,69.462989 13.518671,68.730175 7.2526748,67.744768 6.5125139,63.389087 9.5751963,56.882703 10.541787,54.829271 9,52.345445 9,50 9,36.800273 16.933002,26.843414 24.926117,17.558339 36.279918,4.3693787 40.556053,9 50,9 57.755455,9 67.372877,8.7582485 71.192314,14.894675 80.003025,29.050237 91,35.11178 91,50 Z" />
+        </g>
+        <circle
+           cx="50"
+           cy="50"
+           r="31"
+           fill="#7a1e2c"
+           id="circle8" />
+        <circle
+           cx="50"
+           cy="50"
+           r="31"
+           fill="none"
+           stroke="#5a1520"
+           stroke-width="2.5"
+           id="circle9" />
+        <path
+           d="m 13.443354,43.401579 c 0.146073,-1.9563 3.482062,-10.1545 7.519769,-15.30362 4.344954,-5.54093 9.351259,-11.48468 13.361423,-14.8048 2.816528,-2.33187 7.310476,-0.56258 11.681539,0.18998 2.358486,0.40606 2.243583,0.168769 3.942782,0.398599 l 6.577754,0.102631 c 9.429175,-1.276761 11.896474,2.801712 15.390947,7.147392 4.392898,5.462949 9.517981,12.440436 12.396983,16.767998 2.025356,3.044408 0.22242,7.32872 -0.73236,11.66011 -0.51516,2.33708 0.21928,4.93783 -0.0892,6.62452"
+           fill="none"
+           stroke="#c25564"
+           stroke-width="3"
+           stroke-linecap="round"
+           opacity="0.7"
+           id="path9-1"
+           style="opacity:0.812;stroke-width:3.00094;stroke-dasharray:none" />
+        <text
+           x="49.079082"
+           y="56.18092"
+           text-anchor="middle"
+           font-family="Georgia, 'Times New Roman', serif"
+           font-style="italic"
+           font-weight="700"
+           font-size="19.5174px"
+           fill="#d98a94"
+           id="text9-7"
+           style="fill:#cc818b;fill-opacity:1;stroke-width:0.813226"><tspan
+             id="tspan3-0"
+             x="49.079082"
+             y="56.18092"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Nimbus Roman';-inkscape-font-specification:'Nimbus Roman, ';fill:#cc818b;fill-opacity:1;stroke-width:0.813226">&amp;</tspan></text>
+        <text
+           x="33.191086"
+           y="50.369072"
+           text-anchor="middle"
+           font-family="Georgia, 'Times New Roman', serif"
+           font-style="italic"
+           font-weight="700"
+           font-size="30.5771px"
+           fill="#d98a94"
+           id="text9-5-6"
+           style="fill:#cc818b;fill-opacity:1;stroke-width:1.27403"><tspan
+             id="tspan3-1-08"
+             x="33.191086"
+             y="50.369072"
+             style="font-style:oblique;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'Latin Modern Roman Demi';-inkscape-font-specification:'Latin Modern Roman Demi Semi-Bold Oblique';fill:#cc818b;fill-opacity:1;stroke-width:1.27403">S</tspan></text>
+        <text
+           x="62.724022"
+           y="69.870247"
+           text-anchor="middle"
+           font-family="Georgia, 'Times New Roman', serif"
+           font-style="italic"
+           font-weight="700"
+           font-size="30.5771px"
+           fill="#d98a94"
+           id="text9-5-1-5"
+           style="fill:#cc818b;fill-opacity:1;stroke-width:1.27403"><tspan
+             id="tspan3-1-0-3"
+             x="62.724022"
+             y="69.870247"
+             style="font-style:oblique;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'Latin Modern Roman Demi';-inkscape-font-specification:'Latin Modern Roman Demi Semi-Bold Oblique';fill:#cc818b;fill-opacity:1;stroke-width:1.27403">S</tspan></text>
+        <text
+           x="50.682388"
+           y="54.774567"
+           text-anchor="middle"
+           font-family="Georgia, 'Times New Roman', serif"
+           font-style="italic"
+           font-weight="700"
+           font-size="18.9335px"
+           fill="#d98a94"
+           id="text9"
+           style="fill:#b84c5b;fill-opacity:1;stroke-width:0.788896"
+           transform="scale(0.97062468,1.0302643)"><tspan
+             id="tspan3"
+             x="50.682388"
+             y="54.774567"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:'Nimbus Roman';-inkscape-font-specification:'Nimbus Roman, ';fill:#b84c5b;fill-opacity:1;stroke-width:0.788896">&amp;</tspan></text>
+        <text
+           x="34.040752"
+           y="50.121147"
+           text-anchor="middle"
+           font-family="Georgia, 'Times New Roman', serif"
+           font-style="italic"
+           font-weight="700"
+           font-size="29.3161px"
+           fill="#d98a94"
+           id="text9-5"
+           style="fill:#b84c5b;fill-opacity:1;stroke-width:1.22149"
+           transform="scale(0.99542879,1.0045922)"><tspan
+             id="tspan3-1"
+             x="34.040752"
+             y="50.121147"
+             style="font-style:oblique;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'Latin Modern Roman Demi';-inkscape-font-specification:'Latin Modern Roman Demi Semi-Bold Oblique';fill:#b84c5b;fill-opacity:1;stroke-width:1.22149">S</tspan></text>
+        <text
+           x="63.70491"
+           y="69.780777"
+           text-anchor="middle"
+           font-family="Georgia, 'Times New Roman', serif"
+           font-style="italic"
+           font-weight="700"
+           font-size="29.9925px"
+           fill="#d98a94"
+           id="text9-5-1"
+           style="fill:#b84c5b;fill-opacity:1;stroke-width:1.24967"
+           transform="scale(0.99542879,1.0045922)"><tspan
+             id="tspan3-1-0"
+             x="63.70491"
+             y="69.780777"
+             style="font-style:oblique;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'Latin Modern Roman Demi';-inkscape-font-specification:'Latin Modern Roman Demi Semi-Bold Oblique';fill:#b84c5b;fill-opacity:1;stroke-width:1.24967">S</tspan></text>
+        <path
+           style="opacity:0.812;fill:none;stroke:#c25564;stroke-width:3.00094;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:stroke fill markers"
+           d="M 18.302687,60.035341 C 34.978576,99.84015 71.274798,79.168669 74.398508,72.508191"
+           id="path1-5" />
+      </g>
+    </g>
   </g>
-  <circle cx="50" cy="50" r="31" fill="#7a1e2c"/>
-  <circle cx="50" cy="50" r="31" fill="none" stroke="#5a1520" stroke-width="2.5"/>
-  <path d="M26 40a26 26 0 0 1 30-15" fill="none" stroke="#c25564" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-  <text x="50" y="59" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="24" fill="#d98a94">S&amp;S</text>
 </svg>

@@ -3,7 +3,9 @@ import candyCane1 from "../assets/stickers/cookies/candycane1.svg";
 import candyCane2 from "../assets/stickers/cookies/candycane2.svg";
 import gingerbread2 from "../assets/stickers/cookies/gingerbread_man2.svg";
 import gingersnap from "../assets/stickers/cookies/gingersnap.svg";
+import gingersnap2 from "../assets/stickers/cookies/gingersnap2.svg";
 import snowman from "../assets/stickers/cookies/snowman.svg";
+import snowman2 from "../assets/stickers/cookies/snowman2.svg";
 import star2 from "../assets/stickers/cookies/star2.svg";
 import tree2 from "../assets/stickers/cookies/tree2.svg";
 import { setCookieScore, useCookieScore } from "../data/eatenCount";
@@ -26,15 +28,22 @@ type TrayCookie = {
 
 const TRAY: TrayCookie[] = [
   { name: "Candy cane", art: candyCane1, tilt: -8 },
-  { name: "Gingerbread man", sticker: "cookie-gingerbread", tilt: 5, necessary: true },
   { name: "Star", art: star2, tilt: -4 },
-  { name: "Snowman", art: snowman, tilt: 7 },
+  {
+    name: "Gingerbread man",
+    sticker: "cookie-gingerbread",
+    tilt: 5,
+    necessary: true,
+  },
   { name: "Tree", sticker: "cookie-tree", tilt: -6 },
   { name: "Gingersnap", art: gingersnap, tilt: 3, necessary: true },
-  { name: "Gingerbread man", art: gingerbread2, tilt: -9, necessary: true },
-  { name: "Star", sticker: "cookie-star", tilt: 8 },
+  { name: "Snowman", art: snowman, tilt: 7 },
   { name: "Tree", art: tree2, tilt: 4 },
+  { name: "Star", sticker: "cookie-star", tilt: 8 },
+  { name: "Gingerbread man", art: gingerbread2, tilt: -9, necessary: true },
+  { name: "Snowman", art: snowman2, tilt: -5 },
   { name: "Candy cane", art: candyCane2, tilt: 10 },
+  { name: "Gingersnap", art: gingersnap2, tilt: -3, necessary: true },
 ];
 
 /** What the buttons answer back. Eating a cookie or baking more clears it. */
@@ -75,7 +84,11 @@ export default function Cookies() {
       return;
     }
     // Every ordinary cookie goes. A sticker nobody has peeled yet stays on the tray.
-    eat(TRAY.flatMap((cookie, i) => ("sticker" in cookie && !has(cookie.sticker) ? [] : [i])));
+    eat(
+      TRAY.flatMap((cookie, i) =>
+        "sticker" in cookie && !has(cookie.sticker) ? [] : [i],
+      ),
+    );
     setReply("nom");
   };
 
@@ -88,7 +101,9 @@ export default function Cookies() {
   const necessaryOnly = () => {
     // Gingerbread still on the tray. That includes a gingerbread sticker nobody has peeled yet,
     // which stays where it is: only the ordinary ones get eaten.
-    const left = TRAY.flatMap((cookie, i) => (cookie.necessary && !eaten.has(i) && !peeled.has(i) ? [i] : []));
+    const left = TRAY.flatMap((cookie, i) =>
+      cookie.necessary && !eaten.has(i) && !peeled.has(i) ? [i] : [],
+    );
     if (left.length === 0) {
       setReply("noneNecessary");
       return;
@@ -113,8 +128,8 @@ export default function Cookies() {
         ? REPLIES.tooLate(score)
         : REPLIES[reply]
       : score === 0
-      ? "Tap a cookie to accept it."
-      : `Cookies accepted: ${score}`;
+        ? "Tap a cookie to accept it."
+        : `Cookies accepted: ${score}`;
 
   // The policy's answer to "How long do cookies last?" depends on how the visitor has been behaving.
   const lifespan = allGone
@@ -161,9 +176,21 @@ export default function Cookies() {
                       eat([i]);
                     }}
                     disabled={gone}
-                    aria-label={gone ? `${cookie.name} cookie, gone` : `Accept the ${cookie.name} cookie`}
+                    aria-label={
+                      gone
+                        ? `${cookie.name} cookie, gone`
+                        : `Accept the ${cookie.name} cookie`
+                    }
                   >
-                    <img src={"art" in cookie ? cookie.art : getSticker(cookie.sticker).art} alt="" draggable={false} />
+                    <img
+                      src={
+                        "art" in cookie
+                          ? cookie.art
+                          : getSticker(cookie.sticker).art
+                      }
+                      alt=""
+                      draggable={false}
+                    />
                   </button>
                 )}
               </li>
@@ -182,13 +209,25 @@ export default function Cookies() {
             </button>
           ) : (
             <>
-              <button type="button" className={styles.accept} onClick={acceptAll}>
+              <button
+                type="button"
+                className={styles.accept}
+                onClick={acceptAll}
+              >
                 Accept all cookies{insisting ? "!" : ""}
               </button>
-              <button type="button" className={styles.reject} onClick={necessaryOnly}>
+              <button
+                type="button"
+                className={styles.reject}
+                onClick={necessaryOnly}
+              >
                 Necessary cookies only
               </button>
-              <button type="button" className={styles.reject} onClick={() => setReply(score > 0 ? "tooLate" : "sure")}>
+              <button
+                type="button"
+                className={styles.reject}
+                onClick={() => setReply(score > 0 ? "tooLate" : "sure")}
+              >
                 Reject cookies
               </button>
             </>
@@ -210,13 +249,21 @@ export default function Cookies() {
         <dd>{lifespan}</dd>
 
         <dt>Managing your cookies</dt>
-        <dd>Accept a cookie by tapping it. Some cookies are <i>stickier</i> than others...</dd>
+        <dd>
+          Accept a cookie by tapping it. Some cookies are <i>stickier</i> than
+          others...
+        </dd>
 
         <dt>The other kind of cookie</dt>
         <dd>
-          Just one, and it's on this page: it remembers how many Christmas cookies you've accepted. Totals are reported to Santa, so you better watch out!
+          Just one, and it's on this page: it remembers how many Christmas
+          cookies you've accepted. Totals are reported to Santa, so you better
+          watch out!
         </dd>
-        <dt>Wait! You're tracking how many cookies I've eaten? And you're going to tell Santa??</dt>
+        <dt>
+          Wait! You're tracking how many cookies I've eaten? And you're going to
+          tell Santa??
+        </dt>
         <dd>
           Yes, but if you're quick, you can{" "}
           <button type="button" className={styles.link} onClick={hideEvidence}>

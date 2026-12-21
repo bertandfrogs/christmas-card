@@ -29,11 +29,13 @@
   justify-items: center;
 }
 
-/* The baking tray: a metal sheet lined with parchment. */
+/* The baking tray: a metal sheet lined with parchment. Four cookies to a row, three on a small screen.
+   A cookie shrinks to fit its column on a narrow phone: 158px is the page padding,
+   the tray's border and padding, and the gaps between four cookies. */
 .tray {
-  --cookie: clamp(64px, 20vw, 96px);
+  --cookie: min(96px, (100vw - 158px) / 4);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--cookie), 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px 10px;
   justify-items: center;
   width: 100%;
@@ -47,6 +49,14 @@
   box-shadow:
     inset 0 2px 8px rgb(0 0 0 / 0.25),
     0 8px 20px rgb(0 0 0 / 0.25);
+}
+
+@media (width < 520px) {
+  .tray {
+    /* 148px: the same, with the gaps between three cookies. */
+    --cookie: min(96px, (100vw - 148px) / 3);
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .tray li {
