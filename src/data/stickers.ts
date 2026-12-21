@@ -58,7 +58,7 @@ export const STICKERS = [
     name: "Heart",
     art: heart,
     section: "selfies",
-    hints: ["Date night?", "On the Lego kingfisher Valentines day selfie."],
+    hints: ["Date night?", "On the LEGO kingfisher Valentine's Day selfie"],
   },
   {
     id: "lights",
@@ -69,7 +69,7 @@ export const STICKERS = [
   },
   {
     id: "lego",
-    name: "Lego brick",
+    name: "LEGO brick",
     art: lego,
     section: "selfies",
     hints: ["Brick by brick", "In the Legoland photo"],
@@ -88,7 +88,7 @@ export const STICKERS = [
     section: "selfies",
     hints: [
       "There wasn't Much-Room for this one!",
-      "Behind the big mushroom photo.",
+      "Behind the big mushroom photo",
     ],
   },
   {
@@ -98,7 +98,7 @@ export const STICKERS = [
     section: "selfies",
     hints: [
       "You should be able to spot from afar with this one",
-      "Behind the Cape Cod seabirding photo.",
+      "Behind the Cape Cod seabirding photo",
     ],
   },
   {
@@ -126,21 +126,21 @@ export const STICKERS = [
     name: "Soccer ball",
     art: soccerBall,
     section: "misc",
-    hints: ["Goooooal!", "Behind the Lego flags for the World Cup Final."],
+    hints: ["Goooooal!", "Behind the LEGO flags for the World Cup Final"],
   },
   {
     id: "oreo",
     name: "Oreo",
     art: oreo,
     section: "misc",
-    hints: ["A tasty treat.", "Behind the D&D snacks"],
+    hints: ["A tasty treat", "Behind the D&D snacks"],
   },
   {
     id: "owl",
     name: "Owl",
     art: owl,
     section: "birds",
-    hints: ["Who?", "Behind the great horned owl photo."],
+    hints: ["Who?", "Behind the great horned owl photo"],
   },
   {
     id: "blackbird",
@@ -206,7 +206,7 @@ export const STICKERS = [
     section: "secret",
     hints: [
       "This site uses cookies. Have you read the policy?",
-      "Open Cookies at the bottom of the page and tap the gingerbread men.",
+      "Open Cookies at the bottom of the page and tap the gingerbread men",
     ],
   },
   {
@@ -215,8 +215,8 @@ export const STICKERS = [
     art: cookieStar,
     section: "secret",
     hints: [
-      "Some cookies are stickier than others.",
-      "Open Cookies at the bottom of the page and tap the star cookies.",
+      "Some cookies are stickier than others",
+      "Open Cookies at the bottom of the page and tap the star cookies",
     ],
   },
   {
@@ -225,8 +225,8 @@ export const STICKERS = [
     art: cookieTree,
     section: "secret",
     hints: [
-      "One tree on the tray cannot be eaten.",
-      "Open Cookies at the bottom of the page and tap the tree cookies.",
+      "One tree on the tray cannot be eaten",
+      "Open Cookies at the bottom of the page and tap the tree cookies",
     ],
   },
 ] as const satisfies readonly StickerDef[];

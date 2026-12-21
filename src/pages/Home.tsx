@@ -40,8 +40,6 @@ export default function Home() {
           <strong>Cut a snowflake</strong>
         </Link>
       </section>
-
-      {/* The guestbook, when its link is open. */}
     </div>
   );
 }

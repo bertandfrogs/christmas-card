@@ -46,7 +46,7 @@
 
 .from strong {
   display: block;
-  font: 700 clamp(2.6rem, 11vw, 3.6rem) / 1 var(--font-hand);
+  font: 700 clamp(2.6rem, 11vw, 3.6rem) / 1 var(--font-title);
   color: var(--color-gold);
 }
 
