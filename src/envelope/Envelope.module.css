@@ -2,8 +2,9 @@
   Opening timeline, from the tap on the seal:
      0 ms  seal lifts and flies to the sticker book (950 ms, see stickers/fly.ts)
    450 ms  flap swings open
-  1000 ms  letter rises
-  1750 ms  everything fades to reveal the page
+  1000 ms  letter rises (the letter's own moves are in Envelope.tsx)
+  1750 ms  on the scrapbook: the envelope drops away, and the letter grows into the card's place on the page
+           on any other page: everything fades to reveal the page
 */
 
 .overlay {
@@ -16,13 +17,24 @@
   gap: clamp(20px, 5vh, 44px);
   padding: 24px;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 20%, #24384d 0%, var(--color-navy) 55%, #0f1822 100%);
   color: var(--color-white);
   text-align: center;
 }
 
-.opening {
+/* The night sky and its snow, behind everything else. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 20%, #24384d 0%, var(--color-navy) 55%, #0f1822 100%);
+}
+
+.fade {
   animation: fade-out 550ms ease-in 1750ms forwards;
+}
+
+/* The sky clears to show the page, while the letter stays to land on it. */
+.settle .backdrop {
+  animation: fade-out 600ms ease-in 1750ms forwards;
 }
 
 .from {
@@ -58,12 +70,16 @@
   container-type: inline-size;
 }
 
-.opening .envelope {
+.fade .envelope {
   animation: zoom 550ms ease-in 1750ms forwards;
 }
 
+.settle .inside,
+.settle .pocket {
+  animation: drop 500ms ease-in 1750ms forwards;
+}
+
 .inside,
-.letter,
 .pocket,
 .pocket span,
 .flapWrap {
@@ -78,19 +94,18 @@
   box-shadow: 0 18px 30px rgb(0 0 0 / 0.45);
 }
 
+/* The card from the page at its real size, scaled down to fit and cut off at the envelope's bottom edge. */
 .letter {
+  position: absolute;
   z-index: 2;
-  inset: 8% 6% 6%;
-  padding-top: 8%;
-  border-radius: 4px;
-  background: #fffdf7;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
-  color: var(--color-holly);
-  font: 700 10cqi/1 var(--font-hand);
-}
-
-.opening .letter {
-  animation: rise 700ms cubic-bezier(0.3, 0.8, 0.3, 1) 1000ms forwards;
+  top: 8%;
+  left: 50%;
+  width: var(--card-width);
+  margin-left: calc(var(--card-width) / -2);
+  text-align: left;
+  transform-origin: 50% 0;
+  transform: scale(var(--fit));
+  clip-path: inset(-40px -40px calc(100% - var(--shown)) -40px);
 }
 
 .pocket {
@@ -124,6 +139,12 @@
 
 .opening .flapWrap {
   animation: flap-behind 650ms linear 450ms forwards;
+}
+
+.settle .flapWrap {
+  animation:
+    flap-behind 650ms linear 450ms forwards,
+    drop 500ms ease-in 1750ms forwards;
 }
 
 .flap {
@@ -169,10 +190,9 @@
   }
 }
 
-@keyframes rise {
+@keyframes drop {
   to {
-    /* Far enough to show the greeting, while the bottom edge stays tucked in the pocket. */
-    transform: translateY(-44%);
+    transform: translateY(100vh);
   }
 }
 

@@ -155,7 +155,7 @@ export default function Cookies() {
             const gone = eaten.has(i) || peeled.has(i);
             return (
               <li key={i}>
-                {gone && <span className={styles.crumbs} aria-hidden="true" />}
+                {eaten.has(i) && <span className={styles.crumbs} aria-hidden="true" />}
                 {"sticker" in cookie && !has(cookie.sticker) ? (
                   <Sticker
                     id={cookie.sticker}

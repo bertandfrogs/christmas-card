@@ -40,11 +40,7 @@
   -webkit-user-drag: none;
 }
 
-.plain {
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.4));
-}
-
-/* White die-cut border, so drawings and photo cutouts match. */
+/* White die-cut border around every sticker, so drawings and photo cutouts match. */
 .dieCut {
   filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff)
     drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));

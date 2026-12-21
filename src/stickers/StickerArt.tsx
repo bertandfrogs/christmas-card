@@ -10,7 +10,6 @@ type Props = {
 
 /** The sticker picture on its own: not clickable. */
 export default function StickerArt({ id, silhouette = false, ref }: Props) {
-  const def = getSticker(id);
-  const look = silhouette ? styles.silhouette : def.dieCut === false ? styles.plain : styles.dieCut;
-  return <img ref={ref} className={`${styles.art} ${look}`} src={def.art} alt="" draggable={false} />;
+  const look = silhouette ? styles.silhouette : styles.dieCut;
+  return <img ref={ref} className={`${styles.art} ${look}`} src={getSticker(id).art} alt="" draggable={false} />;
 }

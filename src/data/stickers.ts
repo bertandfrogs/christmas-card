@@ -6,16 +6,18 @@ import present from "../assets/stickers/christmas/present.svg";
 import feather from "../assets/stickers/feather.svg";
 import binoculars from "../assets/stickers/gallery/binoculars.svg";
 import blackbird from "../assets/stickers/gallery/blackbird.svg";
+import empireState from "../assets/stickers/gallery/empire_state_building.svg";
 import grebe from "../assets/stickers/gallery/grebe.svg";
 import lego from "../assets/stickers/gallery/lego.svg";
 import lights from "../assets/stickers/gallery/lights.svg";
+import microphone from "../assets/stickers/gallery/microphone.svg";
 import mushroom from "../assets/stickers/gallery/mushroom.svg";
 import oreo from "../assets/stickers/gallery/oreo.svg";
 import owl from "../assets/stickers/gallery/owl.svg";
 import pride from "../assets/stickers/gallery/pride.svg";
+import soccerBall from "../assets/stickers/gallery/soccer_ball.svg";
 import heart from "../assets/stickers/heart.svg";
 import seal from "../assets/stickers/seal.svg";
-import star from "../assets/stickers/star.svg";
 
 /** Where a sticker hides. */
 export type StickerSection = "card" | "selfies" | "birds" | "misc" | "secret";
@@ -29,8 +31,6 @@ export type StickerDef = {
   section: StickerSection;
   /** Shown in the sticker book for a missing sticker: a riddle first, then a plain answer. */
   hints: [riddle: string, plain: string];
-  /** Set false for art that should not get the white die-cut border (the wax seal). */
-  dieCut?: boolean;
 };
 
 /**
@@ -43,43 +43,28 @@ export const STICKERS = [
     name: "Wax seal",
     art: seal,
     section: "card",
-    hints: ["It holds the card shut.", "Peel the seal off the envelope."],
-    dieCut: false,
+    hints: ["It holds the card shut (how are you seeing this hint??).", "Peel the seal off the envelope."],
   },
   {
     id: "heart",
     name: "Heart",
     art: heart,
     section: "selfies",
-    hints: ["PLACEHOLDER riddle.", "Behind the second selfie."],
-  },
-  {
-    id: "feather",
-    name: "Feather",
-    art: feather,
-    section: "birds",
-    hints: ["PLACEHOLDER riddle.", "Behind the first bird photo."],
-  },
-  {
-    id: "star",
-    name: "Star",
-    art: star,
-    section: "misc",
-    hints: ["PLACEHOLDER riddle.", "Behind the third photo in Odds & ends."],
+    hints: ["Date night?", "On the Lego kingfisher Valentines day selfie."],
   },
   {
     id: "lights",
     name: "Christmas lights",
     art: lights,
     section: "selfies",
-    hints: ["PLACEHOLDER riddle.", "PLACEHOLDER: behind the family selfie."],
+    hints: ["Christmas lights or gamer lights?", "Behind the desk setup photo"],
   },
   {
     id: "lego",
     name: "Lego brick",
     art: lego,
     section: "selfies",
-    hints: ["PLACEHOLDER riddle.", "PLACEHOLDER: behind a Lego photo."],
+    hints: ["Brick by brick", "In the Legoland photo"],
   },
   {
     id: "pride",
@@ -87,8 +72,8 @@ export const STICKERS = [
     art: pride,
     section: "selfies",
     hints: [
-      "PLACEHOLDER riddle.",
-      "PLACEHOLDER: behind the Pride festival selfie.",
+      "A flag of some kind",
+      "Hiding in the Pride festival selfie.",
     ],
   },
   {
@@ -97,8 +82,8 @@ export const STICKERS = [
     art: mushroom,
     section: "selfies",
     hints: [
-      "PLACEHOLDER riddle.",
-      "PLACEHOLDER: behind the big mushroom photo.",
+      "There wasn't Much-Room for this one!",
+      "Behind the big mushroom photo.",
     ],
   },
   {
@@ -107,23 +92,44 @@ export const STICKERS = [
     art: binoculars,
     section: "selfies",
     hints: [
-      "PLACEHOLDER riddle.",
-      "PLACEHOLDER: behind the Cape Cod seabirding photo.",
+      "You should be able to spot from afar with this one",
+      "Behind the Cape Cod seabirding photo.",
     ],
+  },
+  {
+    id: "microphone",
+    name: "Microphone",
+    art: microphone,
+    section: "selfies",
+    hints: ["Testing, testing, one two three.", "Behind the photo of Sarah running the wedding audio."],
+  },
+  {
+    id: "empire-state",
+    name: "Empire State Building",
+    art: empireState,
+    section: "selfies",
+    hints: ["The tallest thing in the scrapbook.", "On the skyline in the photo of the view south of Manhattan."],
+  },
+  {
+    id: "soccer-ball",
+    name: "Soccer ball",
+    art: soccerBall,
+    section: "misc",
+    hints: ["Goooooal!", "Behind the Lego flags for the World Cup Final."],
   },
   {
     id: "oreo",
     name: "Oreo",
     art: oreo,
     section: "misc",
-    hints: ["A tasty treat.", "PLACEHOLDER: where this one hides."],
+    hints: ["A tasty treat.", "Behind the D&D snacks"],
   },
   {
     id: "owl",
     name: "Owl",
     art: owl,
     section: "birds",
-    hints: ["Who?", "PLACEHOLDER: behind the great horned owl photo."],
+    hints: ["Who?", "Behind the great horned owl photo."],
   },
   {
     id: "blackbird",
@@ -132,7 +138,7 @@ export const STICKERS = [
     section: "birds",
     hints: [
       "The loudest bird.",
-      "PLACEHOLDER: behind the red-winged blackbird photo.",
+      "Pretending to be the blackbird in the photo",
     ],
   },
   {
@@ -142,7 +148,7 @@ export const STICKERS = [
     section: "birds",
     hints: [
       "Rhymes with sneeb.",
-      "PLACEHOLDER: behind the western grebes photo.",
+      "Pretending to be a grebe in the photo",
     ],
   },
   {
@@ -157,10 +163,9 @@ export const STICKERS = [
     name: "Present",
     art: present,
     section: "misc",
-    hints: ["PLACEHOLDER riddle.", "PLACEHOLDER: where this one hides."],
+    hints: ["That's a wrap!", "Happy birthday to Sarah!"],
   },
   // The cookie stickers sit among the other cookies on the Cookies page (src/pages/Cookies.tsx).
-  // Sarah's cookie drawings already have their own white edge, so they skip the die-cut border.
   {
     id: "cookie-gingerbread",
     name: "Gingerbread man",
@@ -170,7 +175,6 @@ export const STICKERS = [
       "This site uses cookies. Have you read the policy?",
       "Open Cookies at the bottom of the page and tap the gingerbread men.",
     ],
-    dieCut: false,
   },
   {
     id: "cookie-star",
@@ -181,7 +185,6 @@ export const STICKERS = [
       "Some cookies are stickier than others.",
       "Open Cookies at the bottom of the page and tap the star cookies.",
     ],
-    dieCut: false,
   },
   {
     id: "cookie-tree",
@@ -192,7 +195,6 @@ export const STICKERS = [
       "One tree on the tray cannot be eaten.",
       "Open Cookies at the bottom of the page and tap the tree cookies.",
     ],
-    dieCut: false,
   },
 ] as const satisfies readonly StickerDef[];
 

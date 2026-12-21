@@ -577,6 +577,8 @@ svg.ink {
    It sits just above the sticker book button, which has the corner. */
 
 .opener {
+  /* Moves up out of the way of the cookie banner while that is showing. */
+  translate: 0 calc(var(--banner-height, 0px) * -1);
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
   bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px);
@@ -591,7 +593,9 @@ svg.ink {
   color: var(--color-white);
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
   touch-action: manipulation;
-  transition: scale 150ms ease-out;
+  transition:
+    scale 150ms ease-out,
+    translate 300ms ease-out;
 }
 
 .opener:hover {

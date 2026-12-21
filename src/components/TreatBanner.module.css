@@ -1,4 +1,4 @@
-/* Sits across the bottom of the screen, over the floating buttons, like the banners it is making fun of. */
+/* Sits across the bottom of the screen, like the banners it is making fun of. The floating buttons move up above it. */
 .banner {
   position: fixed;
   left: 0;
