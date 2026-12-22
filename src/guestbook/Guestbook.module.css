@@ -222,6 +222,8 @@
   container-type: inline-size;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  /* Stickers are layered by number. This keeps those numbers to the page. */
+  isolation: isolate;
   border-radius: 4px;
   background: #fffdf7;
   color: #23272e;
@@ -462,6 +464,48 @@ svg.ink {
   color: #fffdf7;
   font: 700 20px / 1 var(--font-body);
   cursor: pointer;
+  /* Above every layer of stickers. */
+  z-index: 2000;
+}
+
+/* While a sticker is chosen, two fingers anywhere on the page pinch it instead of zooming the screen. */
+.pinchable {
+  touch-action: none;
+}
+
+/* Grab handles on the chosen sticker's corners, for resizing and turning it with a mouse.
+   A touch screen has no use for them: there, two fingers pinch. */
+.handle {
+  display: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--color-pine);
+  touch-action: none;
+}
+
+.handle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.turn {
+  cursor: grab;
+}
+
+.size {
+  cursor: nwse-resize;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .handle {
+    display: grid;
+  }
 }
 
 .tray {

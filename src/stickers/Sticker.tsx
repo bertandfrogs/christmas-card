@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { getSticker, type StickerId } from "../data/stickers";
 import { useStickers } from "./context";
 import { flyToBook } from "./fly";
@@ -15,15 +15,15 @@ type Props = {
   /** Extra inline styles, e.g. a position or opacity. */
   style?: CSSProperties;
   onPeelStart?: () => void;
+  /** Set true to peel it without a tap, for copies of one sticker that should all leave together. */
+  peelNow?: boolean;
 };
 
 /** A sticker hidden on the page. Tap it to peel it off into the sticker book. */
-export default function Sticker({ id, size = 64, tilt = 0, className = "", style: extraStyle, onPeelStart }: Props) {
+export default function Sticker({ id, size = 64, tilt = 0, className = "", style: extraStyle, onPeelStart, peelNow = false }: Props) {
   const { has, collect } = useStickers();
   const [peeling, setPeeling] = useState(false);
   const artRef = useRef<HTMLImageElement>(null);
-
-  if (has(id) && !peeling) return null;
 
   const peel = () => {
     const art = artRef.current;
@@ -35,6 +35,17 @@ export default function Sticker({ id, size = 64, tilt = 0, className = "", style
       setPeeling(false);
     });
   };
+
+  // Peeled from outside. The check inside peel() makes this do nothing for a sticker already on its way.
+  const peelRef = useRef(peel);
+  useEffect(() => {
+    peelRef.current = peel;
+  });
+  useEffect(() => {
+    if (peelNow) peelRef.current();
+  }, [peelNow]);
+
+  if (has(id) && !peeling) return null;
 
   const style = {
     ...extraStyle,

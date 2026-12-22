@@ -34,6 +34,10 @@ export default function CoverStack() {
   // The Santa hats are the prize for finding every other sticker. Either one gives the sticker.
   const hatsOut = STICKERS.every((s) => s.id === "santa-hat" || has(s.id));
 
+  // Tapping one hat sends both to the sticker book together.
+  const [hatsLeaving, setHatsLeaving] = useState(false);
+  if (hatsLeaving && has("santa-hat")) setHatsLeaving(false);
+
   const swap = () => {
     setTop((t) => (t === "note" ? "photo" : "note"));
     setSwapped(true);
@@ -57,6 +61,8 @@ export default function CoverStack() {
                   id="santa-hat"
                   size="10cqw"
                   tilt={hat.tilt}
+                  onPeelStart={() => setHatsLeaving(true)}
+                  peelNow={hatsLeaving}
                   className={styles.hat}
                   style={{ left: `${hat.x}%`, top: `${hat.y}%` }}
                 />

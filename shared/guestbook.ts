@@ -18,8 +18,12 @@ export const LIMITS = {
   snowflakeCuts: 60,
   /** Letters in all of one snowflake's holes put together, as SVG paths. */
   snowflakePath: 8000,
-  /** Largest tilt of a placed sticker, in degrees either way. */
-  tilt: 30,
+  /** Largest tilt of a placed sticker, in degrees either way: it can be turned right round. */
+  tilt: 180,
+  /** How far a placed sticker or snowflake can be shrunk or grown. 1 is its usual size. */
+  scale: { min: 0.4, max: 2.5 },
+  /** Highest layer number. Something on a higher layer covers what is on a lower one. */
+  layers: 999,
 } as const;
 
 /** The signature box is drawn in these units, whatever its size on screen. */
@@ -39,6 +43,13 @@ export type PlacedSticker = {
   y: number;
   /** Rotation in degrees. */
   tilt: number;
+  /** Size, as a multiple of the usual one. Left out on older pages, which means 1. */
+  scale?: number;
+  /**
+   * Which layer it is on: higher covers lower, stickers and snowflakes alike.
+   * Left out on older pages, where snowflakes lie under stickers in the order they were added.
+   */
+  z?: number;
 };
 
 /** A paper snowflake from the snowflake cutter, stuck on the page. */
@@ -50,6 +61,13 @@ export type PlacedSnowflake = {
   y: number;
   /** Rotation in degrees. */
   tilt: number;
+  /** Size, as a multiple of the usual one. Left out on older pages, which means 1. */
+  scale?: number;
+  /**
+   * Which layer it is on: higher covers lower, stickers and snowflakes alike.
+   * Left out on older pages, where snowflakes lie under stickers in the order they were added.
+   */
+  z?: number;
 };
 
 /** What a visitor writes. */
@@ -124,6 +142,16 @@ function inRange(value: unknown, min: number, max: number): value is number {
   );
 }
 
+/** The size and layer of something stuck on the page, or null if either is not allowed. */
+function sizeAndLayer(item: Record<string, unknown>): { scale: number; z?: number } | null {
+  const scale = item.scale ?? 1;
+  if (!inRange(scale, LIMITS.scale.min, LIMITS.scale.max)) return null;
+  const size = { scale: Math.round(scale * 100) / 100 };
+  if (item.z === undefined) return size;
+  if (!inRange(item.z, 0, LIMITS.layers)) return null;
+  return { ...size, z: Math.round(item.z) };
+}
+
 /** Counts characters the way a reader would, so an emoji is one. */
 function length(text: string): number {
   return [...text].length;
@@ -195,11 +223,14 @@ export function parsePageContent(
     ) {
       return fail("One of the stickers is damaged.");
     }
+    const size = sizeAndLayer(sticker);
+    if (!size) return fail("One of the stickers is damaged.");
     stickers.push({
       id: sticker.id,
       x: Math.round(sticker.x),
       y: Math.round(sticker.y),
       tilt: Math.round(sticker.tilt),
+      ...size,
     });
   }
 
@@ -224,11 +255,14 @@ export function parsePageContent(
     if (snowflake.cuts.join("").length > LIMITS.snowflakePath) {
       return fail("One of the snowflakes is too detailed for the guestbook.");
     }
+    const size = sizeAndLayer(snowflake);
+    if (!size) return fail("One of the snowflakes is damaged.");
     snowflakes.push({
       cuts: [...snowflake.cuts],
       x: Math.round(snowflake.x),
       y: Math.round(snowflake.y),
       tilt: Math.round(snowflake.tilt),
+      ...size,
     });
   }
 

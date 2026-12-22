@@ -24,9 +24,9 @@ export default function PageView({ page, number }: Props) {
         </svg>
       )}
       {number !== undefined && <span className={styles.pageNumber}>{number}</span>}
-      {/* Snowflakes go on first, so stickers can overlap them. */}
+      {/* What covers what is set by each one's layer, not by the order here. */}
       {page.snowflakes.map((snowflake, i) => (
-        <span key={i} className={`${styles.placed} ${styles.flake}`} style={stickerPosition(snowflake)}>
+        <span key={i} className={`${styles.placed} ${styles.flake}`} style={stickerPosition("snowflakes", i, snowflake)}>
           <SnowflakeArt cuts={snowflake.cuts} />
         </span>
       ))}
@@ -34,7 +34,7 @@ export default function PageView({ page, number }: Props) {
       {page.stickers.map(
         (sticker, i) =>
           isStickerId(sticker.id) && (
-            <span key={i} className={styles.placed} style={stickerPosition(sticker)}>
+            <span key={i} className={styles.placed} style={stickerPosition("stickers", i, sticker)}>
               <StickerArt id={sticker.id} />
             </span>
           ),
