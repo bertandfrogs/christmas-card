@@ -30,3 +30,5 @@ dist-ssr
 # Original photos. They carry GPS coordinates and this repository is public.
 # `npm run photos` writes the cleaned copies to src/assets/photos, which are committed.
 /photos/
+
+admin-secret.txt
