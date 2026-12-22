@@ -53,10 +53,7 @@ export const STICKERS = [
     name: "Wax seal",
     art: seal,
     section: "card",
-    hints: [
-      "It holds the card shut (how are you seeing this hint??).",
-      "Peel the seal off the envelope.",
-    ],
+    hints: ["It holds the card shut (how are you seeing this hint??)", "Peel the seal off the envelope"],
     dieCut: false,
   },
   {
@@ -85,7 +82,10 @@ export const STICKERS = [
     name: "Pride flag",
     art: pride,
     section: "selfies",
-    hints: ["A flag of some kind", "Hiding in the Pride festival selfie."],
+    hints: [
+      "A flag of some kind",
+      "Hiding in the Pride festival selfie",
+    ],
   },
   {
     id: "mushroom",
@@ -112,27 +112,14 @@ export const STICKERS = [
     name: "Microphone",
     art: microphone,
     section: "selfies",
-    hints: [
-      "Testing, testing, one two three.",
-      "Behind the photo of Sarah running the wedding audio.",
-    ],
+    hints: ["Testing, testing, one two three", "Behind the photo of Sarah running the wedding audio"],
   },
   {
     id: "empire-state",
     name: "Empire State Building",
     art: empireState,
     section: "selfies",
-    hints: [
-      "The tallest thing in the scrapbook.",
-      "On the skyline in the photo of the view south of Manhattan.",
-    ],
-  },
-  {
-    id: "boat",
-    name: "Boat",
-    art: boat,
-    section: "selfies",
-    hints: ["This lets you travel over water.", "On the ferry boat picture."],
+    hints: ["The tallest thing in the scrapbook", "On the skyline in the photo of the view south of Manhattan"],
   },
   {
     id: "soccer-ball",
@@ -160,45 +147,27 @@ export const STICKERS = [
     name: "Red-winged blackbird",
     art: blackbird,
     section: "birds",
-    hints: ["The loudest bird.", "Pretending to be the blackbird in the photo"],
+    hints: [
+      "The loudest bird",
+      "Pretending to be the blackbird in the photo",
+    ],
   },
   {
     id: "grebe",
     name: "Grebe",
     art: grebe,
     section: "birds",
-    hints: ["Rhymes with sneeb.", "Pretending to be a grebe in the photo"],
-  },
-  {
-    id: "redhead",
-    name: "Redhead",
-    art: redhead,
-    section: "birds",
-    hints: ["You wouldn't steal a duck...", "On the redhead ducks photo"],
-  },
-  {
-    id: "flower",
-    name: "Daisy",
-    art: flower,
-    section: "birds",
-    hints: ["Being eaten by a little guy", "On the chickadee photo"],
-  },
-  {
-    id: "skis",
-    name: "Skis",
-    art: skis,
-    section: "selfies",
-    hints: ["Brrr. Brrrr!", "Next to the skiing pictures"],
+    hints: [
+      "Rhymes with sneeb",
+      "Pretending to be a grebe in the photo",
+    ],
   },
   {
     id: "holly",
     name: "Holly",
     art: holly,
     section: "card",
-    hints: [
-      "Yowch! prickly!",
-      "Peel the holly off the top right corner of the Christmas card.",
-    ],
+    hints: ["Yowch! prickly!", "Peel the holly off the top right corner of the Christmas card"],
   },
   {
     // The m in "Merry Christmas!" on the card. It looks like any other letter until it is peeled.
@@ -206,10 +175,7 @@ export const STICKERS = [
     name: "The letter M",
     art: letterM,
     section: "card",
-    hints: [
-      "Soething is issing fro Christas.",
-      "Peel the m out of Christmas at the top of the card.",
-    ],
+    hints: ["Soething is issing fro Christas", "Peel the m out of Christmas at the top of the card"],
   },
   {
     id: "present",
