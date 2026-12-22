@@ -18,9 +18,11 @@ import pride from "../assets/stickers/gallery/pride.svg";
 import soccerBall from "../assets/stickers/gallery/soccer_ball.svg";
 import heart from "../assets/stickers/heart.svg";
 import seal from "../assets/stickers/seal.svg";
+import santaHat from "../assets/stickers/gallery/santa_hat.svg";
 import skis from "../assets/stickers/gallery/skis.svg";
 import redhead from "../assets/stickers/gallery/redhead.svg";
 import snowflake from "../assets/stickers/christmas/snowflake.svg";
+import candyCane from "../assets/stickers/gallery/candy_cane.svg";
 import cat from "../assets/stickers/gallery/cat.svg";
 import musicNote from "../assets/stickers/gallery/music_note.svg";
 import flower from "../assets/stickers/gallery/flower.svg";
@@ -122,6 +124,13 @@ export const STICKERS = [
     hints: ["The tallest thing in the scrapbook", "On the skyline in the photo of the view south of Manhattan"],
   },
   {
+    id: "boat",
+    name: "Boat",
+    art: boat,
+    section: "selfies",
+    hints: ["This lets you travel over water", "On the ferry boat picture"],
+  },
+  {
     id: "soccer-ball",
     name: "Soccer ball",
     art: soccerBall,
@@ -161,6 +170,27 @@ export const STICKERS = [
       "Rhymes with sneeb",
       "Pretending to be a grebe in the photo",
     ],
+  },
+  {
+    id: "redhead",
+    name: "Redhead",
+    art: redhead,
+    section: "birds",
+    hints: ["You wouldn't steal a duck...", "On the redhead ducks photo"],
+  },
+  {
+    id: "flower",
+    name: "Daisy",
+    art: flower,
+    section: "birds",
+    hints: ["Being eaten by a little guy", "On the chickadee photo"],
+  },
+  {
+    id: "skis",
+    name: "Skis",
+    art: skis,
+    section: "selfies",
+    hints: ["Brrr. Brrrr!", "Next to the skiing pictures"],
   },
   {
     id: "holly",
@@ -218,6 +248,16 @@ export const STICKERS = [
     section: "selfies",
     hints: ["He's the stinkiest Smalley", "Toby"],
   },
+  {
+    id: "candy-cane",
+    name: "Candy cane",
+    art: candyCane,
+    section: "secret",
+    hints: [
+      "Hooked on finding out who made this?",
+      "Next to the title on the About page",
+    ],
+  },
   // The cookie stickers sit among the other cookies on the Cookies page (src/pages/Cookies.tsx).
   {
     id: "cookie-gingerbread",
@@ -247,6 +287,18 @@ export const STICKERS = [
     hints: [
       "One tree on the tray cannot be eaten",
       "Open Cookies at the bottom of the page and tap the tree cookies",
+    ],
+  },
+  // The prize for finding all the others. Only then does it appear, on both heads in the photo
+  // stacked with the note (src/pages/CoverStack.tsx).
+  {
+    id: "santa-hat",
+    name: "Santa hat",
+    art: santaHat,
+    section: "secret",
+    hints: [
+      "Hats off to whoever finds all the others first",
+      "Find every other sticker, then look at the photo stacked with the note at the top of the card",
     ],
   },
 ] as const satisfies readonly StickerDef[];

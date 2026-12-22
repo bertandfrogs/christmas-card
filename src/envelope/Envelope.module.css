@@ -2,8 +2,10 @@
   Opening timeline, from the tap on the seal:
      0 ms  seal lifts and flies to the sticker book (950 ms, see stickers/fly.ts)
    450 ms  flap swings open
-  1000 ms  letter rises (the letter's own moves are in Envelope.tsx)
-  1750 ms  on the scrapbook: the envelope drops away, and the letter grows into the card's place on the page
+  1000 ms  letter rises, and the photo slides out from behind it to peek over the top
+           (the moves of both are in Envelope.tsx)
+  1750 ms  on the scrapbook: the envelope drops away, and the letter grows into the card's place on the page,
+           with the photo behind it
            on any other page: everything fades to reveal the page
 */
 
@@ -105,7 +107,14 @@
   text-align: left;
   transform-origin: 50% 0;
   transform: scale(var(--fit));
-  clip-path: inset(-40px -40px calc(100% - var(--shown)) -40px);
+  clip-path: inset(-400px -400px calc(100% - var(--shown)) -400px);
+}
+
+/* The photo from the page, tucked out of sight behind the letter until the two rise (its moves are in Envelope.tsx). */
+.photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
 }
 
 .pocket {

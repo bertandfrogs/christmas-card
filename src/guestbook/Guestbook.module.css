@@ -659,9 +659,10 @@ svg.ink {
     translate var(--banner-lift, 300ms ease-out);
 }
 
-/* After the envelope opens: the cookie banner slides in (1600 ms wait, 500 ms slide), and then this pops in above it. */
+/* After the envelope opens, this pops in once the card has landed on the page. The button is made when the seal
+   reaches the sticker book, about 950 ms into the opening, and the card lands at 2500 ms. */
 .late {
-  animation: opener-in 350ms cubic-bezier(0.3, 1.6, 0.5, 1) 2150ms both;
+  animation: opener-in 350ms cubic-bezier(0.3, 1.6, 0.5, 1) 1700ms both;
 }
 
 @keyframes opener-in {

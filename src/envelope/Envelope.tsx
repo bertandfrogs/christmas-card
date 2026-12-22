@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import Snowfall from "../components/Snowfall";
 import { SEAL_ID } from "../data/stickers";
+import HeroPrint from "../pages/HeroPrint";
 import IntroCard from "../pages/IntroCard";
 import Sticker from "../stickers/Sticker";
 import styles from "./Envelope.module.css";
@@ -54,6 +55,48 @@ function measureCard() {
   };
 }
 
+/**
+ * The photo stacked under the card on the page, as the envelope's copy of it needs it:
+ * its width, and its place measured from the middle of the letter, both tucked behind the letter and landed.
+ */
+function measurePhoto() {
+  const card = findCard();
+  const photo = document.querySelector<HTMLElement>("[data-intro-photo]");
+  if (!card || !photo) return null;
+  const turn = (el: Element | null) => (el ? parseFloat(getComputedStyle(el).rotate) || 0 : 0);
+  const middle = (el: Element) => {
+    const rect = el.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  };
+  const cardTilt = turn(card);
+  const from = middle(card);
+  const to = middle(photo);
+  // The letter lands turned like the card, so the photo's place is worked out in the card's own frame.
+  const radians = (-cardTilt * Math.PI) / 180;
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const x = dx * Math.cos(radians) - dy * Math.sin(radians);
+  const y = dx * Math.sin(radians) + dy * Math.cos(radians);
+  const tilt = turn(photo) + turn(photo.parentElement) - cardTilt;
+  // Tucked: shrunk to sit wholly behind the letter, near its top.
+  const shrink = Math.min(1, (card.offsetWidth * 0.9) / photo.offsetWidth, (card.offsetHeight * 0.9) / photo.offsetHeight);
+  const tuckedY = (photo.offsetHeight * shrink - card.offsetHeight) / 2 + 16;
+  const at = (px: number, py: number, deg: number, size: number) =>
+    `translate(-50%, -50%) translate(${px}px, ${py}px) rotate(${deg}deg) scale(${size})`;
+  // Peeking: turned and raised as it will land, but no wider than the envelope it is still coming out of.
+  const lean = (Math.abs(tilt) * Math.PI) / 180;
+  const span = photo.offsetWidth * Math.cos(lean) + photo.offsetHeight * Math.sin(lean) + Math.abs(x) * 2;
+  const squeeze = Math.min(1, card.offsetWidth / (1 - SIDE * 2) / span);
+  // Shrinking is about the middle, so it is raised to keep its top edge where it will be.
+  const peekY = y - ((1 - squeeze) * photo.offsetHeight) / 2;
+  return {
+    width: photo.offsetWidth,
+    tucked: at(0, tuckedY, 0, shrink),
+    peeking: at(x, peekY, tilt, squeeze),
+    landed: at(x, y, tilt, 1),
+  };
+}
+
 /** The first thing a visitor sees: a sealed envelope. Peeling the seal opens the card. */
 export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
   const envelopeRef = useRef<HTMLDivElement>(null);
@@ -61,6 +104,8 @@ export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
   const [ending, setEnding] = useState<Ending>("fade");
   // The letter is the card at its real size, scaled down to fit the envelope.
   const [fit, setFit] = useState({ width: 0, scale: 1, shown: 0 });
+  const photoRef = useRef<HTMLDivElement>(null);
+  const [photo, setPhoto] = useState<{ width: number; tucked: string } | null>(null);
 
   useLayoutEffect(() => {
     const place = () => {
@@ -77,10 +122,14 @@ export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
       });
     };
     place();
+    const placePhoto = () => setPhoto(measurePhoto());
+    placePhoto();
+    window.addEventListener("resize", placePhoto);
     hideRealCard(true);
     window.addEventListener("resize", place);
     return () => {
       window.removeEventListener("resize", place);
+      window.removeEventListener("resize", placePhoto);
       hideRealCard(false);
     };
   }, []);
@@ -101,8 +150,8 @@ export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
     const { scale } = fit;
     const height = letter.offsetHeight;
     const rise = envelope.clientHeight * RISE;
-    // Cuts the letter off this far above its bottom edge. The margin on the other sides keeps its shadow.
-    const cut = (bottom: number) => `inset(-40px -40px ${bottom}px -40px)`;
+    // Cuts the letter off this far above its bottom edge. The margin on the other sides keeps its shadow, and the photo as it fans out.
+    const cut = (bottom: number) => `inset(-400px -400px ${bottom}px -400px)`;
     const inPocket = height - fit.shown;
     const risen = height - fit.shown - rise / scale;
     const at = (x: number, y: number, tilt: number, size: number) =>
@@ -147,6 +196,23 @@ export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
         fill: "forwards",
       },
     );
+    // The photo slides out from behind the letter as the two rise, so it is already peeking when they leave
+    // the envelope, and grows with the letter into its place on the page.
+    const photoPlace = measurePhoto();
+    if (photoPlace && photoRef.current) {
+      photoRef.current.animate([{ transform: photoPlace.tucked }, { transform: photoPlace.peeking }], {
+        duration: 700,
+        delay: 1000,
+        easing: "cubic-bezier(0.3, 0.8, 0.3, 1)",
+        fill: "forwards",
+      });
+      photoRef.current.animate([{ transform: photoPlace.peeking }, { transform: photoPlace.landed }], {
+        duration: 750,
+        delay: 1750,
+        easing: "cubic-bezier(0.5, 0, 0.2, 1)",
+        fill: "forwards",
+      });
+    }
     letter
       .animate(
         [
@@ -198,6 +264,11 @@ export default function Envelope({ opening, onOpenStart, onOpened }: Props) {
           aria-hidden="true"
           inert
         >
+          {photo && (
+            <div ref={photoRef} className={styles.photo} style={{ width: photo.width, transform: photo.tucked }}>
+              <HeroPrint style={{ rotate: "none" }} />
+            </div>
+          )}
           <IntroCard
             style={{ width: "100%", maxWidth: "none", rotate: "none" }}
           />

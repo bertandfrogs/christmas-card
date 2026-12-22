@@ -45,7 +45,8 @@ main {
 }
 
 /* While the envelope covers the site, its letter stands in for the card on the page. */
-html[data-envelope] [data-intro-card] {
+html[data-envelope] [data-intro-card],
+html[data-envelope] [data-intro-photo] {
   visibility: hidden;
 }
 

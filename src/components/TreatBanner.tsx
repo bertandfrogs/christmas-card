@@ -5,6 +5,7 @@ import cookie from "../assets/stickers/cookies/gingersnap.svg";
 import { SEAL_ID } from "../data/stickers";
 import { useStickers } from "../stickers/context";
 import styles from "./TreatBanner.module.css";
+import { useHasScrolled } from "./useHasScrolled";
 
 const KEY = "christmas-card:v1:cookie-banner";
 
@@ -25,8 +26,8 @@ function remember(dismissed: boolean): void {
   }
 }
 
-/** The banner's entrance, as in TreatBanner.module.css: it waits for the card to open, then slides up. */
-const ENTRANCE = { wait: 1600, slide: 500 };
+/** The banner's entrance, as in TreatBanner.module.css: it slides up as soon as it is called for. */
+const ENTRANCE = { wait: 0, slide: 500 };
 
 /**
  * While the banner is on screen, tells the page how tall it is (as --banner-height),
@@ -75,7 +76,10 @@ export default function TreatBanner() {
     setDismissed(true);
   };
 
-  if (!cardOpen || dismissed || pathname === "/cookies") return null;
+  const wanted = cardOpen && !dismissed && pathname !== "/cookies";
+  const scrolled = useHasScrolled(wanted);
+
+  if (!wanted || !scrolled) return null;
 
   return (
     <aside ref={reserveSpace} className={styles.banner} aria-label="Christmas cookie notice">

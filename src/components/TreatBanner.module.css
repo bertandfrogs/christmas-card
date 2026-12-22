@@ -15,8 +15,8 @@
   background: var(--color-navy);
   color: var(--color-white);
   box-shadow: 0 -6px 18px rgb(0 0 0 / 0.35);
-  /* Waits for the card to finish opening, then slides up. */
-  animation: rise 500ms ease-out 1600ms both;
+  /* Slides up once the visitor has scrolled down the page (see TreatBanner.tsx). */
+  animation: rise 500ms ease-out both;
 }
 
 @keyframes rise {

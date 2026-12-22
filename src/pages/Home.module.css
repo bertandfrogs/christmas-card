@@ -1,8 +1,165 @@
 .cover {
+  /* The note and photo slide out past the screen's edges on a phone when they swap. */
+  overflow-x: clip;
   display: grid;
   justify-items: center;
   gap: 28px;
   padding: 48px 24px 16px;
+}
+
+/* The note and the headline photo, one on top of the other. Tapping swaps them. */
+.stack {
+  display: grid;
+  /* One column as wide as the space there is. The photo is wider, and overhangs it evenly on both sides. */
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  /* Room for the one underneath to stick out above the one on top. */
+  margin-top: 44px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.front {
+  z-index: 2;
+}
+
+/* The one underneath sits higher and askew, so its top edge shows. */
+.back {
+  z-index: 1;
+  translate: 14px -52px;
+  rotate: 4deg;
+}
+
+.front.moved {
+  animation: to-front 720ms ease-in-out;
+}
+
+.back.moved {
+  animation: to-back 720ms ease-in-out;
+}
+
+/* The two slide apart sideways until they are clear of each other, change places, and slide back together. */
+@keyframes to-front {
+  from {
+    z-index: 1;
+    translate: 14px -52px;
+    rotate: 4deg;
+  }
+  45% {
+    z-index: 1;
+    translate: 56% -24px;
+    rotate: 7deg;
+  }
+  55% {
+    z-index: 2;
+    translate: 56% -24px;
+    rotate: 7deg;
+  }
+  to {
+    z-index: 2;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+@keyframes to-back {
+  from {
+    z-index: 2;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  45% {
+    z-index: 2;
+    translate: -56% 12px;
+    rotate: -5deg;
+  }
+  55% {
+    z-index: 1;
+    translate: -56% 12px;
+    rotate: -5deg;
+  }
+  to {
+    z-index: 1;
+    translate: 14px -52px;
+    rotate: 4deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front.moved,
+  .back.moved {
+    animation: none;
+  }
+}
+
+/* A little wider than the note (28px, at any screen size), as if both came out of the one envelope:
+   enough for its corners to show from underneath. On a phone it runs nearly edge to edge. */
+.heroLayer {
+  width: min(100vw - 20px, 588px);
+}
+
+/* A print like the ones in the galleries below. */
+.hero {
+  margin: 0;
+  padding: 10px 10px 12px;
+  border-radius: 2px;
+  background: #fffdf7;
+  color: #23272e;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 10px 24px rgb(0 0 0 / 0.22);
+  rotate: 1.2deg;
+}
+
+/* The hats are placed and sized by the photo's own width. */
+.heroPhoto {
+  position: relative;
+  container-type: inline-size;
+}
+
+.hat {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  animation: hat-on 500ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+.hat + .hat {
+  animation-delay: 150ms;
+}
+
+@keyframes hat-on {
+  from {
+    opacity: 0;
+    translate: -50% -160%;
+  }
+}
+
+.swap {
+  margin-top: -12px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 1.5rem/1.2 var(--font-hand);
+  text-decoration: underline dashed;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.swap:focus-visible {
+  outline: 3px solid var(--color-ice-3);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .card {

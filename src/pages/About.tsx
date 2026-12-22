@@ -1,3 +1,4 @@
+import Sticker from "../stickers/Sticker";
 import styles from "./About.module.css";
 
 export default function About() {
@@ -5,6 +6,7 @@ export default function About() {
     <div className={styles.page}>
       <header className={styles.header}>
         <h1>About</h1>
+        <Sticker id="candy-cane" size={56} tilt={14} className={styles.candyCane} />
       </header>
       <div className={styles.faqs}>
         <div className={styles.section}>

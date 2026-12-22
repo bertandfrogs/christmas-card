@@ -45,6 +45,18 @@ export type PostSticker = {
     }
 );
 
+/**
+ * The headline photo. It sits in the stack with the note at the top of the scrapbook (src/pages/CoverStack.tsx),
+ * not in a gallery.
+ */
+export const HERO: Post = {
+  id: "cedar-breaks",
+  photo: "selfies/cedar-breaks",
+  alt: "Sarah and Spencer sitting on a stone wall above a red rock canyon at sunset.",
+  caption: "Cedar Breaks canyon above Brian Head",
+  meta: "July",
+};
+
 /** A titled run of posts inside a gallery, such as one trip. */
 export type PostGroup = {
   title: string;
@@ -126,13 +138,6 @@ export const GALLERIES: Gallery[] = [
         photo: "selfies/davids-home",
         alt: "Spencer and Sarah at the airport on either side of David. He's wearing his missionary attire.",
         caption: "David's home!",
-        meta: "July",
-      },
-      {
-        id: "cedar-breaks",
-        photo: "selfies/cedar-breaks",
-        alt: "Sarah and Spencer sitting on a stone wall above a red rock canyon at sunset.",
-        caption: "Cedar Breaks canyon above Brian Head",
         meta: "July",
       },
       {

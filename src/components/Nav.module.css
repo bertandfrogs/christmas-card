@@ -64,6 +64,21 @@
   display: grid;
   justify-items: end;
   gap: 8px;
+  /* On the card it turns up at the first scroll down, so it pops in. */
+  animation: menu-in 300ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
 }
 
 /* Green, like the sticker book button, to tell it apart from the home button. */

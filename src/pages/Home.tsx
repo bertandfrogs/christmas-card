@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { GALLERIES } from "../data/galleries";
 import GallerySection from "../gallery/GallerySection";
-import IntroCard from "./IntroCard";
+import CoverStack from "./CoverStack";
 import styles from "./Home.module.css";
 
 /** Scrolls to the section named in the URL (for example /#birds), which the router does not do itself. */
@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <div className="page home">
       <header className={styles.cover}>
-        <IntroCard real />
+        <CoverStack />
         <p className={styles.tip}>
           Psst: stickers are hiding in this scrapbook. Tap one to peel it off.
         </p>

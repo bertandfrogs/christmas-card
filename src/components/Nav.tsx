@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { GUESTBOOK_PATH, usePageLocation, type OverlayState } from "../guestbook/overlay";
+import { SEAL_ID } from "../data/stickers";
+import { useStickers } from "../stickers/context";
 import styles from "./Nav.module.css";
+import { useHasScrolled } from "./useHasScrolled";
 
 const PAGES = [
   { to: "/", label: "The card" },
@@ -20,6 +23,10 @@ export default function Nav() {
   const page = usePageLocation();
   // Every page but the card itself gets a way back.
   const away = page.pathname !== "/";
+  // On the card, the menu button waits for the first scroll down, so it stays out of the way of the note and photo.
+  // Elsewhere it is there from the start: some of those pages are too short to scroll.
+  const { has } = useStickers();
+  const scrolled = useHasScrolled(has(SEAL_ID));
 
   return (
     <>
@@ -32,7 +39,7 @@ export default function Nav() {
           </svg>
         </Link>
       )}
-      <Menu />
+      {(away || scrolled) && <Menu />}
     </>
   );
 }

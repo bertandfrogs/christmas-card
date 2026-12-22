@@ -12,7 +12,7 @@ export default function GuestbookButton() {
   const state: OverlayState = { background: usePageLocation() };
   // It appears once the envelope has been opened.
   const sealed = !has(SEAL_ID);
-  // When the visitor has just opened the envelope, it waits for the cookie banner to slide in first.
+  // When the visitor has just opened the envelope, it waits for the card to land on the page first.
   const [justOpened, setJustOpened] = useState(sealed);
   if (sealed && !justOpened) setJustOpened(true);
   if (sealed) return null;
