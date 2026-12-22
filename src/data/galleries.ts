@@ -398,10 +398,10 @@ export const GALLERIES: Gallery[] = [
         meta: "August",
       },
       {
-        id: "coopers-hawk",
-        photo: "birds/coopers-hawk",
-        alt: "A Cooper's hawk perched on a bare branch against blue sky.",
-        species: "Cooper's Hawk",
+        id: "sharpie-hawk",
+        photo: "birds/sharpie-hawk",
+        alt: "A Sharp-Shinned hawk perched on a bare branch against blue sky.",
+        species: "Sharp-Shinned Hawk",
         meta: "October",
       },
       {

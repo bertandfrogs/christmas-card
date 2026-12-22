@@ -24,6 +24,10 @@
   background: rgb(6 8 11 / 0.6);
 }
 
+.description h3 {
+  margin: 0;
+}
+
 .notepad {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

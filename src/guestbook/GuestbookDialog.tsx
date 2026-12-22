@@ -33,7 +33,9 @@ export default function GuestbookDialog() {
   const editing = memory.editing;
   // Which page is on top (0 is the visitor's own), and the page turn in progress.
   const [index, setIndex] = useState(0);
-  const [flip, setFlip] = useState<{ from: number; forward: boolean } | null>(null);
+  const [flip, setFlip] = useState<{ from: number; forward: boolean } | null>(
+    null,
+  );
   // On opening, the top page lifts a little and settles, to show that the pages turn. Once is enough.
   const [peeked, setPeeked] = useState(false);
 
@@ -53,7 +55,11 @@ export default function GuestbookDialog() {
       },
       (cause: unknown) => {
         if (controller.signal.aborted) return;
-        setLoadProblem(cause instanceof Error ? cause.message : "The guestbook could not be loaded.");
+        setLoadProblem(
+          cause instanceof Error
+            ? cause.message
+            : "The guestbook could not be loaded.",
+        );
       },
     );
     return () => controller.abort();
@@ -66,12 +72,18 @@ export default function GuestbookDialog() {
   };
 
   // A saved page that is no longer in the book (it was removed) counts as not signed.
-  const mine = memory.pageId ? pages?.find((p) => p.id === memory.pageId) : undefined;
+  const mine = memory.pageId
+    ? pages?.find((p) => p.id === memory.pageId)
+    : undefined;
   const signed = pages ? Boolean(mine) : Boolean(memory.pageId);
   const others = (pages ?? []).filter((p) => p.id !== memory.pageId);
   const total = others.length + 1;
 
-  const remember = (patch: { draft?: PageContent; pageId?: string; editing?: boolean }) =>
+  const remember = (patch: {
+    draft?: PageContent;
+    pageId?: string;
+    editing?: boolean;
+  }) =>
     setMemory((current) => {
       const next = { ...current, ...patch };
       saveGuestbook(next);
@@ -81,8 +93,14 @@ export default function GuestbookDialog() {
 
   const onSaved = (page: GuestbookPage) => {
     const { name, message, signature, stickers, snowflakes } = page;
-    remember({ pageId: page.id, draft: { name, message, signature, stickers, snowflakes } });
-    setPages((current) => [page, ...(current ?? []).filter((p) => p.id !== page.id)]);
+    remember({
+      pageId: page.id,
+      draft: { name, message, signature, stickers, snowflakes },
+    });
+    setPages((current) => [
+      page,
+      ...(current ?? []).filter((p) => p.id !== page.id),
+    ]);
     setEditing(false);
   };
 
@@ -137,15 +155,23 @@ export default function GuestbookDialog() {
   const leafClass = (i: number) => {
     if (peeking) return i === 0 ? `${styles.leaf} ${styles.peek}` : styles.leaf;
     if (i !== index && i !== flip?.from) return `${styles.leaf} ${styles.away}`;
-    if (flip?.forward && i === flip.from) return `${styles.leaf} ${styles.flipUp}`;
-    if (flip && !flip.forward && i === index) return `${styles.leaf} ${styles.flipDown}`;
+    if (flip?.forward && i === flip.from)
+      return `${styles.leaf} ${styles.flipUp}`;
+    if (flip && !flip.forward && i === index)
+      return `${styles.leaf} ${styles.flipDown}`;
     return styles.leaf;
   };
-  const peeking = !peeked && cardOpen && !editing && !flip && index === 0 && others.length > 0;
+  const peeking =
+    !peeked &&
+    cardOpen &&
+    !editing &&
+    !flip &&
+    index === 0 &&
+    others.length > 0;
   // While the top page peeks up, the one under it has to be there to be seen.
-  const showing = [...new Set([index, flip?.from ?? index, peeking ? 1 : index])].filter(
-    (i) => i > 0 && i <= others.length,
-  );
+  const showing = [
+    ...new Set([index, flip?.from ?? index, peeking ? 1 : index]),
+  ].filter((i) => i > 0 && i <= others.length);
 
   return (
     <dialog
@@ -160,16 +186,27 @@ export default function GuestbookDialog() {
       <div className={styles.notepad}>
         <header className={styles.binding}>
           <h2 id="guestbook-title">Guestbook</h2>
-          <button type="button" className={styles.close} onClick={() => dialogRef.current?.close()} aria-label="Close">
+          <button
+            type="button"
+            className={styles.close}
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close"
+          >
             ×
           </button>
         </header>
+
+        <div className={styles.description}>
+          <h3>Leave a note for others to see!</h3>
+        </div>
 
         <div
           className={`${styles.stack} ${editing ? "" : styles.turnable}`}
           role="group"
           aria-label={
-            editing ? "Your page" : "Guestbook pages. Swipe, tap, or use the up and down arrow keys to turn them."
+            editing
+              ? "Your page"
+              : "Guestbook pages. Swipe, tap, or use the up and down arrow keys to turn them."
           }
           tabIndex={editing ? undefined : 0}
           onPointerDown={onPressStart}
@@ -205,8 +242,15 @@ export default function GuestbookDialog() {
             <div className={leafClass(0)}>
               <div className={styles.sheet}>
                 {/* The ruled lines of a page nobody has written on yet. */}
-                <div className={`${styles.message} ${styles.lines}`} aria-hidden="true" />
-                <button type="button" className={styles.signHere} onClick={startEditing}>
+                <div
+                  className={`${styles.message} ${styles.lines}`}
+                  aria-hidden="true"
+                />
+                <button
+                  type="button"
+                  className={styles.signHere}
+                  onClick={startEditing}
+                >
                   <PencilIcon />
                   Sign here
                 </button>
@@ -226,7 +270,12 @@ export default function GuestbookDialog() {
 
         {!editing && index === 0 && signed && (
           <div className={styles.actions}>
-            <button type="button" className={styles.icon} onClick={startEditing} aria-label="Change my page">
+            <button
+              type="button"
+              className={styles.icon}
+              onClick={startEditing}
+              aria-label="Change my page"
+            >
               <PencilIcon />
             </button>
           </div>
@@ -238,7 +287,11 @@ export default function GuestbookDialog() {
               {loadProblem}
             </p>
             <div className={styles.actions}>
-              <button type="button" className={styles.secondary} onClick={() => setAttempt((n) => n + 1)}>
+              <button
+                type="button"
+                className={styles.secondary}
+                onClick={() => setAttempt((n) => n + 1)}
+              >
                 Try again
               </button>
             </div>
