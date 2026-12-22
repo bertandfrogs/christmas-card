@@ -24,6 +24,8 @@ import snowflake from "../assets/stickers/christmas/snowflake.svg";
 import cat from "../assets/stickers/gallery/cat.svg";
 import musicNote from "../assets/stickers/gallery/music_note.svg";
 import flower from "../assets/stickers/gallery/flower.svg";
+import boat from "../assets/stickers/gallery/boat.svg";
+import toby from "../assets/stickers/gallery/toby.svg";
 
 /** Where a sticker hides. */
 export type StickerSection = "card" | "selfies" | "birds" | "misc" | "secret";
@@ -124,6 +126,13 @@ export const STICKERS = [
       "The tallest thing in the scrapbook.",
       "On the skyline in the photo of the view south of Manhattan.",
     ],
+  },
+  {
+    id: "boat",
+    name: "Boat",
+    art: boat,
+    section: "selfies",
+    hints: ["This lets you travel over water.", "On the ferry boat picture."],
   },
   {
     id: "soccer-ball",
@@ -235,6 +244,13 @@ export const STICKERS = [
       "Music to my eyes?",
       "Behind the picture of us watching the Skyridge Marching Band",
     ],
+  },
+  {
+    id: "toby",
+    name: "Toby",
+    art: toby,
+    section: "selfies",
+    hints: ["He's the stinkiest Smalley", "Toby"],
   },
   // The cookie stickers sit among the other cookies on the Cookies page (src/pages/Cookies.tsx).
   {

@@ -196,6 +196,7 @@ export const GALLERIES: Gallery[] = [
             alt: "Spencer and Sarah seated with Daniel on a small ferry, with white tent-like roofs on the waterfront behind.",
             caption: "Taking the ferry in Baltimore with Daniel Woodfield",
             meta: "September",
+            sticker: { id: "boat", corner: "tl" },
           },
           {
             id: "visionary-art",
@@ -307,7 +308,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Sarah standing behind a birthday cake with lit candles in a kitchen.",
         caption: "Sarah's 26th",
         meta: "October",
-        sticker: { id: "present", on: { x: 20, y: 87 }, tilt: -5 },
+        sticker: { id: "present", corner: "tl", tilt: -20 },
       },
       {
         id: "andy-christine-group",
@@ -323,6 +324,7 @@ export const GALLERIES: Gallery[] = [
         alt: "Eight people and a small dog posing on a wooden deck.",
         caption: "The Smalleys (plus Toby)",
         meta: "November",
+        sticker: { id: "toby", on: { x: 10, y: 80 }, tilt: -15 },
       },
       {
         id: "skiing-1",
@@ -447,7 +449,7 @@ export const GALLERIES: Gallery[] = [
         alt: "A cardboard box packed with chips, granola bars and other snacks.",
         caption: "We took charge of snacks at D&D with friends",
         meta: "March",
-        sticker: { id: "oreo", corner: "br" },
+        sticker: { id: "oreo", on: { x: 15, y: 70 } },
       },
       {
         id: "keyboards",
