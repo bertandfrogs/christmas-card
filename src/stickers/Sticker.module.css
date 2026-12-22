@@ -47,8 +47,8 @@
 
 /* White die-cut border around every other sticker, so drawings and photo cutouts match. */
 .dieCut {
-  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff)
-    drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+  /* The SVG filter is defined in StickerProvider. */
+  filter: url(#sticker-die-cut) drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
 }
 
 .silhouette {
