@@ -15,8 +15,7 @@
     {
       "binding": "DB",
       "database_name": "christmas-card-guestbook",
-      // Paste the id that `npx wrangler d1 create christmas-card-guestbook` prints.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "991f853a-4e81-4890-86ab-122f760a9fba",
       "migrations_dir": "./migrations"
     }
   ],
