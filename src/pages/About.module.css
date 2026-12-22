@@ -45,3 +45,9 @@
 .section ul {
   margin-top: 0;
 }
+
+.section a {
+  color: light-dark(var(--color-navy), var(--color-ice-2));
+  text-decoration-color: var(--color-ice-3);
+  text-decoration-thickness: 2px;
+}

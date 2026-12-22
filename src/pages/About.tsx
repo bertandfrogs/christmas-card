@@ -6,7 +6,12 @@ export default function About() {
     <div className={styles.page}>
       <header className={styles.header}>
         <h1>About</h1>
-        <Sticker id="candy-cane" size={56} tilt={14} className={styles.candyCane} />
+        <Sticker
+          id="candy-cane"
+          size={56}
+          tilt={14}
+          className={styles.candyCane}
+        />
       </header>
       <div className={styles.faqs}>
         <div className={styles.section}>
@@ -23,15 +28,15 @@ export default function About() {
           <div className={styles.question}>Did you make this with AI?</div>
           <ul>
             <li>
-              We did use Claude to help with the basic structure and
+              We did use Claude as a development tool to help with the basic
               functionality of the site, but the idea, artwork, pictures,
               styles, and text were all hand-made with love.
             </li>
             <li>
               Sarah drew most of the sticker SVGs, but Spencer learned how to
-              use Inkscape and helped with a few! We are against the use of
-              generative AI art.
+              use Inkscape and helped with a few!
             </li>
+            <li>We are against the use of generative AI art.</li>
           </ul>
         </div>
         <div className={styles.section}>
@@ -47,15 +52,27 @@ export default function About() {
               </a>
               .
             </li>
-          </ul>
-        </div>
-        <div className={styles.section}>
-          <div className={styles.question}>Can I use your code?</div>
-          <ul>
             <li>
               You're welcome to use any part of the code for your own site, just
               make sure to credit us for it, and let us know! We'd love to see
               what you do with it.
+            </li>
+          </ul>
+        </div>
+        <div className={styles.section}>
+          <div className={styles.question}>
+            Have you guys made any other cool sites together?
+          </div>
+          <ul>
+            <li>
+              Yes! Check out our simple pixel art editor! It's called{" "}
+              <a
+                href="https://spencer-scw.github.io/pixel-pint/"
+                target="blank"
+              >
+                Pixel Pint
+              </a>
+              .
             </li>
           </ul>
         </div>

@@ -1,5 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 100 100"
+   version="1.1"
+   id="svg2"
+   sodipodi:docname="heart.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2">
+    <inkscape:path-effect
+       effect="fillet_chamfer"
+       id="path-effect2"
+       is_visible="true"
+       lpeversion="1"
+       nodesatellites_param="F,0,0,1,0,2.1981121,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,0.73987602,0,1 @ F,0,0,1,0,0,0,1 @ F,0,0,1,0,7.5285995,0,1"
+       radius="0"
+       unit="px"
+       method="auto"
+       mode="F"
+       chamfer_steps="1"
+       flexible="false"
+       use_knot_distance="true"
+       apply_no_radius="true"
+       apply_with_radius="true"
+       only_selected="false"
+       hide_knots="false" />
+  </defs>
+  <sodipodi:namedview
+     id="namedview2"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="5.8336309"
+     inkscape:cx="35.912453"
+     inkscape:cy="41.569308"
+     inkscape:window-width="1920"
+     inkscape:window-height="1012"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg2" />
   <!-- Placeholder sticker art. -->
-  <path d="M50 86C22 66 10 50 10 34a21 21 0 0 1 40-9 21 21 0 0 1 40 9c0 16-12 32-40 52z" fill="#c8384d"/>
-  <path d="M24 32a11 11 0 0 1 13-9" fill="none" stroke="#f3a6b0" stroke-width="5" stroke-linecap="round"/>
+  <path
+     d="M 48.940244,80.235221 C 22.185221,61.017309 10,49.655574 10,34 9.9738059,24.157238 16.787442,15.616924 26.39017,13.456311 c 9.361327,-2.106299 18.924346,2.401389 23.283107,10.879906 0.186817,0.363391 0.46663,0.36339 0.653448,-3e-6 4.358762,-8.478515 13.92178,-12.986202 23.283105,-10.879903 7.088537,1.59492 12.657273,6.666197 15.076836,13.171552 1.441689,3.876198 0.962274,10.759084 -0.293217,14.717214 -3.914265,12.340337 -14.018837,22.811284 -35.891397,38.873223 -0.978489,0.718545 -2.57582,0.725148 -3.561808,0.01692 z"
+     fill="#c8384d"
+     id="path1"
+     sodipodi:nodetypes="ccscscc"
+     inkscape:path-effect="#path-effect2"
+     inkscape:original-d="M 50.727273,81.515152 C 22.727273,61.515152 10,50 10,34 9.9738059,24.157238 16.787442,15.616924 26.39017,13.456311 35.992897,11.295697 45.807853,16.094578 50,25 54.192147,16.094578 64.007103,11.295697 73.60983,13.456311 83.212558,15.616924 90.026194,24.157238 90,34 87.870071,50.236659 78.139492,61.580461 50.727273,81.515152 Z"
+     style="fill:#e23851;fill-opacity:1" />
+  <path
+     d="m 19.515152,34.30303 c 1.010969,-6.134917 7.14428,-11.667769 13.242424,-10.454545"
+     fill="none"
+     stroke="#f3a6b0"
+     stroke-width="5"
+     stroke-linecap="round"
+     id="path2"
+     sodipodi:nodetypes="cc"
+     style="stroke:#ff9daa;stroke-opacity:1" />
 </svg>
