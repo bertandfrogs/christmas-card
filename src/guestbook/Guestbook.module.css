@@ -329,6 +329,23 @@ svg.ink {
   pointer-events: none;
 }
 
+/* A paper snowflake: bigger than a sticker, with a shadow so the white paper shows on the page. */
+.flake {
+  width: 30cqw;
+  height: 30cqw;
+}
+
+.flake svg,
+.flakeChip svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.flake svg {
+  filter: drop-shadow(0 0.3cqw 0.6cqw rgb(35 39 46 / 0.4));
+}
+
 /* ---- The editor ---- */
 
 .editing textarea,
@@ -453,9 +470,44 @@ svg.ink {
   border-radius: 12px;
 }
 
-.tray h3 {
-  margin: 0 0 10px;
+/* Stickers and Snowflakes: two tabs over the same tray. */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.tabs button {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
   font: 600 1rem var(--font-body);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--color-pine);
+  color: var(--color-white);
+}
+
+.tabs button:focus-visible {
+  outline: 3px solid var(--color-ice-3);
+  outline-offset: 2px;
+}
+
+.tray p {
+  margin: 0;
+  opacity: 0.75;
+}
+
+/* White paper needs something darker behind it. */
+.tray li button.flakeChip {
+  padding: 4px;
+  background: light-dark(var(--color-ice-3), #22364a);
 }
 
 .tray ul {

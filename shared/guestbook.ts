@@ -12,6 +12,12 @@ export const LIMITS = {
   /** Points across all strokes. */
   points: 2000,
   stickers: 24,
+  /** Paper snowflakes on a page. */
+  snowflakes: 3,
+  /** Holes cut in one snowflake. */
+  snowflakeCuts: 60,
+  /** Letters in all of one snowflake's holes put together, as SVG paths. */
+  snowflakePath: 8000,
   /** Largest tilt of a placed sticker, in degrees either way. */
   tilt: 30,
 } as const;
@@ -35,12 +41,24 @@ export type PlacedSticker = {
   tilt: number;
 };
 
+/** A paper snowflake from the snowflake cutter, stuck on the page. */
+export type PlacedSnowflake = {
+  /** Its holes, as SVG paths on the folded paper (see src/snowflakes/geometry.ts). */
+  cuts: string[];
+  /** Center of the snowflake, in page units. */
+  x: number;
+  y: number;
+  /** Rotation in degrees. */
+  tilt: number;
+};
+
 /** What a visitor writes. */
 export type PageContent = {
   name: string;
   message: string;
   signature: Stroke[];
   stickers: PlacedSticker[];
+  snowflakes: PlacedSnowflake[];
 };
 
 /** A page as the API returns it. */
@@ -56,11 +74,14 @@ export const EMPTY_PAGE: PageContent = {
   message: "",
   signature: [],
   stickers: [],
+  snowflakes: [],
 };
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
 
 const STICKER_ID = /^[a-z0-9][a-z0-9-]{0,31}$/;
+// A hole is drawn with moves, lines, curves and a close, and nothing else: no other SVG gets in.
+const CUT_PATH = /^M[0-9MLQZ .-]*Z$/;
 const TOKEN = /^[A-Za-z0-9-]{16,64}$/;
 
 /** A browser's private key to its own page. */
@@ -182,5 +203,34 @@ export function parsePageContent(
     });
   }
 
-  return { ok: true, value: { name, message, signature, stickers } };
+  // Pages saved before snowflakes existed have none.
+  const rawSnowflakes = input.snowflakes ?? [];
+  if (!Array.isArray(rawSnowflakes) || rawSnowflakes.length > LIMITS.snowflakes) {
+    return fail(`A page holds up to ${LIMITS.snowflakes} snowflakes.`);
+  }
+  const snowflakes: PlacedSnowflake[] = [];
+  for (const snowflake of rawSnowflakes) {
+    if (
+      !isRecord(snowflake) ||
+      !Array.isArray(snowflake.cuts) ||
+      snowflake.cuts.length > LIMITS.snowflakeCuts ||
+      !snowflake.cuts.every((d): d is string => typeof d === "string" && CUT_PATH.test(d)) ||
+      !inRange(snowflake.x, 0, PAGE_UNITS) ||
+      !inRange(snowflake.y, 0, PAGE_UNITS) ||
+      !inRange(snowflake.tilt, -LIMITS.tilt, LIMITS.tilt)
+    ) {
+      return fail("One of the snowflakes is damaged.");
+    }
+    if (snowflake.cuts.join("").length > LIMITS.snowflakePath) {
+      return fail("One of the snowflakes is too detailed for the guestbook.");
+    }
+    snowflakes.push({
+      cuts: [...snowflake.cuts],
+      x: Math.round(snowflake.x),
+      y: Math.round(snowflake.y),
+      tilt: Math.round(snowflake.tilt),
+    });
+  }
+
+  return { ok: true, value: { name, message, signature, stickers, snowflakes } };
 }

@@ -9,6 +9,8 @@ export type GuestbookMemory = {
   draft: PageContent;
   /** The id of the page once it has been saved. */
   pageId: string | null;
+  /** Whether the visitor was in the middle of writing. Closing the guestbook does not end that. */
+  editing: boolean;
 };
 
 function newToken(): string {
@@ -24,20 +26,21 @@ export function loadGuestbook(): GuestbookMemory {
   try {
     const raw: unknown = JSON.parse(localStorage.getItem(KEY) ?? "null");
     if (typeof raw === "object" && raw !== null) {
-      const { token, draft, pageId } = raw as Record<string, unknown>;
+      const { token, draft, pageId, editing } = raw as Record<string, unknown>;
       if (isToken(token)) {
         const parsed = parsePageContent(draft, { draft: true });
         return {
           token,
           draft: parsed.ok ? parsed.value : EMPTY_PAGE,
           pageId: typeof pageId === "string" ? pageId : null,
+          editing: editing === true,
         };
       }
     }
   } catch {
     // Unreadable or unavailable storage: start fresh below.
   }
-  fallback ??= { token: newToken(), draft: EMPTY_PAGE, pageId: null };
+  fallback ??= { token: newToken(), draft: EMPTY_PAGE, pageId: null, editing: false };
   saveGuestbook(fallback);
   return fallback;
 }
