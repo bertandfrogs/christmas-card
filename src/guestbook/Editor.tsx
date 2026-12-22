@@ -12,6 +12,7 @@ import {
   parsePageContent,
   type GuestbookPage,
   type PageContent,
+  type PlacedSnowflake,
   type PlacedSticker,
 } from "../../shared/guestbook";
 import {
@@ -20,12 +21,20 @@ import {
   STICKERS,
   type StickerId,
 } from "../data/stickers";
+import { compactCuts } from "../snowflakes/compact";
+import { useSavedSnowflakes } from "../snowflakes/gallery";
 import { useStickers } from "../stickers/context";
 import StickerArt from "../stickers/StickerArt";
 import { savePage } from "./api";
 import styles from "./Guestbook.module.css";
 import { stickerPosition } from "./place";
 import SignaturePad from "./SignaturePad";
+import SnowflakeArt from "./SnowflakeArt";
+
+/** Something stuck on the page: which list it is in, and where in that list. */
+type Kind = "stickers" | "snowflakes";
+type Placed = { kind: Kind; index: number };
+type Spot = { x: number; y: number; tilt: number };
 
 type Props = {
   token: string;
@@ -58,11 +67,14 @@ export default function Editor({
 }: Props) {
   const { found } = useStickers();
   const [page, setPage] = useState(initial);
-  const [selected, setSelected] = useState<number | null>(null);
+  const mySnowflakes = useSavedSnowflakes();
+  const [selected, setSelected] = useState<Placed | null>(null);
+  const [tab, setTab] = useState<Kind>("stickers");
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{
+    kind: Kind;
     index: number;
     pointerId: number;
     dx: number;
@@ -82,30 +94,49 @@ export default function Editor({
     setPage((current) => ({ ...current, ...patch }));
   };
 
-  const changeSticker = (index: number, patch: Partial<PlacedSticker>) =>
+  const isSelected = (kind: Kind, index: number) =>
+    selected?.kind === kind && selected.index === index;
+
+  const moveTo = ({ kind, index }: Placed, spot: Partial<Spot>) =>
     change({
-      stickers: page.stickers.map((s, i) =>
-        i === index ? { ...s, ...patch } : s,
+      [kind]: page[kind].map((item, i) =>
+        i === index ? { ...item, ...spot } : item,
       ),
     });
 
-  const removeSticker = (index: number) => {
+  const remove = ({ kind, index }: Placed) => {
     setSelected(null);
-    change({ stickers: page.stickers.filter((_, i) => i !== index) });
+    change({ [kind]: page[kind].filter((_, i) => i !== index) });
   };
 
+  /** Somewhere near the middle of the page, at a slight angle. */
+  const somewhere = (): Spot => ({
+    x: Math.round(between(250, 750)),
+    y: Math.round(between(300, 600)),
+    tilt: Math.round(between(-14, 14)),
+  });
+
   const stickersFull = page.stickers.length >= LIMITS.stickers;
+  const snowflakesFull = page.snowflakes.length >= LIMITS.snowflakes;
 
   const addSticker = (id: StickerId) => {
     if (stickersFull) return;
-    const sticker: PlacedSticker = {
-      id,
-      x: Math.round(between(250, 750)),
-      y: Math.round(between(300, 600)),
-      tilt: Math.round(between(-14, 14)),
-    };
-    setSelected(page.stickers.length);
+    const sticker: PlacedSticker = { id, ...somewhere() };
+    setSelected({ kind: "stickers", index: page.stickers.length });
     change({ stickers: [...page.stickers, sticker] });
+  };
+
+  const addSnowflake = (cuts: readonly string[]) => {
+    if (snowflakesFull) return;
+    // The page keeps its own, smaller copy of the snowflake, so everyone who reads the guestbook can see it.
+    const small = compactCuts(cuts);
+    if (!small) {
+      setProblem("That snowflake is too detailed for the guestbook. Try one with fewer cuts.");
+      return;
+    }
+    const snowflake: PlacedSnowflake = { cuts: small, ...somewhere() };
+    setSelected({ kind: "snowflakes", index: page.snowflakes.length });
+    change({ snowflakes: [...page.snowflakes, snowflake] });
   };
 
   const toPage = (e: PointerEvent) => {
@@ -116,27 +147,32 @@ export default function Editor({
     };
   };
 
-  const startDrag = (index: number, e: PointerEvent<HTMLButtonElement>) => {
+  const startDrag = (item: Placed, e: PointerEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    setSelected(index);
+    setSelected(item);
     if (e.pointerType === "mouse" && e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     const point = toPage(e);
-    const sticker = page.stickers[index];
+    const spot = page[item.kind][item.index];
     drag.current = {
-      index,
+      ...item,
       pointerId: e.pointerId,
-      dx: sticker.x - point.x,
-      dy: sticker.y - point.y,
+      dx: spot.x - point.x,
+      dy: spot.y - point.y,
     };
   };
 
-  const moveDrag = (index: number, e: PointerEvent) => {
+  const moveDrag = (item: Placed, e: PointerEvent) => {
     const state = drag.current;
-    if (!state || state.index !== index || state.pointerId !== e.pointerId)
+    if (
+      !state ||
+      state.kind !== item.kind ||
+      state.index !== item.index ||
+      state.pointerId !== e.pointerId
+    )
       return;
     const point = toPage(e);
-    changeSticker(index, {
+    moveTo(item, {
       x: clamp(point.x + state.dx, EDGE.x),
       y: clamp(point.y + state.dy, EDGE.y),
     });
@@ -146,8 +182,8 @@ export default function Editor({
     if (drag.current?.pointerId === e.pointerId) drag.current = null;
   };
 
-  const onStickerKey = (index: number, e: KeyboardEvent) => {
-    const sticker = page.stickers[index];
+  const onPlacedKey = (item: Placed, e: KeyboardEvent) => {
+    const spot = page[item.kind][item.index];
     const step = e.shiftKey ? 50 : 15;
     const moves: Record<string, [number, number]> = {
       ArrowLeft: [-step, 0],
@@ -158,15 +194,25 @@ export default function Editor({
     if (e.key in moves) {
       e.preventDefault();
       const [dx, dy] = moves[e.key];
-      changeSticker(index, {
-        x: clamp(sticker.x + dx, EDGE.x),
-        y: clamp(sticker.y + dy, EDGE.y),
+      moveTo(item, {
+        x: clamp(spot.x + dx, EDGE.x),
+        y: clamp(spot.y + dy, EDGE.y),
       });
     } else if (e.key === "Delete" || e.key === "Backspace") {
       e.preventDefault();
-      removeSticker(index);
+      remove(item);
     }
   };
+
+  /** What a sticker or snowflake on the page needs to be picked up, moved and taken off. */
+  const handles = (item: Placed) => ({
+    onPointerDown: (e: PointerEvent<HTMLButtonElement>) => startDrag(item, e),
+    onPointerMove: (e: PointerEvent) => moveDrag(item, e),
+    onPointerUp: endDrag,
+    onPointerCancel: endDrag,
+    onFocus: () => setSelected(item),
+    onKeyDown: (e: KeyboardEvent) => onPlacedKey(item, e),
+  });
 
   const submit = async () => {
     if (saving) return;
@@ -190,7 +236,9 @@ export default function Editor({
   };
 
   const tray = STICKERS.filter((s) => found.has(s.id));
-  const chosen = selected !== null ? page.stickers[selected] : undefined;
+  const chosen: Spot | undefined = selected
+    ? page[selected.kind][selected.index]
+    : undefined;
 
   return (
     <>
@@ -239,21 +287,29 @@ export default function Editor({
           </div>
           <span className={styles.pageNumber}>1</span>
 
+          {/* Snowflakes go on first, so stickers can overlap them. */}
+          {page.snowflakes.map((snowflake, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`${styles.placed} ${styles.flake} ${styles.movable} ${isSelected("snowflakes", i) ? styles.selected : ""}`}
+              style={stickerPosition(snowflake)}
+              aria-label="Snowflake. Drag or use the arrow keys to move it. Press Delete to take it off."
+              {...handles({ kind: "snowflakes", index: i })}
+            >
+              <SnowflakeArt cuts={snowflake.cuts} />
+            </button>
+          ))}
           {page.stickers.map(
             (sticker, i) =>
               isStickerId(sticker.id) && (
                 <button
                   key={i}
                   type="button"
-                  className={`${styles.placed} ${styles.movable} ${selected === i ? styles.selected : ""}`}
+                  className={`${styles.placed} ${styles.movable} ${isSelected("stickers", i) ? styles.selected : ""}`}
                   style={stickerPosition(sticker)}
                   aria-label={`${getSticker(sticker.id).name} sticker. Drag or use the arrow keys to move it. Press Delete to take it off.`}
-                  onPointerDown={(e) => startDrag(i, e)}
-                  onPointerMove={(e) => moveDrag(i, e)}
-                  onPointerUp={endDrag}
-                  onPointerCancel={endDrag}
-                  onFocus={() => setSelected(i)}
-                  onKeyDown={(e) => onStickerKey(i, e)}
+                  {...handles({ kind: "stickers", index: i })}
                 >
                   <StickerArt id={sticker.id} />
                 </button>
@@ -268,9 +324,13 @@ export default function Editor({
                 left: `${Math.min(94, (chosen.x / PAGE_UNITS) * 100 + 10)}%`,
                 top: `${Math.max(5, (chosen.y / PAGE_UNITS) * 100 - 8)}%`,
               }}
-              aria-label="Take this sticker off"
+              aria-label={
+                selected?.kind === "snowflakes"
+                  ? "Take this snowflake off"
+                  : "Take this sticker off"
+              }
               onPointerDown={(e) => e.stopPropagation()}
-              onClick={() => removeSticker(selected!)}
+              onClick={() => remove(selected!)}
             >
               ×
             </button>
@@ -310,28 +370,74 @@ export default function Editor({
               {problem}
             </p>
 
-            {tray.length > 0 && (
-              <section
-                className={styles.tray}
-                aria-labelledby="guestbook-stickers"
+            <section className={styles.tray}>
+              <div
+                className={styles.tabs}
+                role="tablist"
+                aria-label="Things to stick on your page"
               >
-                <h3 id="guestbook-stickers">Stickers</h3>
-                <ul>
-                  {tray.map((s) => (
-                    <li key={s.id}>
-                      <button
-                        type="button"
-                        onClick={() => addSticker(s.id)}
-                        disabled={stickersFull}
-                        aria-label={`Add the ${s.name} sticker`}
-                      >
-                        <StickerArt id={s.id} />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+                {(["stickers", "snowflakes"] as const).map((kind) => (
+                  <button
+                    key={kind}
+                    type="button"
+                    role="tab"
+                    id={`guestbook-tab-${kind}`}
+                    aria-selected={tab === kind}
+                    aria-controls="guestbook-tray"
+                    onClick={() => setTab(kind)}
+                  >
+                    {kind === "stickers" ? "Stickers" : "Snowflakes"}
+                  </button>
+                ))}
+              </div>
+              <div
+                id="guestbook-tray"
+                role="tabpanel"
+                aria-labelledby={`guestbook-tab-${tab}`}
+              >
+                {tab === "stickers" ? (
+                  tray.length > 0 ? (
+                    <ul>
+                      {tray.map((s) => (
+                        <li key={s.id}>
+                          <button
+                            type="button"
+                            onClick={() => addSticker(s.id)}
+                            disabled={stickersFull}
+                            aria-label={`Add the ${s.name} sticker`}
+                          >
+                            <StickerArt id={s.id} />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p>No stickers yet</p>
+                  )
+                ) : mySnowflakes.length > 0 ? (
+                  <ul>
+                    {mySnowflakes.map((snowflake, i) => (
+                      <li key={snowflake.id}>
+                        <button
+                          type="button"
+                          className={styles.flakeChip}
+                          onClick={() => addSnowflake(snowflake.cuts)}
+                          disabled={snowflakesFull}
+                          aria-label={`Add snowflake ${i + 1} of ${mySnowflakes.length}`}
+                        >
+                          <SnowflakeArt cuts={snowflake.cuts} />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>
+                    No snowflakes yet. Cut one on the Snowflakes page and save
+                    it, and it will show up here
+                  </p>
+                )}
+              </div>
+            </section>
           </div>,
           toolsSlot,
         )}

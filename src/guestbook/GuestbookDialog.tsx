@@ -29,7 +29,8 @@ export default function GuestbookDialog() {
   const [loadProblem, setLoadProblem] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   // While the visitor is writing on their page, the pages do not turn.
-  const [editing, setEditing] = useState(false);
+  // It is remembered with the page, so closing the guestbook and opening it again carries on where they were.
+  const editing = memory.editing;
   // Which page is on top (0 is the visitor's own), and the page turn in progress.
   const [index, setIndex] = useState(0);
   const [flip, setFlip] = useState<{ from: number; forward: boolean } | null>(null);
@@ -70,16 +71,17 @@ export default function GuestbookDialog() {
   const others = (pages ?? []).filter((p) => p.id !== memory.pageId);
   const total = others.length + 1;
 
-  const remember = (patch: { draft?: PageContent; pageId?: string }) =>
+  const remember = (patch: { draft?: PageContent; pageId?: string; editing?: boolean }) =>
     setMemory((current) => {
       const next = { ...current, ...patch };
       saveGuestbook(next);
       return next;
     });
+  const setEditing = (editing: boolean) => remember({ editing });
 
   const onSaved = (page: GuestbookPage) => {
-    const { name, message, signature, stickers } = page;
-    remember({ pageId: page.id, draft: { name, message, signature, stickers } });
+    const { name, message, signature, stickers, snowflakes } = page;
+    remember({ pageId: page.id, draft: { name, message, signature, stickers, snowflakes } });
     setPages((current) => [page, ...(current ?? []).filter((p) => p.id !== page.id)]);
     setEditing(false);
   };
@@ -92,8 +94,8 @@ export default function GuestbookDialog() {
   const cancel = () => {
     // A signed page goes back to how it was saved. An unsigned one keeps what was written, for next time.
     if (mine) {
-      const { name, message, signature, stickers } = mine;
-      remember({ draft: { name, message, signature, stickers } });
+      const { name, message, signature, stickers, snowflakes } = mine;
+      remember({ draft: { name, message, signature, stickers, snowflakes } });
     }
     setEditing(false);
   };

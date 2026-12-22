@@ -4,6 +4,7 @@ import StickerArt from "../stickers/StickerArt";
 import { INK_STYLE, INK_VIEWBOX, inkPath } from "./Ink";
 import styles from "./Guestbook.module.css";
 import { stickerPosition } from "./place";
+import SnowflakeArt from "./SnowflakeArt";
 
 type Props = {
   page: PageContent;
@@ -23,6 +24,12 @@ export default function PageView({ page, number }: Props) {
         </svg>
       )}
       {number !== undefined && <span className={styles.pageNumber}>{number}</span>}
+      {/* Snowflakes go on first, so stickers can overlap them. */}
+      {page.snowflakes.map((snowflake, i) => (
+        <span key={i} className={`${styles.placed} ${styles.flake}`} style={stickerPosition(snowflake)}>
+          <SnowflakeArt cuts={snowflake.cuts} />
+        </span>
+      ))}
       {/* A sticker this version of the site does not know is left out. */}
       {page.stickers.map(
         (sticker, i) =>

@@ -1,63 +1,18 @@
-.opener {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 0;
-  background: none;
-  color: light-dark(var(--color-navy), var(--color-ice-2));
-  font: 600 1rem / 1.2 var(--font-body);
-  text-decoration: underline;
-  text-decoration-color: var(--color-ice-3);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
+/* The visitor's saved snowflakes, in the page below the cutter. */
 .gallery {
-  box-sizing: border-box;
-  width: min(92vw, 560px);
-  max-height: min(88dvh, 760px);
-  padding: 0;
-  border: 2px solid var(--color-ice-3);
-  border-radius: 18px;
-  background: light-dark(var(--color-white), var(--color-navy));
-  color: inherit;
-}
-
-.gallery::backdrop {
-  background: rgb(6 8 11 / 0.6);
-}
-
-.inside {
   display: grid;
   gap: 16px;
   justify-items: center;
-  padding: 20px;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  box-sizing: border-box;
   width: 100%;
+  padding: 20px;
+  border: 2px solid var(--color-ice-3);
+  border-radius: 18px;
 }
 
-.header h2 {
+.gallery h2 {
   margin: 0;
   font: 700 1.6rem / 1.1 var(--font-title);
-}
-
-.close {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: light-dark(rgb(26 38 52 / 0.08), rgb(236 245 247 / 0.12));
-  color: inherit;
-  font-size: 1.6rem;
-  line-height: 1;
-  cursor: pointer;
 }
 
 .grid {
@@ -104,8 +59,6 @@
   text-wrap: balance;
 }
 
-.opener:focus-visible,
-.close:focus-visible,
 .grid button:focus-visible {
   outline: 3px solid var(--color-ice-3);
   outline-offset: 3px;

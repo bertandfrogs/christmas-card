@@ -15,7 +15,7 @@ interface Env {
 }
 
 /** Largest request body accepted, in bytes. A full page is well under this. */
-const MAX_BODY = 32 * 1024;
+const MAX_BODY = 64 * 1024;
 /** Pages shown, and the most the guestbook will hold. */
 const MAX_PAGES = 500;
 
@@ -25,11 +25,12 @@ type Row = {
   message: string;
   signature: string;
   stickers: string;
+  snowflakes: string;
   created_at: number;
   updated_at: number;
 };
 
-const COLUMNS = "id, name, message, signature, stickers, created_at, updated_at";
+const COLUMNS = "id, name, message, signature, stickers, snowflakes, created_at, updated_at";
 
 function json(body: unknown, status = 200): Response {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -46,6 +47,7 @@ function toPage(row: Row): GuestbookPage {
     message: row.message,
     signature: JSON.parse(row.signature),
     stickers: JSON.parse(row.stickers),
+    snowflakes: JSON.parse(row.snowflakes),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -101,13 +103,14 @@ async function savePage(request: Request, env: Env): Promise<Response> {
   const now = Date.now();
   // The same token always lands on the same row, so two saves at once cannot make two pages.
   const row = await env.DB.prepare(
-    `INSERT INTO pages (id, token_hash, name, message, signature, stickers, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO pages (id, token_hash, name, message, signature, stickers, snowflakes, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT (token_hash) DO UPDATE SET
        name = excluded.name,
        message = excluded.message,
        signature = excluded.signature,
        stickers = excluded.stickers,
+       snowflakes = excluded.snowflakes,
        updated_at = excluded.updated_at
      RETURNING ${COLUMNS}`,
   )
@@ -118,6 +121,7 @@ async function savePage(request: Request, env: Env): Promise<Response> {
       content.message,
       JSON.stringify(content.signature),
       JSON.stringify(content.stickers),
+      JSON.stringify(content.snowflakes),
       now,
       now,
     )
